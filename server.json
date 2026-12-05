@@ -2,13 +2,20 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.zebracat/zebracat",
   "title": "Zebracat",
-  "description": "Plan and make short AI videos with script, voice, visuals, music and captions.",
-  "version": "2026.11.27",
+  "description": "AI video generator: create, automate and publish short videos with voiceover, music and captions.",
+  "version": "2026.12.2",
   "websiteUrl": "https://www.zebracat.ai/mcp",
   "repository": {
     "url": "https://github.com/zebracatai/skills",
     "source": "github"
   },
+  "icons": [
+    {
+      "src": "https://cdata.zebracat.ai/website/653c03c7c53a2bcd281722c6/65eed03a8cdb3e4c96fede65_web.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

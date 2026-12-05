@@ -5,6 +5,20 @@ All notable changes to the Zebracat Skills are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.2] - 2026-12-05
+
+Ready for the Cursor Marketplace. The skills themselves do not change.
+
+### Added
+
+- **`assets/logo.svg`:** the Zebracat mark, referenced as `logo` in `.cursor-plugin/plugin.json` (the Cursor Marketplace takes a committed logo by relative path).
+- **README Option G — Cursor:** an "Add to Cursor" button and deeplink that connect `https://mcp.zebracat.ai/mcp`.
+
+### Changed
+
+- **`server.json`** matches what the MCP Registry serves for `ai.zebracat/zebracat` since 2026-12-02: version `2026.12.2`, the new description and the icon.
+- Bumped `VERSION`, every `SKILL.md` frontmatter and the plugin manifests to `1.3.2`.
+
 ## [1.3.1] - 2026-11-27
 
 The Zebracat MCP server becomes findable in MCP catalogs and Gemini CLI. The skills themselves do not change.

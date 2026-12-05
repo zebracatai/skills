@@ -1,5 +1,5 @@
 ---
-version: 1.3.1
+version: 1.3.2
 name: zebracat-video
 description: |
   Turn an idea, script, URL or a reference video into a finished Zebracat video, through the

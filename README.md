@@ -98,6 +98,12 @@ Or from your shell: `claude plugin marketplace add zebracatai/skills && claude p
 
 `gemini extensions install https://github.com/zebracatai/skills` connects the Zebracat MCP server to Gemini CLI. Restart it; the first Zebracat call opens your browser to sign in. For the skills themselves, add Option A or B.
 
+### Option G — Cursor
+
+[![Add Zebracat to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=zebracat&config=eyJ1cmwiOiJodHRwczovL21jcC56ZWJyYWNhdC5haS9tY3AifQ%3D%3D)
+
+The button adds the Zebracat MCP server (`https://mcp.zebracat.ai/mcp`) to Cursor; the first Zebracat call opens your browser to sign in. The same link for Cursor itself: `cursor://anysphere.cursor-deeplink/mcp/install?name=zebracat&config=eyJ1cmwiOiJodHRwczovL21jcC56ZWJyYWNhdC5haS9tY3AifQ==`. Or add `{"mcpServers": {"zebracat": {"url": "https://mcp.zebracat.ai/mcp"}}}` to `~/.cursor/mcp.json`. For the skills themselves, add Option A or B.
+
 ## What's Included
 
 Seven skills that work standalone or chain together:
