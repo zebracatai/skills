@@ -1,5 +1,5 @@
 ---
-version: 1.3.1
+version: 1.3.2
 name: zebracat-translate
 description: |
   Translate and dub an existing video into another language with optional captions, powered

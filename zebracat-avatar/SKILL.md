@@ -1,5 +1,5 @@
 ---
-version: 1.3.1
+version: 1.3.2
 name: zebracat-avatar
 description: |
   Choose or customize a Zebracat AI avatar presenter, or build a reusable named character,
