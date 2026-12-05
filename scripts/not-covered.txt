@@ -2,23 +2,6 @@
 # scripts/check_names.py fails on a live tool that is neither named in a skill folder nor listed here,
 # and on a line here whose tool a skill now names (remove the line then).
 
-act_on_workflow_draft Workflows: the zebracat-workflows skill (SK3) will cover it
-add_workflow_input Workflows: the zebracat-workflows skill (SK3) will cover it
-approve_workflow_drafts Workflows: the zebracat-workflows skill (SK3) will cover it
-change_workflow_next_video Workflows: the zebracat-workflows skill (SK3) will cover it
-create_workflow Workflows: the zebracat-workflows skill (SK3) will cover it
-decide_workflow_plan Workflows: the zebracat-workflows skill (SK3) will cover it
-get_workflow Workflows: the zebracat-workflows skill (SK3) will cover it
-list_upcoming_videos Workflows: the zebracat-workflows skill (SK3) will cover it
-list_workflow_drafts Workflows: the zebracat-workflows skill (SK3) will cover it
-list_workflow_runs Workflows: the zebracat-workflows skill (SK3) will cover it
-list_workflows Workflows: the zebracat-workflows skill (SK3) will cover it
-pause_workflow Workflows: the zebracat-workflows skill (SK3) will cover it
-plan_videos Workflows: the zebracat-workflows skill (SK3) will cover it
-resume_workflow Workflows: the zebracat-workflows skill (SK3) will cover it
-run_workflow Workflows: the zebracat-workflows skill (SK3) will cover it
-set_workflow_auto_approve Workflows: the zebracat-workflows skill (SK3) will cover it
-update_workflow Workflows: the zebracat-workflows skill (SK3) will cover it
 
 add_captions Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
 create_avatar_video Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it

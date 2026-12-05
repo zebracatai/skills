@@ -87,3 +87,15 @@ skill's phrases (or the words they turn on) and none of another skill's. No mode
 8. add captions in another language
 9. keep our brand names as they are in the translation (glossary)
 10. translate the video at this link
+
+## zebracat-workflows
+1. post a video every Monday
+2. make me a video a day about X
+3. plan my week of videos
+4. a week of TikToks for my shop
+5. remake what is trending in my niche
+6. I will send you a link each day
+7. pause my workflow
+8. what is waiting for my OK
+9. approve this week's videos
+10. what did my workflow make
