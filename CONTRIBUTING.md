@@ -60,6 +60,8 @@ There is **no root `SKILL.md`** and **no root `references/`**. Edit references i
 
 ## PR review checklist
 
+Before a PR, run `python3 scripts/check_names.py` (every REST path, MCP tool and CLI command the files name must be live; `python3 scripts/test_check_names.py` tests the checker). Until `mcp.zebracat.ai/skills.json` lists the real skill folders, its three catalog lines are expected; pass `--catalog <file>` to check the rest.
+
 Before merging, confirm:
 
 1. `SKILL.md` is under ~300 lines and is the source of truth — if behavior changed, the file reflects it.

@@ -33,7 +33,11 @@ zebracat-skills/
 ├── gemini-extension.json       # Gemini CLI extension (connects the MCP server)
 ├── server.json                 # MCP Registry entry (ai.zebracat/zebracat → https://mcp.zebracat.ai/mcp)
 ├── scripts/
-│   └── update-check.sh         # Opt-in version-check shell script
+│   ├── update-check.sh         # Opt-in version-check shell script
+│   ├── check_names.py          # Names in the files must be live API paths, MCP tools, CLI commands
+│   ├── test_check_names.py     # Offline tests for it (fixtures in testdata/)
+│   ├── names-allow.txt         # Old names a file may mention on purpose
+│   └── not-covered.txt         # Live MCP tools no skill names yet, with a reason
 ├── zebracat-video/             # Flagship producer skill
 │   ├── SKILL.md
 │   └── references/

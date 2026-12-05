@@ -1,0 +1,10 @@
+{
+  "openapi": "3.0.3",
+  "paths": {
+    "/api/v1/public/account": {"get": {"operationId": "get_account"}},
+    "/api/v1/public/videos": {"get": {"operationId": "list_videos"}, "post": {"operationId": "create_video"}},
+    "/api/v1/public/videos/{task_id}": {"get": {"operationId": "get_video"}},
+    "/api/v1/public/videos/{task_id}/plan": {"get": {"operationId": "get_video_plan"}},
+    "/api/v1/public/video/idea": {"post": {"operationId": "create_video_from_idea", "deprecated": true}}
+  }
+}

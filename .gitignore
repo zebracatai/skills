@@ -16,3 +16,6 @@ node_modules/
 .agents/
 _ghskill_test/
 _install_test/
+
+# Python bytecode from the check scripts
+__pycache__/
