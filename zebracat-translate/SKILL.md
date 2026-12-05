@@ -1,24 +1,20 @@
 ---
-version: 1.3.1
 name: zebracat-translate
 description: |
-  Translate and dub an existing video into another language with optional captions, powered
-  by Zebracat video translation. The voice is re-spoken in the target language and the video
-  is re-rendered — viewers watch the same video speaking their language.
-  Use when: (1) "translate this video to Spanish", "dub this into Japanese", "make this in
-  French and German", "I need this in 10 languages"; (2) the user has a FINISHED video (URL)
-  and wants it localized; (3) "subtitle and dub", "make a multilingual version", "add captions
-  in <language>".
-  Returns one translated video URL per target language.
-  Chain signal: if the user wants to CREATE a new video in another language (no source video
-  exists yet), route to zebracat-video and write the script in the target language — do not use
-  zebracat-translate. Use this skill only when there is an existing source video to localize.
-  NOT for: creating new videos (use zebracat-video), avatar creation (use zebracat-avatar),
-  voice cloning (use zebracat-voice), or text-only translation.
-argument-hint: "[video_url] [--to language]"
-homepage: https://zebracat.ai
-allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*
+  Translate and dub a finished video into one or more languages, with optional captions: the
+  speech is re-voiced in the target language and the visuals stay. A glossary keeps brand and
+  product names as written.
+  Use when the user says "translate this video to Spanish", "dub this into Japanese", "make
+  this in French and German", "I need this in 10 languages", "subtitle and dub", "make a
+  multilingual version", or "add captions in Arabic", and a source video exists.
+  Not for: a new video in another language (zebracat-video, with the script in that language),
+  captions on a video in its own language (zebracat-repurpose), voice cloning (zebracat-voice),
+  text-only translation.
+allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
+  version: "1.3.1"
+  homepage: https://zebracat.ai
+  argument-hint: "[video_url] [--to language]"
   openclaw:
     requires:
       env: [ZEBRACAT_API_KEY]
@@ -51,15 +47,21 @@ Localize a finished video into one or more languages. You provide a source video
 
 ## Transport Detection (pick one silently)
 
-Same ladder as the suite — full version in [CLAUDE.md](../CLAUDE.md):
+Same ladder as the suite — full version: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
 1. **CLI (API key)** — `ZEBRACAT_API_KEY` set + CLI works.
 2. **REST (API key)** — key set, no CLI.
-3. **MCP (OAuth)** — no key + `mcp__zebracat__*` visible. **Preferred for end users.**
+3. **MCP (OAuth)** — no key + the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix). **Preferred for end users.**
 4. **CLI (saved API key)** — no env key, no MCP, `zebracat auth status` exits 0 (key saved with `zebracat auth login`).
 5. **Neither** → tell the user once how to connect MCP or the CLI.
 
 > **Hard rule:** `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP OAuth.
+
+## Try this first
+
+> Translate https://example.com/promo.mp4 into Spanish with captions.
+
+You get back the price first; the Spanish video comes after the user's yes.
 
 ## Workflow
 
@@ -90,6 +92,9 @@ Ask only what you don't already have. One or two questions per turn.
 
 - **Validate the language** against the supported list: `list_translate_languages()` (MCP), `zebracat language list --translate` (CLI), `GET /video/translate/languages` (REST). Send the ISO 639-1 code ("Spanish" → `es`, "Chinese" → `zh`, "Brazilian Portuguese" → `pt`). If the language is not in the list, say so and offer the closest ones.
 - **Check the source is reachable.** A public HTTPS URL returning a video works directly. A local file, or an auth-walled / 403 / 404 / HTML link → a one-time upload link (`create_upload_link` / `POST /uploads/link`), then use the final URL it gives.
+- **Brand and product names:** if the video says names that must not be translated, use a glossary:
+  `list_glossaries()`, or `create_glossary(name, terms)`; change one with `update_glossary`, remove one
+  with `delete_glossary`. Pass its id as `glossary_id` (REST `/glossaries`, same field). Free.
 - **No regional variants.** The API takes the language only (`es`, not Spain vs Mexico): if the user asks for a region, say so before submitting.
 
 ### Phase 3 — Submit + Poll (silent)
@@ -102,9 +107,12 @@ translate_video(
   video_url="https://…/source.mp4",
   target_language="es",
   enable_caption=true,
-  should_render=true
+  should_render=true,
+  glossary_id=<optional>
 )
 ```
+Without `confirmed` it answers the price and makes nothing: show it, and on the user's yes call it
+again with `confirmed=true`.
 
 **CLI:**
 ```bash
@@ -128,7 +136,7 @@ Translation can't improve on the source. If the source has muffled audio, heavy 
 
 ## Cost & time awareness
 
-Translation bills by source duration × language count. A 3-minute video in 5 languages ≈ 15 billable minutes. Surface the math in Phase 1 for batches: *"That's 5 languages × 3 minutes — want me to do all five?"* Don't quote dollar figures (varies by plan); quote source-minutes × languages and an honest time range. Check `get_balance()` / `zebracat account usage` if credits look low.
+The price is what `translate_video` answers before `confirmed`; each language is its own translation. The CLI and REST have no quote step and start at once, so get the user's yes first. For batches, say the count: *"That's 5 languages — want me to do all five?"* Check `get_balance()` / `zebracat account usage` if credits look low; a 402 carries a `topup_url` (API key) or `upgrade_url` (plan): show it.
 
 ## Best Practices
 

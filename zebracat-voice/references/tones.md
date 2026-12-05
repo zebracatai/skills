@@ -23,7 +23,7 @@ How to pick a voice that fits the video — by language first, then tone, energy
 | Playful / quirky | A fun creator | Comedy, youth brands, casual social |
 | Cinematic / dramatic | A movie trailer | Brand films, story-driven, premium ads |
 
-Pass the chosen tone through to the video brief as `mood` so the delivery, music, and pacing line up.
+Write the chosen tone into the video brief in plain words so the delivery, music, and pacing line up.
 
 ## Matching tone to content
 
@@ -45,4 +45,4 @@ Always preview 2–3 candidates before the user commits:
 
 ## Defaults
 
-Default to Zebracat's standard (Runware) voices — they're instant, multilingual, and cover every tone above. Reach for a **cloned** voice only when the user wants their own voice (see voice-cloning.md). Reserve premium/specialty voices for when the user explicitly asks.
+Default to Zebracat's standard voices — they're instant, multilingual, and cover every tone above. Reach for a **cloned** voice only when the user wants their own voice (see voice-cloning.md). Reserve premium/specialty voices for when the user explicitly asks.

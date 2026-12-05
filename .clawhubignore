@@ -6,3 +6,5 @@ scripts/test_check_names.py
 scripts/names-allow.txt
 scripts/not-covered.txt
 scripts/testdata/
+scripts/check_skills.py
+scripts/test_check_skills.py

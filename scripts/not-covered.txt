@@ -2,31 +2,6 @@
 # scripts/check_names.py fails on a live tool that is neither named in a skill folder nor listed here,
 # and on a line here whose tool a skill now names (remove the line then).
 
-edit_video Videos: zebracat-video will name it (SK2)
-get_ad_variants Videos: zebracat-video will name it (SK2)
-get_edited_video Videos: zebracat-video will name it (SK2)
-get_video_edits Videos: zebracat-video will name it (SK2)
-list_videos Videos: zebracat-video will name it (SK2)
-plan_ad_variants Videos: zebracat-video will name it (SK2)
-plan_video Videos: zebracat-video will name it (SK2)
-undo_video_edit Videos: zebracat-video will name it (SK2)
-
-create_avatar_look Library: zebracat-avatar / zebracat-translate / zebracat-video will name it (SK2)
-create_glossary Library: zebracat-avatar / zebracat-translate / zebracat-video will name it (SK2)
-delete_glossary Library: zebracat-avatar / zebracat-translate / zebracat-video will name it (SK2)
-list_avatar_looks Library: zebracat-avatar / zebracat-translate / zebracat-video will name it (SK2)
-list_glossaries Library: zebracat-avatar / zebracat-translate / zebracat-video will name it (SK2)
-list_uploads Library: zebracat-avatar / zebracat-translate / zebracat-video will name it (SK2)
-set_avatar_look Library: zebracat-avatar / zebracat-translate / zebracat-video will name it (SK2)
-update_glossary Library: zebracat-avatar / zebracat-translate / zebracat-video will name it (SK2)
-
-get_pricing Account: no skill flow reads usage or the price list yet
-get_usage Account: no skill flow reads usage or the price list yet
-
-list_languages Catalogs: no skill flow needs it yet
-list_templates Catalogs: no skill flow needs it yet
-resolve_template Catalogs: no skill flow needs it yet
-
 act_on_workflow_draft Workflows: the zebracat-workflows skill (SK3) will cover it
 add_workflow_input Workflows: the zebracat-workflows skill (SK3) will cover it
 approve_workflow_drafts Workflows: the zebracat-workflows skill (SK3) will cover it
@@ -53,7 +28,6 @@ generate_clip Media tools: the zebracat-media / zebracat-repurpose skills (SK4) 
 generate_image Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
 generate_music Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
 generate_sound_effect Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-get_media Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
 lipsync_video Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
 list_media_models Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
 list_reactions Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it

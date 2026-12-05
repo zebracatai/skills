@@ -4,8 +4,8 @@
 
 The Zebracat Skills. Seven independent, self-contained skills for AI video generation:
 
-- **zebracat-video** — idea / script / URL / reference video → finished video (also motion graphics, 3D, music, ideas from trending videos, posting). The flagship producer. Consumes avatars and characters from zebracat-avatar and voices from zebracat-voice.
-- **zebracat-avatar** — design a reusable AI avatar presenter or named character. Output (an `AVATAR-<NAME>.md` state file) is reused by zebracat-video.
+- **zebracat-video** — idea / script / URL / reference video → finished video (also motion graphics, 3D, music, ideas from trending videos, posting). The flagship producer. Consumes characters from zebracat-avatar and voices from zebracat-voice.
+- **zebracat-avatar** — set up a person or character to reuse: they appear in AI videos, cast from their picture and speaking with lip-sync. Output (an `AVATAR-<NAME>.md` state file) is reused by zebracat-video.
 - **zebracat-voice** — browse, preview, and clone voices; pick a tone. Output (a `voice_id`) is reused by zebracat-video and zebracat-avatar.
 - **zebracat-brand** — set up and manage a reusable brand kit (name, logo, colors, fonts, tone). Reused by zebracat-video so videos come out on-brand.
 - **zebracat-swap** — Character Swap: a character in place of the main person in a clip (consent, paid plans, quote first).
@@ -36,6 +36,8 @@ zebracat-skills/
 │   ├── update-check.sh         # Opt-in version-check shell script
 │   ├── check_names.py          # Names in the files must be live API paths, MCP tools, CLI commands
 │   ├── test_check_names.py     # Offline tests for it (fixtures in testdata/)
+│   ├── check_skills.py         # Front matter per spec, 300 lines, self-contained, MCP prefixes, words
+│   ├── test_check_skills.py    # Offline tests for it
 │   ├── names-allow.txt         # Old names a file may mention on purpose
 │   └── not-covered.txt         # Live MCP tools no skill names yet, with a reason
 ├── zebracat-video/             # Flagship producer skill
@@ -44,8 +46,11 @@ zebracat-skills/
 │       ├── prompt-craft.md
 │       ├── video-types.md
 │       ├── styles.md
-│       └── troubleshooting.md
-├── zebracat-avatar/            # Avatar + character designer
+│       ├── troubleshooting.md
+│       ├── ad-variants.md      # Several ad versions from a product page
+│       ├── edit-after.md       # Changing a video already made
+│       └── posting.md          # Posting to social accounts
+├── zebracat-avatar/            # A person or character for AI videos
 │   ├── SKILL.md
 │   └── references/
 │       ├── avatar-selection.md
@@ -99,11 +104,11 @@ Every skill reaches Zebracat through exactly one of three transports. Detect at 
 
 ### 1. MCP (OAuth) — PREFERRED for end users
 
-If `mcp__zebracat__*` tools are available in the toolset, use them. OAuth on first call (browser consent) — **no API key needed**, and calls bill against the user's normal Zebracat plan credits.
+If the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix), use them. OAuth on first call (browser consent) — **no API key needed**, and calls bill against the user's normal Zebracat plan credits.
 
 - Server: `https://mcp.zebracat.ai/mcp`
-- Tool namespace: `mcp__zebracat__*`
-- Skills declare `allowed-tools: ... mcp__zebracat__*` in frontmatter.
+- Tool names depend on how the server was added: `mcp__zebracat__*` (`claude mcp add … zebracat`), `mcp__plugin_zebracat_zebracat__*` (the Claude Code plugin), `mcp__claude_ai_Zebracat__*` (the claude.ai connector).
+- Skills declare all three in `allowed-tools` in frontmatter.
 
 ### 2. CLI — the `zebracat` binary
 
@@ -127,7 +132,7 @@ Detection order, in full:
 
 1. **CLI (API key)** — `ZEBRACAT_API_KEY` is set AND `zebracat` CLI works → CLI with the key (pay-as-you-go). The API key is an explicit signal the user wants direct/billed access; it short-circuits MCP.
 2. **REST (API key)** — `ZEBRACAT_API_KEY` is set AND no CLI → direct REST with `X-API-KEY`.
-3. **MCP (OAuth)** — no `ZEBRACAT_API_KEY` AND `mcp__zebracat__*` tools visible → MCP, plan credits. **This is the preferred end-user path.**
+3. **MCP (OAuth)** — no `ZEBRACAT_API_KEY` AND the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix) → MCP, plan credits. **This is the preferred end-user path.**
 4. **CLI (saved API key)** — no `ZEBRACAT_API_KEY` AND no MCP AND `zebracat auth status` exits 0 (a key saved with `zebracat auth login`) → CLI, pay-as-you-go.
 5. **Neither** — tell the user once: *"To use this skill, connect the Zebracat MCP server (`https://mcp.zebracat.ai/mcp`) or install the Zebracat CLI (`curl -fsSL https://cli.zebracat.ai | bash`), then run `zebracat auth login` with a Zebracat API key."*
 
@@ -149,7 +154,7 @@ Detection order, in full:
 
 Skills communicate through plain-text state files at the workspace root:
 
-- **`AVATAR-<NAME>.md`** — one per avatar/character. `zebracat-avatar` writes them (Appearance / Voice / Zebracat IDs); `zebracat-video` reads them and picks up the presenter + voice automatically.
+- **`AVATAR-<NAME>.md`** — one per character. `zebracat-avatar` writes them (Appearance / Voice / Zebracat IDs); `zebracat-video` reads them and casts the person (an upload of kind `person`) with their voice.
 - **`zebracat-video-log.jsonl`** — append-only log, one JSON line per finished video. Human-readable and machine-readable.
 
 ## API Conventions
@@ -168,4 +173,4 @@ Skills communicate through plain-text state files at the workspace root:
 3. **Discover intent before generating.** Purpose, audience, platform→aspect, duration, tone, and language drive every downstream parameter.
 4. **One topic per video.** Multi-topic requests become multiple videos.
 5. **Approve the plan, then render.** Offer a draft/preview before spending render credits unless the user says "just generate."
-6. **Avatars are reusable.** Store `avatar_id` + `voice_id` in `AVATAR-<NAME>.md`; never re-create per video.
+6. **Characters are reusable.** Store the picture + `voice_id` in `AVATAR-<NAME>.md`; never re-create per video.
