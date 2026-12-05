@@ -60,7 +60,7 @@ There is **no root `SKILL.md`** and **no root `references/`**. Edit references i
 
 ## PR review checklist
 
-Before a PR, run `python3 scripts/check_names.py` (every REST path, MCP tool and CLI command the files name must be live) and `python3 scripts/check_skills.py` (front matter per the Agent Skills spec, the 300-line rule, no link out of a skill folder, the three MCP prefixes, banned words, a "Try this first" section); `python3 scripts/test_check_names.py` and `python3 scripts/test_check_skills.py` test the checkers. When a description changes, read it against `evals/triggers.md`. Until `mcp.zebracat.ai/skills.json` lists the real skill folders, its three catalog lines are expected; pass `--catalog <file>` to check the rest.
+Before a PR, run `python3 scripts/check_names.py` (every REST path, MCP tool and CLI command the files name must be live) and `python3 scripts/check_skills.py` (front matter per the Agent Skills spec, the 300-line rule, no link out of a skill folder, the three MCP prefixes, banned words, a "Try this first" section); `python3 scripts/test_check_names.py` and `python3 scripts/test_check_skills.py` test the checkers. When a description changes, read it against `evals/triggers.md`. Until `mcp.zebracat.ai/skills.json` lists the real skill folders, its catalog lines are expected (six while the three newest skills are unlisted); pass `--catalog <file>` to check the rest.
 
 Before merging, confirm:
 

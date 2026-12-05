@@ -1,20 +1,3 @@
 # Live MCP tools that no skill names yet, one per line: "<tool> <reason>".
 # scripts/check_names.py fails on a live tool that is neither named in a skill folder nor listed here,
 # and on a line here whose tool a skill now names (remove the line then).
-
-
-add_captions Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-create_avatar_video Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-create_clips Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-create_reaction_video Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-generate_clip Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-generate_image Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-generate_music Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-generate_sound_effect Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-lipsync_video Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-list_media_models Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-list_reactions Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-reframe_video Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-remove_filler_words Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-score_virality Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it
-transcribe_media Media tools: the zebracat-media / zebracat-repurpose skills (SK4) will cover it

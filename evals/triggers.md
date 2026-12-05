@@ -99,3 +99,27 @@ skill's phrases (or the words they turn on) and none of another skill's. No mode
 8. what is waiting for my OK
 9. approve this week's videos
 10. what did my workflow make
+
+## zebracat-media
+1. make me an image of X
+2. make a thumbnail for my video
+3. a 5-second clip of X
+4. make a jingle
+5. make background music for my video
+6. a whoosh sound effect
+7. make this photo say this line
+8. make my photo speak
+9. make him say something else in this clip
+10. which image or clip models can I use
+
+## zebracat-repurpose
+1. cut my podcast into shorts
+2. turn this webinar into clips
+3. add captions to my video
+4. make this vertical / reframe for TikTok
+5. transcribe this / give me the text of this video
+6. remove the ums / clean up the pauses
+7. will this go viral
+8. a reaction video for my app demo
+9. upscale this to 4K
+10. remove the background
