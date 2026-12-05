@@ -22,9 +22,9 @@ the user's plan can use it, how it is priced), `list_presets` / `zebracat preset
 | `motion_graphics` | animated type, charts, diagrams, icons | data stories, explainers, product facts, list videos | paid plans only; no visual style |
 | `animation_3d` | a 3D animated film | mascots, kids' stories, product worlds | paid plans only; no visual style |
 
-**Presenters and avatars:** there is no separate "AI Avatar" type any more. A presenter is an
-`ai_video` with that person on camera: pass their portrait as `uploads: [{url, kind: "person"}]`
-(zebracat-avatar stores the URL in `AVATAR-<NAME>.md`). The old `video_type: ai_avatar` on the v1
+**People and characters:** there is no separate "AI Avatar" type any more. A person on camera is an
+`ai_video` with them in it: pass their picture as `uploads: [{url, kind: "person"}]`
+(zebracat-avatar stores it as `Picture` in `AVATAR-<NAME>.md`). The old `video_type: ai_avatar` on the v1
 endpoints maps to exactly that.
 
 ## Audio modes (`audio_mode`)

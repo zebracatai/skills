@@ -114,7 +114,7 @@ Verify:
 
 ```bash
 zebracat auth status
-zebracat whoami
+zebracat auth whoami
 ```
 
 ### Option C — REST (no CLI, no MCP)
@@ -122,7 +122,7 @@ zebracat whoami
 Set `ZEBRACAT_API_KEY` and call the public API directly:
 
 ```bash
-curl -sS https://api.zebracat.ai/api/v1/public/account/balance \
+curl -sS https://api.zebracat.ai/api/v1/public/account \
   -H "X-API-KEY: $ZEBRACAT_API_KEY"
 ```
 

@@ -67,7 +67,7 @@ ON-SCREEN TEXT (show literally):
 
 ## Mood
 
-Mood drives music, pacing, and voice delivery. Be specific: "calm and reassuring", "fast and hype", "playful", "serious and authoritative". Pass as `mood=` / `--mood`. Match the mood to the style — a hype mood with a soft Ghibli style fights itself.
+Mood drives music, pacing, and voice delivery. Be specific: "calm and reassuring", "fast and hype", "playful", "serious and authoritative". Write it in the brief in plain words: the v2 engine has no separate mood field. Match the mood to the style — a hype mood with a soft Ghibli style fights itself.
 
 ## Language separation (non-English videos)
 

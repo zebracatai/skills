@@ -14,7 +14,7 @@ Error → cause → action. Covers all three transports (MCP, CLI, REST).
 | MCP tools listed but auth fails | OAuth consent not completed | Trigger any MCP call to open the browser consent flow, then retry. |
 | CLI: `zebracat auth status` non-zero | No login / expired / no key | `zebracat auth login` (paste an API key) or `export ZEBRACAT_API_KEY=sk-…`. |
 
-> Hard rule: `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP. See [CLAUDE.md](../CLAUDE.md).
+> Hard rule: `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP. Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md.
 
 ## REST equivalents (REST mode only)
 
@@ -45,14 +45,14 @@ is https://api.zebracat.ai/docs/guides/errors.md.
 |--------|--------|
 | `api_key_billing_pending` | This server has not switched API-key billing on. Plans and quotes work; to generate, use MCP/OAuth (plan credits). Tell the user once. |
 | `video_model_insufficient_credits`, `character_lipsync_credits` (402) | The balance does not cover Generate: show `required_usd` / `available_usd` and the top-up `hint`, or make the video shorter or cheaper. |
-| any 402 with `type: insufficient_funds` (`insufficient_credits`, `insufficient_balance`, …) | Out of credits or dollars. Show the quote and point to billing. |
+| any 402 with `type: insufficient_funds` (`insufficient_credits`, `insufficient_balance`, …) | Out of credits or dollars. Show the quote and the `topup_url` (API key) or `upgrade_url` (plan) the 402 carries. |
 | `rev_conflict` (409) | The plan changed since you read it: `get_plan`, then retry with the new `rev`. |
 | `plan_not_ready` (409) | Still planning: keep polling `get_video`. |
 | `too_many_runs` (429) | Too many plans in progress. Wait for one to reach `plan_ready`, then retry. |
 | `concurrency_limit` / `daily_limit` (429) | Wait `Retry-After` seconds. |
 | `studio_allowance` (429) | Plan-chat allowance used up; wait `retry_after_s`, or use `edit_plan`. |
 | `director_v2_too_long` | The plan is longer than the account may generate: `set_duration` to the `shorten_to` seconds. |
-| `director_v2_replan` | An old AI Avatar plan: ask `chat_plan` to make it an AI video with the presenter speaking. |
+| `director_v2_replan` | An old AI Avatar plan: ask `chat_plan` to make it an AI video with the person speaking. |
 | `clone_topic_required` | A `remix` / `remake_niche` clone needs `topic`: ask the user what their video is about. |
 | `already_generating` (409) | Cancel came too late: the video is being generated. |
 | `401` / `403` | Bad key, expired login, or another account's task. |

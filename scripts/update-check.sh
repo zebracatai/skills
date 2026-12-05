@@ -20,7 +20,6 @@ SKILL_DIR="${ZEBRACAT_SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
 STATE_DIR="${ZEBRACAT_SKILLS_STATE:-$HOME/.zebracat-skills}"
 CACHE_FILE="$STATE_DIR/last-update-check"
 VERSION_FILE="$SKILL_DIR/VERSION"
-LOCAL_SKILL_MD="$SKILL_DIR/SKILL.md"
 REMOTE_URL="${ZEBRACAT_REMOTE_URL:-https://raw.githubusercontent.com/zebracatai/skills/main/VERSION}"
 
 # --force busts the cache.
@@ -37,10 +36,6 @@ fi
 LOCAL=""
 if [ -f "$VERSION_FILE" ]; then
   LOCAL="$(tr -d '[:space:]' < "$VERSION_FILE" 2>/dev/null || true)"
-fi
-# Fallback: read version: from a SKILL.md frontmatter (subdir-only installs).
-if [ -z "$LOCAL" ] && [ -f "$LOCAL_SKILL_MD" ]; then
-  LOCAL="$(awk '/^---/{c++; next} c==1 && /^version:/{gsub(/^version:[[:space:]]*/,""); gsub(/[[:space:]]*#.*$/,""); gsub(/[[:space:]]/,""); print; exit}' "$LOCAL_SKILL_MD" 2>/dev/null || true)"
 fi
 if [ -z "$LOCAL" ]; then
   exit 0  # No VERSION → skip silently.

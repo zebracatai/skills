@@ -1,22 +1,19 @@
 ---
-version: 1.3.1
 name: zebracat-brand
 description: |
-  Set up and manage a Zebracat brand kit — name, logo, colors, fonts, and voice/tone — so every
-  video comes out on-brand. Browse existing brands, create a new one, or update one, then reuse it.
-  Use when: (1) "set up my brand", "create a brand kit", "add our logo and colors", "make videos
-  on-brand"; (2) "what brands do I have", "update my brand colors/font/logo"; (3) establishing a
-  reusable brand identity BEFORE making branded videos.
-  Returns a brand (id + identity assets) that zebracat-video reuses so footage, colors, and tone
-  match the brand. Chain signal: after a brand is ready, offer to make an on-brand video
-  (zebracat-video). If the user says a brand action AND a video action in one request, set up the
-  brand first, then hand off.
-  NOT for: generating videos (use zebracat-video), designing a presenter/character
-  (use zebracat-avatar), or cloning a voice (use zebracat-voice).
-argument-hint: "[brand name or 'list']"
-homepage: https://zebracat.ai
-allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*
+  Set up and manage a Zebracat brand kit (name, logo, colors, fonts, tone) so every video comes
+  out on-brand: list the brands, create one, update or delete one, then reuse it.
+  Use when the user says "set up my brand", "create a brand kit", "add our logo and colors",
+  "make videos on-brand", "what brands do I have", "update my brand colors / font / logo", or
+  wants a brand ready before branded videos. For a brand AND a video in one request, set up the
+  brand first, then zebracat-video.
+  Not for: making the video (zebracat-video), a person or character for videos
+  (zebracat-avatar), cloning a voice (zebracat-voice).
+allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
+  version: "1.3.1"
+  homepage: https://zebracat.ai
+  argument-hint: "[brand name or 'list']"
   openclaw:
     requires:
       env: [ZEBRACAT_API_KEY]
@@ -55,12 +52,18 @@ the user's language but stored as the API expects.
 
 ## Transport Detection (pick one silently)
 
-Same ladder as the suite — full version in [CLAUDE.md](../CLAUDE.md):
+Same ladder as the suite — full version: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
-1. **CLI (API key)** → 2. **REST (API key)** → 3. **MCP (OAuth, preferred)** → 4. **CLI (saved API key)** → 5. tell the user how to connect.
+1. **CLI (API key)** → 2. **REST (API key)** → 3. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix) → 4. **CLI (saved API key)** → 5. tell the user how to connect.
 
 > **Hard rule:** `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP OAuth. MCP lists, creates and
 > updates brand kits (`list_brands`, `create_brand`, `update_brand`); deleting one is CLI or REST.
+
+## Try this first
+
+> Set up my brand: Lumen, colors #1A1A2E and #F5C518, here is our logo.
+
+You get back the saved brand kit, ready for every video. Brand kits are free.
 
 ## Workflow
 

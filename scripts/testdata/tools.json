@@ -1,0 +1,5 @@
+{"tools": [
+  {"name": "create_video", "description": "Plan a video from a brief.", "category": "Videos"},
+  {"name": "get_video", "description": "Read one video.", "category": "Videos"},
+  {"name": "list_projects", "description": "Deprecated: use list_videos. Lists videos.", "category": "Videos"}
+], "count": 3}
