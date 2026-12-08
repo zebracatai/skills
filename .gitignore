@@ -17,5 +17,8 @@ node_modules/
 _ghskill_test/
 _install_test/
 
+# Release zips made by scripts/package.sh
+dist/
+
 # Python bytecode from the check scripts
 __pycache__/

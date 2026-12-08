@@ -14,11 +14,19 @@ Rules, for each folder that holds a SKILL.md:
     words          none of the banned words (in the skill folders and CLAUDE.md)
     try this first a "Try this first" heading
 
+And for the repo, when the files are there:
+
+    versions       VERSION, every SKILL.md metadata.version and the plugin manifests agree
+    cursor list    .cursor-plugin/plugin.json "skills" lists exactly the skill folders
+    README         names every skill folder
+    README table   the capabilities table is what scripts/readme_table.py makes
+
 Prints "file:line  why" for each finding and exits 1 if there is any.
 Standard library only, no regular expressions.
 """
 
 import argparse
+import json
 import os
 import sys
 
@@ -29,6 +37,14 @@ MCP_PREFIXES = ("mcp__zebracat__*", "mcp__plugin_zebracat_zebracat__*", "mcp__cl
 BANNED = ("Runware", "presenter-led", "avatar video", "talking avatar", "AI avatar presenter",
           "Autopilot", "billable minutes")
 SKIP_DIRS = {".git", "node_modules", "dist"}
+# (file, path to the version) for each manifest that carries the release version.
+MANIFESTS = (
+    (".claude-plugin/plugin.json", ("version",)),
+    (".claude-plugin/marketplace.json", ("plugins", 0, "version")),
+    (".codex-plugin/plugin.json", ("version",)),
+    (".cursor-plugin/plugin.json", ("version",)),
+    ("gemini-extension.json", ("version",)),
+)
 
 
 def skill_folders(root):
@@ -70,6 +86,71 @@ def front_matter(text):
         else:
             description = value.strip("\"'")
     return keys, description, end
+
+
+def metadata_version(text, end):
+    """The metadata.version of a SKILL.md front matter, or None."""
+    inside = False
+    for line in text.split("\n")[1:end]:
+        if line and not line[0].isspace():
+            inside = line.split(":", 1)[0].strip() == "metadata"
+            continue
+        if inside and line.strip().startswith("version:"):
+            return line.split(":", 1)[1].strip().strip("\"'")
+    return None
+
+
+def check_repo(root, folders, add):
+    """The repo-level checks; each runs only when its file is there."""
+    version_file = os.path.join(root, "VERSION")
+    if os.path.isfile(version_file):
+        with open(version_file, encoding="utf-8") as fh:
+            version = fh.read().strip()
+        for folder in folders:
+            rel = os.path.join(folder, "SKILL.md")
+            with open(os.path.join(root, rel), encoding="utf-8") as fh:
+                text = fh.read()
+            _, _, end = front_matter(text)
+            found = metadata_version(text, end)
+            if found != version:
+                add(rel, 1, f"metadata.version is {found!r}, VERSION is {version!r}")
+        for rel, keys in MANIFESTS:
+            if not os.path.isfile(os.path.join(root, rel)):
+                continue
+            with open(os.path.join(root, rel), encoding="utf-8") as fh:
+                value = json.load(fh)
+            for key in keys:
+                value = value[key]
+            if value != version:
+                add(rel, 1, f"version is {value!r}, VERSION is {version!r}")
+
+    cursor = os.path.join(root, ".cursor-plugin", "plugin.json")
+    if os.path.isfile(cursor):
+        with open(cursor, encoding="utf-8") as fh:
+            listed = [p.strip("./") for p in json.load(fh).get("skills", [])]
+        if sorted(listed) != folders:
+            add(".cursor-plugin/plugin.json", 1,
+                f"skills list {sorted(listed)} is not the skill folders {folders}")
+
+    readme = os.path.join(root, "README.md")
+    if os.path.isfile(readme):
+        with open(readme, encoding="utf-8") as fh:
+            text = fh.read()
+        for folder in folders:
+            if folder not in text:
+                add("README.md", 1, f"does not name the skill {folder}")
+        table = os.path.join(root, "scripts", "readme_table.py")
+        snapshot = os.path.join(root, "scripts", "capabilities.json")
+        if os.path.isfile(table) and os.path.isfile(snapshot):
+            sys.path.insert(0, os.path.dirname(table))
+            try:
+                import readme_table
+                with open(snapshot, encoding="utf-8") as fh:
+                    caps = json.load(fh)
+                if readme_table.splice(text, readme_table.render(caps)) != text:
+                    add("README.md", 1, "the capabilities table is not the generated one (run python3 scripts/readme_table.py)")
+            finally:
+                sys.path.pop(0)
 
 
 def check(root):
@@ -125,6 +206,7 @@ def check(root):
                     add(rel, lineno, "link leaves the skill folder (a single-skill install does not have it)")
                 if in_skill and "update-check.sh" in line:
                     add(rel, lineno, "calls the repo-root scripts/update-check.sh (not in a single-skill install)")
+    check_repo(root, folders, add)
     return findings
 
 

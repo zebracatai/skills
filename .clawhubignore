@@ -8,3 +8,8 @@ scripts/not-covered.txt
 scripts/testdata/
 scripts/check_skills.py
 scripts/test_check_skills.py
+scripts/readme_table.py
+scripts/capabilities.json
+scripts/package.sh
+dist/
+scripts/test_readme_table.py

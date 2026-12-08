@@ -42,6 +42,10 @@ zebracat-skills/
 │   ├── test_check_names.py     # Offline tests for it (fixtures in testdata/)
 │   ├── check_skills.py         # Front matter per spec, 300 lines, self-contained, MCP prefixes, words
 │   ├── test_check_skills.py    # Offline tests for it
+│   ├── readme_table.py         # README category table from GET /capabilities (between markers)
+│   ├── test_readme_table.py    # Offline tests for it
+│   ├── capabilities.json       # Snapshot of GET /capabilities the table is made from (--refresh)
+│   ├── package.sh              # dist/<skill>.zip per skill, for Claude.ai upload and the release
 │   ├── names-allow.txt         # Old names a file may mention on purpose
 │   └── not-covered.txt         # Live MCP tools no skill names yet, with a reason
 ├── zebracat-video/             # Flagship producer skill

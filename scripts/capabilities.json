@@ -1,0 +1,2418 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "about": "Every public capability once, with its name on each surface: `api` (the OpenAPI operationId under /api/v1/public), `mcp` (the MCP tool), `cli` (the `zebracat` command), `guide` (/docs/guides/<slug>.md). A null side says why in `why`. `category` is one of the nine categories every surface groups by; `pending` names the package that adds a side still in flight. Tests on each surface hold it to this table.",
+  "categories": [
+    "Videos",
+    "Remake a video",
+    "Media tools",
+    "Inspiration",
+    "Catalogs",
+    "Library",
+    "Publish",
+    "Account",
+    "Webhooks",
+    "Workflows",
+    "Legacy"
+  ],
+  "own_tags": {
+    "Workflows": "Workflows (category 9) is served only where its routes are on: a server without them lists neither the category nor its rows."
+  },
+  "capabilities": [
+    {
+      "id": "videos.create",
+      "category": "Videos",
+      "section": "Make a video",
+      "method": "POST",
+      "path": "/videos",
+      "api": "create_video",
+      "mcp": "create_video",
+      "cli": "video create",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.from_link",
+      "category": "Videos",
+      "section": "Make a video",
+      "method": "POST",
+      "path": "/videos/from-link",
+      "api": "plan_ad_variants",
+      "mcp": "plan_ad_variants",
+      "cli": "video from-link",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "described in the reference only"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "videos.from_link_get",
+      "category": "Videos",
+      "section": "Make a video",
+      "method": "GET",
+      "path": "/videos/from-link/{job_id}",
+      "api": "get_ad_variants",
+      "mcp": "get_ad_variants",
+      "cli": "video from-link status",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "described in the reference only"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "videos.plan_and_wait",
+      "category": "Videos",
+      "section": "Make a video",
+      "method": null,
+      "path": null,
+      "api": null,
+      "mcp": "plan_video",
+      "cli": "create",
+      "guide": "video-lifecycle",
+      "since": "v1",
+      "why": {
+        "api": "`POST /videos`, then `GET /videos/{task_id}` until the plan is ready (the MCP tool waits in one call)"
+      }
+    },
+    {
+      "id": "videos.plan.get",
+      "category": "Videos",
+      "section": "The plan",
+      "method": "GET",
+      "path": "/videos/{task_id}/plan",
+      "api": "get_video_plan",
+      "mcp": "get_plan",
+      "cli": "plan show",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.plan.edit",
+      "category": "Videos",
+      "section": "The plan",
+      "method": "POST",
+      "path": "/videos/{task_id}/plan/edit",
+      "api": "edit_video_plan",
+      "mcp": "edit_plan",
+      "cli": "plan edit",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.plan.chat",
+      "category": "Videos",
+      "section": "The plan",
+      "method": "POST",
+      "path": "/videos/{task_id}/plan/chat",
+      "api": "chat_video_plan",
+      "mcp": "chat_plan",
+      "cli": "plan chat",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.plan.undo",
+      "category": "Videos",
+      "section": "The plan",
+      "method": "POST",
+      "path": "/videos/{task_id}/plan/undo",
+      "api": "undo_video_plan",
+      "mcp": "undo_plan",
+      "cli": "plan undo",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.edit.read",
+      "category": "Videos",
+      "section": "Edit a made video",
+      "method": "GET",
+      "path": "/videos/{task_id}/edits",
+      "api": "get_video_edits",
+      "mcp": "get_video_edits",
+      "cli": "video edits",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "described in the reference only"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "videos.edit",
+      "category": "Videos",
+      "section": "Edit a made video",
+      "method": "POST",
+      "path": "/videos/{task_id}/edits",
+      "api": "edit_video",
+      "mcp": "edit_video",
+      "cli": "video edit",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "described in the reference only"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "videos.edit.undo",
+      "category": "Videos",
+      "section": "Edit a made video",
+      "method": null,
+      "path": null,
+      "api": null,
+      "mcp": "undo_video_edit",
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "api": "GET /videos/{task_id}/edits answers the render; undo is an MCP tool for now",
+        "cli": "not in the CLI yet",
+        "guide": "described in the reference only"
+      }
+    },
+    {
+      "id": "videos.edit.result",
+      "category": "Videos",
+      "section": "Edit a made video",
+      "method": null,
+      "path": null,
+      "api": null,
+      "mcp": "get_edited_video",
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "api": "GET /videos/{task_id}/edits answers the render; undo is an MCP tool for now",
+        "cli": "not in the CLI yet",
+        "guide": "described in the reference only"
+      }
+    },
+    {
+      "id": "videos.answer",
+      "category": "Videos",
+      "section": "The plan",
+      "method": "POST",
+      "path": "/videos/{task_id}/answer",
+      "api": "answer_video_question",
+      "mcp": "answer_video_question",
+      "cli": "video answer",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.quote",
+      "category": "Videos",
+      "section": "Quote and generate",
+      "method": "GET",
+      "path": "/videos/{task_id}/quote",
+      "api": "quote_video",
+      "mcp": "quote_video",
+      "cli": "video quote",
+      "guide": "idempotency-and-dry-run",
+      "since": "v1"
+    },
+    {
+      "id": "videos.generate",
+      "category": "Videos",
+      "section": "Quote and generate",
+      "method": "POST",
+      "path": "/videos/{task_id}/generate",
+      "api": "generate_video",
+      "mcp": "generate_video",
+      "cli": "video generate",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.get",
+      "category": "Videos",
+      "section": "Read, list, cancel, download",
+      "method": "GET",
+      "path": "/videos/{task_id}",
+      "api": "get_video",
+      "mcp": "get_video",
+      "cli": "video get",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.list",
+      "category": "Videos",
+      "section": "Read, list, cancel, download",
+      "method": "GET",
+      "path": "/videos",
+      "api": "list_videos",
+      "mcp": "list_videos",
+      "cli": "video list",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.cancel",
+      "category": "Videos",
+      "section": "Read, list, cancel, download",
+      "method": "POST",
+      "path": "/videos/{task_id}/cancel",
+      "api": "cancel_video_plan",
+      "mcp": "cancel_video",
+      "cli": "video cancel",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.download",
+      "category": "Videos",
+      "section": "Read, list, cancel, download",
+      "method": "GET",
+      "path": "/videos/{task_id}/download",
+      "api": "download_video_file",
+      "mcp": null,
+      "cli": "video download",
+      "guide": "video-lifecycle",
+      "since": "2026-11-20",
+      "why": {
+        "mcp": "the finished file's link is in `get_video`'s answer"
+      }
+    },
+    {
+      "id": "videos.rename",
+      "category": "Videos",
+      "section": "Read, list, cancel, download",
+      "method": "PUT",
+      "path": "/projects/{project_id}",
+      "api": "rename_project",
+      "mcp": null,
+      "cli": "video rename",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "not offered to agents yet",
+        "guide": "described in the reference only"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "videos.delete",
+      "category": "Videos",
+      "section": "Read, list, cancel, download",
+      "method": "DELETE",
+      "path": "/projects/{project_id}",
+      "api": "delete_project",
+      "mcp": null,
+      "cli": "video delete",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "deleting a video is left to the dashboard and the API",
+        "guide": "described in the reference only"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "videos.list_projects",
+      "category": "Videos",
+      "section": "Older ways to read a video (deprecated)",
+      "method": "GET",
+      "path": "/projects",
+      "api": "list_projects",
+      "mcp": "list_projects",
+      "cli": null,
+      "guide": "video-lifecycle",
+      "since": "v1",
+      "why": {
+        "cli": "`video list` (`GET /videos`)"
+      }
+    },
+    {
+      "id": "videos.task_status",
+      "category": "Videos",
+      "section": "Older ways to read a video (deprecated)",
+      "method": "GET",
+      "path": "/video/status",
+      "api": "get_video_task_status",
+      "mcp": "get_video_status",
+      "cli": "video status",
+      "guide": "video-lifecycle",
+      "since": "v1"
+    },
+    {
+      "id": "videos.latest",
+      "category": "Videos",
+      "section": "Older ways to read a video (deprecated)",
+      "method": "POST",
+      "path": "/latest_videos",
+      "api": "list_latest_videos",
+      "mcp": "list_latest_videos",
+      "cli": null,
+      "guide": "video-lifecycle",
+      "since": "v1",
+      "why": {
+        "cli": "`video list` (`GET /videos`)"
+      }
+    },
+    {
+      "id": "videos.cancel_old_path",
+      "category": "Videos",
+      "section": "Older ways to read a video (deprecated)",
+      "method": "POST",
+      "path": "/video/{task_id}/cancel",
+      "api": "cancel_video",
+      "mcp": null,
+      "cli": null,
+      "guide": "video-lifecycle",
+      "since": "v1",
+      "why": {
+        "mcp": "`cancel_video` (`POST /videos/{task_id}/cancel`)",
+        "cli": "`video cancel` (`POST /videos/{task_id}/cancel`)"
+      }
+    },
+    {
+      "id": "videos.download_old_path",
+      "category": "Videos",
+      "section": "Older ways to read a video (deprecated)",
+      "method": "GET",
+      "path": "/video/{task_id}/download",
+      "api": "download_video",
+      "mcp": null,
+      "cli": null,
+      "guide": "video-lifecycle",
+      "since": "v1",
+      "why": {
+        "mcp": "the link is in `get_video`'s answer",
+        "cli": "`video download` (`GET /videos/{task_id}/download`)"
+      }
+    },
+    {
+      "id": "videos.get_project",
+      "category": "Videos",
+      "section": "Older ways to read a video (deprecated)",
+      "method": null,
+      "path": null,
+      "api": null,
+      "mcp": "get_project",
+      "cli": null,
+      "guide": "video-lifecycle",
+      "since": "v1",
+      "why": {
+        "api": "`GET /videos/{task_id}`",
+        "cli": "`video get`"
+      }
+    },
+    {
+      "id": "remake.clone",
+      "category": "Remake a video",
+      "section": "Clone",
+      "method": "POST",
+      "path": "/video/clone",
+      "api": "clone_video",
+      "mcp": "clone_video",
+      "cli": "video clone",
+      "guide": "clone",
+      "since": "v1"
+    },
+    {
+      "id": "remake.translate",
+      "category": "Remake a video",
+      "section": "Translate",
+      "method": "POST",
+      "path": "/video/translate",
+      "api": "translate_video",
+      "mcp": "translate_video",
+      "cli": "video translate",
+      "guide": "translate",
+      "since": "v1"
+    },
+    {
+      "id": "remake.swap",
+      "category": "Remake a video",
+      "section": "Character swap",
+      "method": "POST",
+      "path": "/character-swap",
+      "api": "character_swap",
+      "mcp": "swap_character",
+      "cli": "swap",
+      "guide": "character-swap",
+      "since": "v1"
+    },
+    {
+      "id": "remake.swap.analyze",
+      "category": "Remake a video",
+      "section": "Character swap",
+      "method": "POST",
+      "path": "/character-swap/analyze",
+      "api": "character_swap_analyze",
+      "mcp": "analyze_character_swap",
+      "cli": null,
+      "guide": "character-swap",
+      "since": "v1",
+      "why": {
+        "cli": "`swap` runs the analysis itself"
+      }
+    },
+    {
+      "id": "remake.swap.options",
+      "category": "Remake a video",
+      "section": "Character swap",
+      "method": "GET",
+      "path": "/character-swap/options",
+      "api": "character_swap_options",
+      "mcp": "get_character_swap_options",
+      "cli": "swap options",
+      "guide": "character-swap",
+      "since": "v1"
+    },
+    {
+      "id": "remake.swap.get",
+      "category": "Remake a video",
+      "section": "Character swap",
+      "method": "GET",
+      "path": "/character-swap/{job_id}",
+      "api": "character_swap_job",
+      "mcp": "get_character_swap",
+      "cli": "swap status",
+      "guide": "character-swap",
+      "since": "v1"
+    },
+    {
+      "id": "media.models",
+      "category": "Media tools",
+      "section": "Images and clips",
+      "method": "GET",
+      "path": "/media/models",
+      "api": "list_media_models",
+      "mcp": "list_media_models",
+      "cli": "media models",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.image",
+      "category": "Media tools",
+      "section": "Images and clips",
+      "method": "POST",
+      "path": "/images/generate",
+      "api": "create_image",
+      "mcp": "generate_image",
+      "cli": "media image",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.clip",
+      "category": "Media tools",
+      "section": "Images and clips",
+      "method": "POST",
+      "path": "/clips/generate",
+      "api": "create_clip",
+      "mcp": "generate_clip",
+      "cli": "media clip",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.reframe",
+      "category": "Media tools",
+      "section": "Reframe",
+      "method": "POST",
+      "path": "/media/reframe",
+      "api": "reframe_video",
+      "mcp": "reframe_video",
+      "cli": "media reframe",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.upscale",
+      "category": "Media tools",
+      "section": "Upscale",
+      "method": "POST",
+      "path": "/media/upscale",
+      "api": "upscale_media",
+      "mcp": null,
+      "cli": "media upscale",
+      "guide": null,
+      "since": "2026-12-01",
+      "why": {
+        "mcp": "not offered to agents yet",
+        "guide": "described in the reference only"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.remove_background",
+      "category": "Media tools",
+      "section": "Remove the background",
+      "method": "POST",
+      "path": "/media/remove-background",
+      "api": "remove_background",
+      "mcp": null,
+      "cli": "media remove-background",
+      "guide": "media-tools",
+      "since": "2026-12-01",
+      "why": {
+        "mcp": "not offered to agents yet"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.avatar_talk",
+      "category": "Media tools",
+      "section": "Talking photo",
+      "method": "POST",
+      "path": "/avatars/talk",
+      "api": "create_avatar_video",
+      "mcp": "create_avatar_video",
+      "cli": "media avatar-talk",
+      "guide": null,
+      "since": "2026-12-01",
+      "why": {
+        "guide": "described in the reference only"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.lipsync",
+      "category": "Media tools",
+      "section": "Lip-sync",
+      "method": "POST",
+      "path": "/media/lipsync",
+      "api": "lipsync_video",
+      "mcp": "lipsync_video",
+      "cli": "media lipsync",
+      "guide": null,
+      "since": "2026-12-01",
+      "why": {
+        "guide": "described in the reference only"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.reactions",
+      "category": "Media tools",
+      "section": "Reaction videos",
+      "method": "GET",
+      "path": "/media/reactions",
+      "api": "list_reactions",
+      "mcp": "list_reactions",
+      "cli": "media reactions",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.reaction",
+      "category": "Media tools",
+      "section": "Reaction videos",
+      "method": "POST",
+      "path": "/media/reaction",
+      "api": "create_reaction_video",
+      "mcp": "create_reaction_video",
+      "cli": "media reaction",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.clips",
+      "category": "Media tools",
+      "section": "Clips from a long video",
+      "method": "POST",
+      "path": "/videos/clips",
+      "api": "create_clips",
+      "mcp": "create_clips",
+      "cli": "media clips",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.captions",
+      "category": "Media tools",
+      "section": "Add captions",
+      "method": "POST",
+      "path": "/media/captions",
+      "api": "add_captions",
+      "mcp": "add_captions",
+      "cli": "media captions",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.transcribe",
+      "category": "Media tools",
+      "section": "Video to text",
+      "method": "POST",
+      "path": "/media/transcribe",
+      "api": "transcribe_media",
+      "mcp": "transcribe_media",
+      "cli": "media transcribe",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.remove_fillers",
+      "category": "Media tools",
+      "section": "Remove filler words",
+      "method": "POST",
+      "path": "/media/remove-fillers",
+      "api": "remove_filler_words",
+      "mcp": "remove_filler_words",
+      "cli": "media remove-fillers",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "audio.music",
+      "category": "Media tools",
+      "section": "Music and sound effects",
+      "method": "POST",
+      "path": "/audio/music",
+      "api": "generate_music",
+      "mcp": "generate_music",
+      "cli": "media music",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "audio.sound_effect",
+      "category": "Media tools",
+      "section": "Music and sound effects",
+      "method": "POST",
+      "path": "/audio/sound-effects",
+      "api": "generate_sound_effect",
+      "mcp": "generate_sound_effect",
+      "cli": "media sound-effect",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.get",
+      "category": "Media tools",
+      "section": "Media jobs",
+      "method": "GET",
+      "path": "/media/{media_id}",
+      "api": "get_media",
+      "mcp": "get_media",
+      "cli": "media get",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.virality",
+      "category": "Media tools",
+      "section": "Virality score",
+      "method": "POST",
+      "path": "/virality",
+      "api": "score_virality",
+      "mcp": "score_virality",
+      "cli": "media virality",
+      "guide": "media-tools",
+      "since": "v2",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "media.virality.video",
+      "category": "Media tools",
+      "section": "Virality score",
+      "method": "GET",
+      "path": "/videos/{task_id}/virality",
+      "api": "get_video_virality",
+      "mcp": null,
+      "cli": "video virality",
+      "guide": "media-tools",
+      "since": "v2",
+      "why": {
+        "mcp": "score_virality takes task_id"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6a)"
+    },
+    {
+      "id": "inspiration.search",
+      "category": "Inspiration",
+      "section": "Viral videos",
+      "method": "GET",
+      "path": "/inspiration",
+      "api": "search_inspiration",
+      "mcp": "search_inspiration",
+      "cli": "inspiration search",
+      "guide": null,
+      "since": "2026-11-20",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "inspiration.transcript",
+      "category": "Inspiration",
+      "section": "Viral videos",
+      "method": "GET",
+      "path": "/inspiration/{video_id}/transcript",
+      "api": "get_inspiration_transcript",
+      "mcp": "get_inspiration_transcript",
+      "cli": "inspiration transcript",
+      "guide": null,
+      "since": "2026-11-20",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.video_types",
+      "category": "Catalogs",
+      "section": "Video types and models",
+      "method": "GET",
+      "path": "/video/types",
+      "api": "list_video_types",
+      "mcp": "list_video_types",
+      "cli": "video types",
+      "guide": null,
+      "since": "2026-11-20",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.models",
+      "category": "Catalogs",
+      "section": "Video types and models",
+      "method": "GET",
+      "path": "/video/models",
+      "api": "list_video_models",
+      "mcp": "list_video_models",
+      "cli": "model list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.presets",
+      "category": "Catalogs",
+      "section": "Presets",
+      "method": "GET",
+      "path": "/video/presets",
+      "api": "list_video_presets",
+      "mcp": "list_presets",
+      "cli": "preset list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.voices",
+      "category": "Catalogs",
+      "section": "Voices",
+      "method": "GET",
+      "path": "/voices",
+      "api": "list_voices",
+      "mcp": "list_voices",
+      "cli": "voice list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.languages",
+      "category": "Catalogs",
+      "section": "Languages",
+      "method": "GET",
+      "path": "/video/languages",
+      "api": "list_languages",
+      "mcp": "list_languages",
+      "cli": "language list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.translate_languages",
+      "category": "Catalogs",
+      "section": "Languages",
+      "method": "GET",
+      "path": "/video/translate/languages",
+      "api": "translate_languages",
+      "mcp": "list_translate_languages",
+      "cli": "language list --translate",
+      "guide": "translate",
+      "since": "v1"
+    },
+    {
+      "id": "catalogs.visual_styles",
+      "category": "Catalogs",
+      "section": "Visual styles",
+      "method": "GET",
+      "path": "/visual_styles",
+      "api": "list_visual_styles",
+      "mcp": "list_visual_styles",
+      "cli": "style list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.music",
+      "category": "Catalogs",
+      "section": "Music",
+      "method": "POST",
+      "path": "/music",
+      "api": "list_music",
+      "mcp": "list_music",
+      "cli": "music list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.music.search",
+      "category": "Catalogs",
+      "section": "Music",
+      "method": "POST",
+      "path": "/music/search",
+      "api": "search_music",
+      "mcp": "search_music",
+      "cli": "music search",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.backgrounds",
+      "category": "Catalogs",
+      "section": "Brainrot backgrounds",
+      "method": "GET",
+      "path": "/video/backgrounds",
+      "api": "list_video_backgrounds",
+      "mcp": "list_brainrot_backgrounds",
+      "cli": "background list",
+      "guide": null,
+      "since": "2026-11-20",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.templates",
+      "category": "Catalogs",
+      "section": "Templates",
+      "method": "GET",
+      "path": "/templates",
+      "api": "list_templates",
+      "mcp": "list_templates",
+      "cli": "template list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.templates.resolve",
+      "category": "Catalogs",
+      "section": "Templates",
+      "method": "POST",
+      "path": "/templates/resolve",
+      "api": "resolve_template",
+      "mcp": "resolve_template",
+      "cli": "template resolve",
+      "guide": null,
+      "since": "2026-11-20",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "catalogs.avatars",
+      "category": "Catalogs",
+      "section": "Stock avatars",
+      "method": "GET",
+      "path": "/avatars",
+      "api": "list_avatars",
+      "mcp": "list_avatars",
+      "cli": "avatar list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.uploads.create",
+      "category": "Library",
+      "section": "Uploads",
+      "method": "POST",
+      "path": "/uploads",
+      "api": "upload_file",
+      "mcp": null,
+      "cli": "upload",
+      "guide": "uploads",
+      "since": "v1",
+      "why": {
+        "mcp": "an assistant cannot send a file: it asks for `create_upload_link` and the user's browser uploads"
+      }
+    },
+    {
+      "id": "library.uploads.link",
+      "category": "Library",
+      "section": "Uploads",
+      "method": "POST",
+      "path": "/uploads/link",
+      "api": "create_upload_link",
+      "mcp": "create_upload_link",
+      "cli": null,
+      "guide": "uploads",
+      "since": "2026-11-20",
+      "why": {
+        "cli": "the CLI sends the file itself (`upload`)"
+      }
+    },
+    {
+      "id": "library.uploads.list",
+      "category": "Library",
+      "section": "Uploads",
+      "method": "GET",
+      "path": "/uploads",
+      "api": "list_uploads",
+      "mcp": "list_uploads",
+      "cli": "upload list",
+      "guide": "uploads",
+      "since": "2026-11-20"
+    },
+    {
+      "id": "library.media.list",
+      "category": "Library",
+      "section": "Uploads",
+      "method": null,
+      "path": null,
+      "api": null,
+      "mcp": "list_media",
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "api": "use `list_uploads` (`GET /uploads`)",
+        "cli": "use `zebracat upload list`",
+        "guide": "deprecated MCP tool; `list_uploads` replaces it"
+      }
+    },
+    {
+      "id": "library.uploads.send_to_link",
+      "category": "Library",
+      "section": "Uploads",
+      "method": "PUT",
+      "path": "/uploads/link/{token}",
+      "api": "upload_to_link",
+      "mcp": null,
+      "cli": null,
+      "guide": "uploads",
+      "since": "2026-11-20",
+      "why": {
+        "mcp": "the link is sent to by the person or script holding the file, not by an agent tool",
+        "cli": "the CLI sends the file itself (`upload`)"
+      }
+    },
+    {
+      "id": "library.characters.list",
+      "category": "Library",
+      "section": "Characters",
+      "method": "GET",
+      "path": "/characters",
+      "api": "list_characters",
+      "mcp": "list_characters",
+      "cli": "character list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.characters.create",
+      "category": "Library",
+      "section": "Characters",
+      "method": "POST",
+      "path": "/characters",
+      "api": "create_character",
+      "mcp": "create_character",
+      "cli": "character create",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.characters.suggest",
+      "category": "Library",
+      "section": "Characters",
+      "method": "POST",
+      "path": "/characters/suggest",
+      "api": "suggest_character",
+      "mcp": null,
+      "cli": "character suggest",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "the assistant writes the description itself and calls `create_character`",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.characters.get",
+      "category": "Library",
+      "section": "Characters",
+      "method": "GET",
+      "path": "/characters/{id}",
+      "api": "get_character",
+      "mcp": null,
+      "cli": "character get",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "`list_characters` answers every character",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.characters.update",
+      "category": "Library",
+      "section": "Characters",
+      "method": "PUT",
+      "path": "/characters/{id}",
+      "api": "update_character",
+      "mcp": "update_character",
+      "cli": "character update",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.characters.patch",
+      "category": "Library",
+      "section": "Characters",
+      "method": "PATCH",
+      "path": "/characters/{id}",
+      "api": "partial_update_character",
+      "mcp": null,
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "`update_character` sends only the fields given",
+        "cli": "`character update`",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.characters.delete",
+      "category": "Library",
+      "section": "Characters",
+      "method": "DELETE",
+      "path": "/characters/{id}",
+      "api": "delete_character",
+      "mcp": "delete_character",
+      "cli": "character delete",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.brands.list",
+      "category": "Library",
+      "section": "Brand kits",
+      "method": "GET",
+      "path": "/brands",
+      "api": "list_brands",
+      "mcp": "list_brands",
+      "cli": "brand list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.brands.create",
+      "category": "Library",
+      "section": "Brand kits",
+      "method": "POST",
+      "path": "/brands",
+      "api": "create_brand",
+      "mcp": "create_brand",
+      "cli": "brand create",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.brands.get",
+      "category": "Library",
+      "section": "Brand kits",
+      "method": "GET",
+      "path": "/brands/{pk}",
+      "api": "get_brand",
+      "mcp": null,
+      "cli": "brand get",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "`list_brands` answers every kit",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.brands.update",
+      "category": "Library",
+      "section": "Brand kits",
+      "method": "PUT",
+      "path": "/brands/{pk}",
+      "api": "update_brand_by_id",
+      "mcp": "update_brand",
+      "cli": "brand update",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.brands.patch",
+      "category": "Library",
+      "section": "Brand kits",
+      "method": "PATCH",
+      "path": "/brands/{pk}",
+      "api": "partial_update_brand_by_id",
+      "mcp": null,
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "`update_brand` sends only the fields given",
+        "cli": "`brand update`",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.brands.delete",
+      "category": "Library",
+      "section": "Brand kits",
+      "method": "DELETE",
+      "path": "/brands/{pk}",
+      "api": "delete_brand_by_id",
+      "mcp": null,
+      "cli": "brand delete",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "deleting a brand kit is left to the dashboard, the API and the CLI",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.brands.update_no_id",
+      "category": "Library",
+      "section": "Brand kits",
+      "method": "PUT",
+      "path": "/brands",
+      "api": "update_brand",
+      "mcp": null,
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "the older form without an id; agents use the `{pk}` route's tools",
+        "cli": "the CLI uses `/brands/{pk}`",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.brands.patch_no_id",
+      "category": "Library",
+      "section": "Brand kits",
+      "method": "PATCH",
+      "path": "/brands",
+      "api": "partial_update_brand",
+      "mcp": null,
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "the older form without an id; agents use the `{pk}` route's tools",
+        "cli": "the CLI uses `/brands/{pk}`",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.brands.delete_no_id",
+      "category": "Library",
+      "section": "Brand kits",
+      "method": "DELETE",
+      "path": "/brands",
+      "api": "delete_brand",
+      "mcp": null,
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "the older form without an id; agents use the `{pk}` route's tools",
+        "cli": "the CLI uses `/brands/{pk}`",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.voices.list",
+      "category": "Library",
+      "section": "Cloned voices",
+      "method": "GET",
+      "path": "/voice/clone",
+      "api": "list_clone_voices",
+      "mcp": "list_cloned_voices",
+      "cli": "voice clones",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.voices.clone",
+      "category": "Library",
+      "section": "Cloned voices",
+      "method": "POST",
+      "path": "/voice/clone",
+      "api": "create_clone_voice",
+      "mcp": "clone_voice",
+      "cli": "voice clone",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.voices.design",
+      "category": "Library",
+      "section": "Designed voices",
+      "method": "POST",
+      "path": "/voices/design",
+      "api": "design_voice",
+      "mcp": null,
+      "cli": "voice design",
+      "guide": null,
+      "since": "v2",
+      "why": {
+        "mcp": "not in MCP yet (ZEB-714 shipped the API and the dashboard first)",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.voices.design.save",
+      "category": "Library",
+      "section": "Designed voices",
+      "method": "POST",
+      "path": "/voices/design/{media_id}/save",
+      "api": "save_designed_voice",
+      "mcp": null,
+      "cli": "voice design save",
+      "guide": null,
+      "since": "v2",
+      "why": {
+        "mcp": "not in MCP yet (ZEB-714 shipped the API and the dashboard first)",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.voices.rename",
+      "category": "Library",
+      "section": "Cloned voices",
+      "method": "PATCH",
+      "path": "/voice/clone/{voice_id}",
+      "api": "rename_cloned_voice",
+      "mcp": null,
+      "cli": "voice rename",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "renaming is left to the dashboard and the API",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.voices.delete",
+      "category": "Library",
+      "section": "Cloned voices",
+      "method": "DELETE",
+      "path": "/voice/clone/{voice_id}",
+      "api": "delete_cloned_voice",
+      "mcp": "delete_cloned_voice",
+      "cli": "voice delete",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.avatars.clone",
+      "category": "Library",
+      "section": "Own avatars",
+      "method": "POST",
+      "path": "/avatars/clone",
+      "api": "clone_avatar",
+      "mcp": "create_avatar_from_image",
+      "cli": "avatar clone",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.avatars.clone_status",
+      "category": "Library",
+      "section": "Own avatars",
+      "method": "GET",
+      "path": "/avatars/clone/{avatar_id}",
+      "api": "clone_avatar_status",
+      "mcp": null,
+      "cli": "avatar clone status",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "no tool reads one avatar's progress yet; `list_avatars` lists it",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.avatars.looks",
+      "category": "Library",
+      "section": "Own avatars",
+      "method": "GET",
+      "path": "/avatars/{avatar_id}/looks",
+      "api": "list_avatar_looks",
+      "mcp": "list_avatar_looks",
+      "cli": "avatar looks",
+      "guide": null,
+      "since": "v2",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.avatars.looks.create",
+      "category": "Library",
+      "section": "Own avatars",
+      "method": "POST",
+      "path": "/avatars/{avatar_id}/looks",
+      "api": "create_avatar_look",
+      "mcp": "create_avatar_look",
+      "cli": "avatar look create",
+      "guide": null,
+      "since": "v2",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.avatars.looks.current",
+      "category": "Library",
+      "section": "Own avatars",
+      "method": "POST",
+      "path": "/avatars/{avatar_id}/looks/current",
+      "api": "set_avatar_look",
+      "mcp": "set_avatar_look",
+      "cli": "avatar look use",
+      "guide": null,
+      "since": "v2",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.avatars.looks.delete",
+      "category": "Library",
+      "section": "Own avatars",
+      "method": "DELETE",
+      "path": "/avatars/{avatar_id}/looks/{look_id}",
+      "api": "delete_avatar_look",
+      "mcp": null,
+      "cli": "avatar look delete",
+      "guide": null,
+      "since": "v2",
+      "why": {
+        "mcp": "looks are deleted on the Avatars page or by the API",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.styles.create",
+      "category": "Library",
+      "section": "Own visual styles",
+      "method": "POST",
+      "path": "/visual_styles",
+      "api": "create_visual_style",
+      "mcp": null,
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "later (own styles are not on MCP yet)",
+        "cli": "later (own styles are not in the CLI yet)",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.styles.activate",
+      "category": "Library",
+      "section": "Own visual styles",
+      "method": "PATCH",
+      "path": "/visual_styles",
+      "api": "activate_visual_style",
+      "mcp": null,
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "later (own styles are not on MCP yet)",
+        "cli": "later (own styles are not in the CLI yet)",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.styles.delete",
+      "category": "Library",
+      "section": "Own visual styles",
+      "method": "DELETE",
+      "path": "/visual_styles",
+      "api": "delete_visual_style",
+      "mcp": null,
+      "cli": null,
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "later (own styles are not on MCP yet)",
+        "cli": "later (own styles are not in the CLI yet)",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "library.glossaries.list",
+      "category": "Library",
+      "section": "Glossaries",
+      "method": "GET",
+      "path": "/glossaries",
+      "api": "list_glossaries",
+      "mcp": "list_glossaries",
+      "cli": "glossary list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.glossaries.create",
+      "category": "Library",
+      "section": "Glossaries",
+      "method": "POST",
+      "path": "/glossaries",
+      "api": "create_glossary",
+      "mcp": "create_glossary",
+      "cli": "glossary create",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.glossaries.get",
+      "category": "Library",
+      "section": "Glossaries",
+      "method": "GET",
+      "path": "/glossaries/{glossary_id}",
+      "api": "get_glossary",
+      "mcp": null,
+      "cli": "glossary get",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)",
+        "mcp": "`list_glossaries` answers every glossary with its terms"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.glossaries.update",
+      "category": "Library",
+      "section": "Glossaries",
+      "method": "PUT",
+      "path": "/glossaries/{glossary_id}",
+      "api": "update_glossary",
+      "mcp": "update_glossary",
+      "cli": "glossary update",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "library.glossaries.delete",
+      "category": "Library",
+      "section": "Glossaries",
+      "method": "DELETE",
+      "path": "/glossaries/{glossary_id}",
+      "api": "delete_glossary",
+      "mcp": "delete_glossary",
+      "cli": "glossary delete",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "publish.accounts.connect",
+      "category": "Publish",
+      "section": "Social accounts",
+      "method": "POST",
+      "path": "/scheduling/connect",
+      "api": "connect_platform",
+      "mcp": null,
+      "cli": "post connect",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "connecting an account needs the user's own browser sign-in on the dashboard",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "publish.accounts.list",
+      "category": "Publish",
+      "section": "Social accounts",
+      "method": "GET",
+      "path": "/scheduling/connected",
+      "api": "connected_platforms",
+      "mcp": "list_social_accounts",
+      "cli": "post connected",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "publish.accounts.disconnect",
+      "category": "Publish",
+      "section": "Social accounts",
+      "method": "POST",
+      "path": "/scheduling/disconnect",
+      "api": "disconnect_platform",
+      "mcp": null,
+      "cli": "post disconnect",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "mcp": "disconnecting an account is left to the dashboard",
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "publish.posts.create",
+      "category": "Publish",
+      "section": "Posts",
+      "method": "POST",
+      "path": "/scheduling/posts",
+      "api": "create_post",
+      "mcp": "schedule_post",
+      "cli": "post schedule",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "publish.posts.list",
+      "category": "Publish",
+      "section": "Posts",
+      "method": "GET",
+      "path": "/scheduling/posts/list",
+      "api": "list_posts",
+      "mcp": "list_scheduled_posts",
+      "cli": "post list",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "publish.posts.get",
+      "category": "Publish",
+      "section": "Posts",
+      "method": "GET",
+      "path": "/scheduling/posts/{scheduling_id}",
+      "api": "get_post",
+      "mcp": "get_post",
+      "cli": "post get",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "publish.posts.cancel",
+      "category": "Publish",
+      "section": "Posts",
+      "method": "DELETE",
+      "path": "/scheduling/posts/{scheduling_id}",
+      "api": "delete_post",
+      "mcp": "cancel_post",
+      "cli": "post cancel",
+      "guide": null,
+      "since": "v1",
+      "why": {
+        "guide": "no guide for this category yet (gap-docs G31 adds it)"
+      }
+    },
+    {
+      "id": "account.get",
+      "category": "Account",
+      "section": "Balance, prices and usage",
+      "method": "GET",
+      "path": "/account",
+      "api": "get_account",
+      "mcp": "get_balance",
+      "cli": "account show",
+      "guide": "auth-and-billing",
+      "since": "v1"
+    },
+    {
+      "id": "account.pricing",
+      "category": "Account",
+      "section": "Balance, prices and usage",
+      "method": "GET",
+      "path": "/pricing",
+      "api": "get_pricing",
+      "mcp": "get_pricing",
+      "cli": "account pricing",
+      "guide": "auth-and-billing",
+      "since": "v1"
+    },
+    {
+      "id": "account.usage",
+      "category": "Account",
+      "section": "Balance, prices and usage",
+      "method": "GET",
+      "path": "/credit/usage",
+      "api": "get_usage",
+      "mcp": "get_usage",
+      "cli": "account usage",
+      "guide": "auth-and-billing",
+      "since": "v1"
+    },
+    {
+      "id": "account.usage.detail",
+      "category": "Account",
+      "section": "Balance, prices and usage",
+      "method": "GET",
+      "path": "/credit/usage/detail",
+      "api": "get_usage_detail",
+      "mcp": null,
+      "cli": "account usage --detail",
+      "guide": "auth-and-billing",
+      "since": "v1",
+      "why": {
+        "mcp": "`get_usage` answers the totals; the per-call detail is for developers"
+      }
+    },
+    {
+      "id": "account.balance_and_purchases",
+      "category": "Account",
+      "section": "Balance, prices and usage",
+      "method": "GET",
+      "path": "/credit/purchase",
+      "api": "get_balance_and_purchases",
+      "mcp": null,
+      "cli": null,
+      "guide": "auth-and-billing",
+      "since": "v1",
+      "why": {
+        "mcp": "`get_balance`",
+        "cli": "`account show`"
+      }
+    },
+    {
+      "id": "account.topup",
+      "category": "Account",
+      "section": "API keys and top-up",
+      "method": "POST",
+      "path": "/credit/purchase",
+      "api": "purchase_credits",
+      "mcp": null,
+      "cli": null,
+      "guide": "auth-and-billing",
+      "since": "v1",
+      "why": {
+        "mcp": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)",
+        "cli": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)"
+      }
+    },
+    {
+      "id": "account.keys.list",
+      "category": "Account",
+      "section": "API keys and top-up",
+      "method": "GET",
+      "path": "/api_keys",
+      "api": "list_api_keys",
+      "mcp": null,
+      "cli": null,
+      "guide": "auth-and-billing",
+      "since": "v1",
+      "why": {
+        "mcp": "`get_balance` lists the keys, masked",
+        "cli": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)"
+      }
+    },
+    {
+      "id": "account.keys.create",
+      "category": "Account",
+      "section": "API keys and top-up",
+      "method": "POST",
+      "path": "/api_keys",
+      "api": "create_api_key",
+      "mcp": null,
+      "cli": null,
+      "guide": "auth-and-billing",
+      "since": "v1",
+      "why": {
+        "mcp": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)",
+        "cli": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)"
+      }
+    },
+    {
+      "id": "account.keys.get",
+      "category": "Account",
+      "section": "API keys and top-up",
+      "method": "GET",
+      "path": "/api_keys/{key_id}",
+      "api": "get_api_key",
+      "mcp": null,
+      "cli": null,
+      "guide": "auth-and-billing",
+      "since": "v1",
+      "why": {
+        "mcp": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)",
+        "cli": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)"
+      }
+    },
+    {
+      "id": "account.keys.update",
+      "category": "Account",
+      "section": "API keys and top-up",
+      "method": "PATCH",
+      "path": "/api_keys/{key_id}",
+      "api": "update_api_key",
+      "mcp": null,
+      "cli": null,
+      "guide": "auth-and-billing",
+      "since": "v1",
+      "why": {
+        "mcp": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)",
+        "cli": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)"
+      }
+    },
+    {
+      "id": "account.keys.delete",
+      "category": "Account",
+      "section": "API keys and top-up",
+      "method": "DELETE",
+      "path": "/api_keys/{key_id}",
+      "api": "delete_api_key",
+      "mcp": null,
+      "cli": null,
+      "guide": "auth-and-billing",
+      "since": "v1",
+      "why": {
+        "mcp": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)",
+        "cli": "dashboard only (owner D2: keys and top-ups are managed signed in to zebracat.ai)"
+      }
+    },
+    {
+      "id": "account.mcp.info",
+      "category": "Account",
+      "section": "What this API offers",
+      "method": "GET",
+      "path": "/mcp",
+      "api": "mcp_server_info",
+      "mcp": null,
+      "cli": null,
+      "guide": "mcp",
+      "since": "v1",
+      "why": {
+        "mcp": "describes the MCP server itself; an MCP client reads `tools/list`",
+        "cli": "the CLI ships its own list (`zebracat commands --json`)"
+      }
+    },
+    {
+      "id": "account.mcp.tools",
+      "category": "Account",
+      "section": "What this API offers",
+      "method": "GET",
+      "path": "/mcp/tools",
+      "api": "mcp_list_tools",
+      "mcp": null,
+      "cli": null,
+      "guide": "mcp",
+      "since": "v1",
+      "why": {
+        "mcp": "describes the MCP server itself; an MCP client reads `tools/list`",
+        "cli": "the CLI ships its own list (`zebracat commands --json`)"
+      }
+    },
+    {
+      "id": "account.mcp.skills",
+      "category": "Account",
+      "section": "What this API offers",
+      "method": "GET",
+      "path": "/mcp/skills",
+      "api": "mcp_list_skills",
+      "mcp": null,
+      "cli": null,
+      "guide": "mcp",
+      "since": "v1",
+      "why": {
+        "mcp": "describes the MCP server itself; an MCP client reads `tools/list`",
+        "cli": "the CLI ships its own list (`zebracat commands --json`)"
+      }
+    },
+    {
+      "id": "account.capabilities",
+      "category": "Account",
+      "section": "What this API offers",
+      "method": "GET",
+      "path": "/capabilities",
+      "api": "list_capabilities",
+      "mcp": null,
+      "cli": "commands",
+      "guide": null,
+      "since": "2026-11-20",
+      "why": {
+        "mcp": "an MCP client reads `tools/list`",
+        "guide": "described in the reference only"
+      }
+    },
+    {
+      "id": "webhooks.list",
+      "category": "Webhooks",
+      "section": "Endpoints",
+      "method": "GET",
+      "path": "/webhooks",
+      "api": "list_webhooks",
+      "mcp": null,
+      "cli": "webhook list",
+      "guide": "webhooks",
+      "since": "v1",
+      "why": {
+        "mcp": "not an agent job: webhooks are set up once, by a developer"
+      }
+    },
+    {
+      "id": "webhooks.create",
+      "category": "Webhooks",
+      "section": "Endpoints",
+      "method": "POST",
+      "path": "/webhooks",
+      "api": "create_webhook",
+      "mcp": null,
+      "cli": "webhook create",
+      "guide": "webhooks",
+      "since": "v1",
+      "why": {
+        "mcp": "not an agent job: webhooks are set up once, by a developer"
+      }
+    },
+    {
+      "id": "webhooks.get",
+      "category": "Webhooks",
+      "section": "Endpoints",
+      "method": "GET",
+      "path": "/webhooks/{webhook_id}",
+      "api": "get_webhook",
+      "mcp": null,
+      "cli": "webhook get",
+      "guide": "webhooks",
+      "since": "v1",
+      "why": {
+        "mcp": "not an agent job: webhooks are set up once, by a developer"
+      }
+    },
+    {
+      "id": "webhooks.update",
+      "category": "Webhooks",
+      "section": "Endpoints",
+      "method": "PATCH",
+      "path": "/webhooks/{webhook_id}",
+      "api": "update_webhook",
+      "mcp": null,
+      "cli": "webhook update",
+      "guide": "webhooks",
+      "since": "v1",
+      "why": {
+        "mcp": "not an agent job: webhooks are set up once, by a developer"
+      }
+    },
+    {
+      "id": "webhooks.delete",
+      "category": "Webhooks",
+      "section": "Endpoints",
+      "method": "DELETE",
+      "path": "/webhooks/{webhook_id}",
+      "api": "delete_webhook",
+      "mcp": null,
+      "cli": "webhook delete",
+      "guide": "webhooks",
+      "since": "v1",
+      "why": {
+        "mcp": "not an agent job: webhooks are set up once, by a developer"
+      }
+    },
+    {
+      "id": "webhooks.test",
+      "category": "Webhooks",
+      "section": "Endpoints",
+      "method": "POST",
+      "path": "/webhooks/{webhook_id}/test",
+      "api": "test_webhook",
+      "mcp": null,
+      "cli": "webhook test",
+      "guide": "webhooks",
+      "since": "2026-11-20",
+      "why": {
+        "mcp": "not an agent job: webhooks are set up once, by a developer"
+      }
+    },
+    {
+      "id": "workflows.list",
+      "category": "Workflows",
+      "section": "Set up",
+      "method": "GET",
+      "path": "/workflows",
+      "api": "list_workflows",
+      "mcp": "list_workflows",
+      "cli": "workflow list",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.create",
+      "category": "Workflows",
+      "section": "Set up",
+      "method": "POST",
+      "path": "/workflows",
+      "api": "create_workflow",
+      "mcp": "create_workflow",
+      "cli": "workflow create",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.get",
+      "category": "Workflows",
+      "section": "Set up",
+      "method": "GET",
+      "path": "/workflows/{workflow_id}",
+      "api": "get_workflow",
+      "mcp": "get_workflow",
+      "cli": "workflow get",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.update",
+      "category": "Workflows",
+      "section": "Set up",
+      "method": "PATCH",
+      "path": "/workflows/{workflow_id}",
+      "api": "update_workflow",
+      "mcp": "update_workflow",
+      "cli": "workflow update",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.delete",
+      "category": "Workflows",
+      "section": "Set up",
+      "method": "DELETE",
+      "path": "/workflows/{workflow_id}",
+      "api": "delete_workflow",
+      "mcp": null,
+      "cli": "workflow delete",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "why": {
+        "mcp": "deleting is left to the dashboard, the API and the CLI"
+      },
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.pause",
+      "category": "Workflows",
+      "section": "Run and pause",
+      "method": "POST",
+      "path": "/workflows/{workflow_id}/pause",
+      "api": "pause_workflow",
+      "mcp": "pause_workflow",
+      "cli": "workflow pause",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.resume",
+      "category": "Workflows",
+      "section": "Run and pause",
+      "method": "POST",
+      "path": "/workflows/{workflow_id}/resume",
+      "api": "resume_workflow",
+      "mcp": "resume_workflow",
+      "cli": "workflow resume",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.run",
+      "category": "Workflows",
+      "section": "Run and pause",
+      "method": "POST",
+      "path": "/workflows/{workflow_id}/run",
+      "api": "run_workflow",
+      "mcp": "run_workflow",
+      "cli": "workflow run",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.runs",
+      "category": "Workflows",
+      "section": "Run and pause",
+      "method": "GET",
+      "path": "/workflows/{workflow_id}/runs",
+      "api": "list_workflow_runs",
+      "mcp": "list_workflow_runs",
+      "cli": "workflow runs",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.input",
+      "category": "Workflows",
+      "section": "Run and pause",
+      "method": "POST",
+      "path": "/workflows/{workflow_id}/input",
+      "api": "add_workflow_input",
+      "mcp": "add_workflow_input",
+      "cli": "workflow input",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.next",
+      "category": "Workflows",
+      "section": "Run and pause",
+      "method": "POST",
+      "path": "/workflows/{workflow_id}/next",
+      "api": "change_workflow_next_video",
+      "mcp": "change_workflow_next_video",
+      "cli": "workflow next",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.approval",
+      "category": "Workflows",
+      "section": "Ideas and approval",
+      "method": "POST",
+      "path": "/workflows/{workflow_id}/approval",
+      "api": "decide_workflow_plan",
+      "mcp": "decide_workflow_plan",
+      "cli": "workflow approve",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.auto_approve",
+      "category": "Workflows",
+      "section": "Ideas and approval",
+      "method": "POST",
+      "path": "/workflows/{workflow_id}/auto-approve",
+      "api": "set_workflow_auto_approve",
+      "mcp": "set_workflow_auto_approve",
+      "cli": "workflow auto-approve",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.drafts",
+      "category": "Workflows",
+      "section": "Ideas and approval",
+      "method": "GET",
+      "path": "/workflows/{workflow_id}/drafts",
+      "api": "list_workflow_drafts",
+      "mcp": "list_workflow_drafts",
+      "cli": "workflow drafts",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.draft",
+      "category": "Workflows",
+      "section": "Ideas and approval",
+      "method": "POST",
+      "path": "/workflows/{workflow_id}/drafts/{draft_id}",
+      "api": "act_on_workflow_draft",
+      "mcp": "act_on_workflow_draft",
+      "cli": "workflow draft",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.upcoming",
+      "category": "Workflows",
+      "section": "Ideas and approval",
+      "method": "GET",
+      "path": "/workflows/drafts",
+      "api": "list_upcoming_videos",
+      "mcp": "list_upcoming_videos",
+      "cli": "workflow upcoming",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.approve_all",
+      "category": "Workflows",
+      "section": "Ideas and approval",
+      "method": "POST",
+      "path": "/workflows/drafts",
+      "api": "approve_workflow_drafts",
+      "mcp": "approve_workflow_drafts",
+      "cli": "workflow approve-all",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "workflows.plan",
+      "category": "Workflows",
+      "section": "Ideas and approval",
+      "method": "POST",
+      "path": "/workflows/plan",
+      "api": "plan_videos",
+      "mcp": "plan_videos",
+      "cli": "workflow plan",
+      "guide": "workflows",
+      "since": "2026-12-05",
+      "pending": "zebracat CLI 0.8.0 adds the `cli` command (plan-api-cli P6b)"
+    },
+    {
+      "id": "legacy.idea",
+      "category": "Legacy",
+      "section": "v1",
+      "method": "POST",
+      "path": "/video/idea",
+      "api": "idea_to_video",
+      "mcp": "create_video_from_idea",
+      "cli": null,
+      "guide": "migrating-to-v2",
+      "since": "v1",
+      "why": {
+        "cli": "`video create`"
+      }
+    },
+    {
+      "id": "legacy.script",
+      "category": "Legacy",
+      "section": "v1",
+      "method": "POST",
+      "path": "/video/script",
+      "api": "script_to_video",
+      "mcp": "create_video_from_script",
+      "cli": null,
+      "guide": "migrating-to-v2",
+      "since": "v1",
+      "why": {
+        "cli": "`video create --script`"
+      }
+    },
+    {
+      "id": "legacy.blog",
+      "category": "Legacy",
+      "section": "v1",
+      "method": "POST",
+      "path": "/video/blog",
+      "api": "blog_to_video",
+      "mcp": "create_video_from_blog",
+      "cli": null,
+      "guide": "migrating-to-v2",
+      "since": "v1",
+      "why": {
+        "cli": "`video create` with the link"
+      }
+    },
+    {
+      "id": "legacy.audio",
+      "category": "Legacy",
+      "section": "v1",
+      "method": "POST",
+      "path": "/video/audio",
+      "api": "audio_to_video",
+      "mcp": "create_video_from_audio",
+      "cli": null,
+      "guide": "migrating-to-v2",
+      "since": "v1",
+      "why": {
+        "cli": "no CLI command; it is removed with the v1 engine"
+      }
+    },
+    {
+      "id": "legacy.agentic",
+      "category": "Legacy",
+      "section": "v1",
+      "method": "POST",
+      "path": "/video/agentic",
+      "api": "agentic_video",
+      "mcp": "create_agentic_video",
+      "cli": null,
+      "guide": "migrating-to-v2",
+      "since": "v1",
+      "why": {
+        "cli": "`video create`"
+      }
+    },
+    {
+      "id": "legacy.prompt_styles",
+      "category": "Legacy",
+      "section": "v1",
+      "method": "GET",
+      "path": "/video/prompt_styles",
+      "api": "list_prompt_styles",
+      "mcp": "list_prompt_styles",
+      "cli": "video prompt-styles",
+      "guide": "migrating-to-v2",
+      "since": "v1"
+    },
+    {
+      "id": "legacy.script_generator",
+      "category": "Legacy",
+      "section": "v1",
+      "method": "POST",
+      "path": "/script_generator",
+      "api": "generate_script",
+      "mcp": "generate_script",
+      "cli": "script",
+      "guide": "migrating-to-v2",
+      "since": "v1"
+    },
+    {
+      "id": "legacy.image",
+      "category": "Legacy",
+      "section": "v1",
+      "method": "POST",
+      "path": "/generate_image",
+      "api": "generate_image",
+      "mcp": null,
+      "cli": "image",
+      "guide": "migrating-to-v2",
+      "since": "v1",
+      "why": {
+        "mcp": "not on MCP"
+      }
+    }
+  ],
+  "deprecated": {
+    "rest": [
+      "GET /projects",
+      "GET /video/prompt_styles",
+      "GET /video/status",
+      "GET /video/{task_id}/download",
+      "POST /latest_videos",
+      "POST /video/agentic",
+      "POST /video/audio",
+      "POST /video/blog",
+      "POST /video/idea",
+      "POST /video/script",
+      "POST /video/{task_id}/cancel"
+    ],
+    "mcp": [
+      "generate_script",
+      "get_project",
+      "get_video_status",
+      "list_latest_videos",
+      "list_media",
+      "list_projects",
+      "list_prompt_styles"
+    ]
+  }
+}

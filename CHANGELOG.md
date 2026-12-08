@@ -15,7 +15,10 @@ Three new skills, and the seven skills made current with the live API, MCP tools
 - **zebracat-media:** one thing with no plan: an image, a clip, a music track, a sound effect, a photo that speaks, new words in a video. Each call is quoted first, then made, then read back with `get_media`. Consent is required for faces.
 - **zebracat-repurpose:** rework a video the user already has: clips from a long video, captions, reframe, transcribe, filler-word removal, virality score, reaction hook.
 - Voice design, glossaries, avatar looks, changes after delivery, ad variants and templates in the existing skills; a "Try this first" section in every skill.
-- **Check scripts** (run by hand): `scripts/check_names.py` holds every REST path, MCP tool and CLI command the skills name to the live lists; `scripts/check_skills.py` checks the front matter and that each skill stands alone. `evals/triggers.md` holds ten trigger phrases per skill.
+- **Check scripts** (run by hand): `scripts/check_names.py` holds every REST path, MCP tool and CLI command the skills name to the live lists; `scripts/check_skills.py` checks the front matter and that each skill stands alone, and that versions, the Cursor list and the README agree with the skill folders. `evals/triggers.md` holds ten trigger phrases per skill.
+- **Install in one line per client:** the README opens with a table for Claude Code, Claude.ai and Claude Desktop, Cursor, Codex, Gemini CLI, OpenClaw and ChatGPT, each with its sign-in; then "Which one do I use?" (skills, MCP, CLI, REST, SDKs), a first-run block (sign in, or a key from studio.zebracat.ai/developers) and a "Try this first" line per skill. The six lettered options moved under "Other ways to install".
+- **Skill zips for Claude.ai:** `scripts/package.sh` makes `dist/<skill>.zip` (the skill folder at the zip root); each release carries them.
+- **README category table generated from the API:** `scripts/readme_table.py` writes it from `GET /capabilities` (snapshot in `scripts/capabilities.json`), now ten categories with Media tools and Workflows; deprecated names are left out.
 
 ### Changed
 
@@ -25,10 +28,12 @@ Three new skills, and the seven skills made current with the live API, MCP tools
 - Each skill stands alone: no `../CLAUDE.md` links and no call to the root `update-check.sh`.
 - A `402` shows its `topup_url` or `upgrade_url`; translate quotes its price before `confirmed`.
 - The Cursor manifest lists the ten skills. Bumped `VERSION`, every `SKILL.md` `metadata.version` and the plugin manifests to `1.4.0`.
+- Plugin manifests, README, INSTALL and INSTALL_FOR_AGENTS: a person or character who speaks in AI videos instead of "AI avatar presenter"; the three new skills in every list; keywords drop `ai-avatar` and add `workflows`, `captions`, `clips`. "Three ways to reach Zebracat" over a two-row table is now "two ways".
 
 ### Fixed
 
 - Two dead names: `zebracat whoami` → `zebracat auth whoami`, `/account/balance` → `/account`.
+- "Get a key from your Zebracat account" named no page: keys are made at `https://studio.zebracat.ai/developers`. Out of credits shows the `402`'s `topup_url` or `upgrade_url` instead of "point to billing".
 
 ## [1.3.2] - 2026-12-05
 
