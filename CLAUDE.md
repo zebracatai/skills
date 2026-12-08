@@ -15,7 +15,7 @@ The Zebracat Skills. Ten independent, self-contained skills for AI video generat
 - **zebracat-media** — one thing with no plan: an image, a clip, a music track, a sound effect, a photo that speaks, new words in a video. Quoted first, then made, then read back.
 - **zebracat-repurpose** — rework a video the user already has: clips, captions, reframe, transcribe, filler-word removal, virality score, reaction hook.
 
-Each skill ships its own bundle of references so it installs cleanly via `npx skills`, `gh skill install`, ClawHub, a plugin manifest, or direct git clone.
+Each skill ships its own bundle of references so it installs cleanly via `npx skills`, `gh skill install`, a plugin manifest, or direct git clone.
 
 ## Architecture
 
