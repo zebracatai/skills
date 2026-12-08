@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `lhm.plugin.json`: the LobeHub Marketplace manifest for the remote server (`https://mcp.zebracat.ai/mcp`, 99 tools, 21 prompts, 3 resources), built by `scripts/lobehub_manifest.py` from the public server card, with the registry icon from `server.json`. LobeHub had auto-indexed this repo as a local server with no tools; an owner of the zebracatai org claims `zebracatai-skills` and runs `lhm plugin update`.
+- `llms-install.md`: the setup an agent such as Cline follows to add the remote server (Streamable HTTP, OAuth sign-in in the browser), check it with `get_balance`, and plan a first video.
+
 ### Removed
 
 - The `clawhub install zebracat-skills` / `clawhub update zebracat-skills` lines in README, INSTALL, INSTALL_FOR_AGENTS and CLAUDE.md: the skills are not on ClawHub, so the command found nothing. OpenClaw installs with `npx skills add zebracatai/skills -a openclaw` or a git clone. Docs only; the skills and the release zips do not change.
