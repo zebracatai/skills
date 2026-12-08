@@ -60,7 +60,7 @@ There is **no root `SKILL.md`** and **no root `references/`**. Edit references i
 
 ## PR review checklist
 
-Before a PR, run `python3 scripts/check_names.py` (every REST path, MCP tool and CLI command the files name must be live) and `python3 scripts/check_skills.py` (front matter per the Agent Skills spec, the 300-line rule, no link out of a skill folder, the three MCP prefixes, banned words, a "Try this first" section); `python3 scripts/test_check_names.py` and `python3 scripts/test_check_skills.py` test the checkers. When a description changes, read it against `evals/triggers.md`. Until `mcp.zebracat.ai/skills.json` lists the real skill folders, its catalog lines are expected (six while the three newest skills are unlisted); pass `--catalog <file>` to check the rest.
+Before a PR, run `python3 scripts/check_names.py` (every REST path, MCP tool and CLI command the files name must be live) and `python3 scripts/check_skills.py` (front matter per the Agent Skills spec, the 300-line rule, no link out of a skill folder, the three MCP prefixes, banned words, a "Try this first" section); `check_skills.py` also holds the repo together: every version equals `VERSION`, the Cursor `skills` list equals the skill folders, the README names every skill, and the README's category table is the one `python3 scripts/readme_table.py` makes (`--refresh` first saves the live `GET /capabilities`). `python3 scripts/test_check_names.py`, `python3 scripts/test_check_skills.py` and `python3 scripts/test_readme_table.py` test the checkers. When a description changes, read it against `evals/triggers.md`. Until `mcp.zebracat.ai/skills.json` lists the real skill folders, its catalog lines are expected (three while the three newest skills are unlisted); pass `--catalog <file>` to check the rest.
 
 Before merging, confirm:
 
@@ -73,4 +73,4 @@ Before merging, confirm:
 
 ## Versioning
 
-Releases use [semantic versioning](https://semver.org). Bump `VERSION`, the `version:` in each `SKILL.md` frontmatter, the plugin manifest versions (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`), and add a `CHANGELOG.md` entry — all in the same PR.
+Releases use [semantic versioning](https://semver.org). Bump `VERSION`, the `metadata.version` in each `SKILL.md` front matter, the plugin manifest versions (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json`), and add a `CHANGELOG.md` entry — all in the same PR (`check_skills.py` fails when they disagree). A release tag carries one zip per skill for Claude.ai: `scripts/package.sh`, then `gh release create vX.Y.Z dist/*.zip --notes-file <the CHANGELOG section>`.

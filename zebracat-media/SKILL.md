@@ -15,7 +15,7 @@ description: |
   schedule (zebracat-workflows).
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   homepage: https://zebracat.ai
   argument-hint: "[what to make]"
   openclaw:

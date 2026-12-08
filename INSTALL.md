@@ -3,7 +3,7 @@
 The repo ships *ten* skills you can install:
 
 - **`zebracat-video`** — the flagship producer: idea / script / URL / reference video → finished video (also motion graphics, 3D, music, trending ideas, posting)
-- **`zebracat-avatar`** — choose or customize a presenter, build reusable characters
+- **`zebracat-avatar`** — set up a person or character to reuse in AI videos, with a voice and new looks
 - **`zebracat-voice`** — browse and preview voices in 170+ languages, or clone one; pick a tone
 - **`zebracat-brand`** — set up and reuse a brand kit (name, logo, colors, fonts, tone)
 - **`zebracat-swap`** — Character Swap: your character in place of the person in a clip (paid plans)
@@ -13,7 +13,9 @@ The repo ships *ten* skills you can install:
 - **`zebracat-media`** — one thing with no plan: an image, a clip, music, a sound effect, a photo that speaks
 - **`zebracat-repurpose`** — rework a video you have: clips, captions, reframe, transcribe, filler removal
 
-Most people start with `zebracat-video`. The others chain into it: `zebracat-avatar` and `zebracat-voice` produce a presenter and a `voice_id` that `zebracat-video` consumes; `zebracat-brand` supplies a reusable brand kit; `zebracat-swap` puts a character into an existing clip; `zebracat-translate` localizes finished videos; `zebracat-brainrot` is a fast lane for viral shorts.
+Most people start with `zebracat-video`. The others chain into it: `zebracat-avatar` and `zebracat-voice` produce a character and a `voice_id` that `zebracat-video` casts; `zebracat-brand` supplies a reusable brand kit; `zebracat-swap` puts a character into an existing clip; `zebracat-translate` localizes finished videos; `zebracat-brainrot` is a fast lane for viral shorts; `zebracat-workflows` makes videos on a schedule; `zebracat-media` and `zebracat-repurpose` make one-off media and rework videos you have.
+
+**Quickest:** the README has [one install line per client](./README.md#install--one-line-for-your-client) (Claude Code, Claude.ai, Cursor, Codex, Gemini CLI, OpenClaw, ChatGPT), with the sign-in for each. The options below are the same installs, one by one.
 
 ## Option 1 — `npx skills` (easiest)
 
@@ -29,7 +31,7 @@ A single skill:
 npx skills add zebracatai/skills --skill zebracat-video
 ```
 
-Target a specific agent with `-a` (`claude-code`, `openclaw`, …), or install globally (user scope, every project) with `-g`:
+Target a specific agent with `-a` (`claude-code`, `cursor`, `codex`, `gemini-cli`, `openclaw`), or install globally (user scope, every project) with `-g`:
 ```bash
 npx skills add zebracatai/skills -a openclaw
 npx skills add zebracatai/skills -g
@@ -47,9 +49,12 @@ gh skill install zebracatai/skills zebracat-brand
 gh skill install zebracatai/skills zebracat-swap
 gh skill install zebracatai/skills zebracat-brainrot
 gh skill install zebracatai/skills zebracat-translate
+gh skill install zebracatai/skills zebracat-workflows
+gh skill install zebracatai/skills zebracat-media
+gh skill install zebracatai/skills zebracat-repurpose
 ```
 
-Project scope (current repo only) is the default. For user scope (every project on this machine), add `--scope user`. Pin to a release tag for reproducibility, e.g. `zebracat-video@v1.1.0 --pin`.
+Project scope (current repo only) is the default. For user scope (every project on this machine), add `--scope user`. Pin to a release tag for reproducibility, e.g. `zebracat-video@v1.4.0 --pin`.
 
 ## Option 3 — ClawHub (OpenClaw marketplace)
 
@@ -102,17 +107,26 @@ Connects the Zebracat MCP server to [Gemini CLI](https://github.com/google-gemin
 gemini extensions install https://github.com/zebracatai/skills
 ```
 
-Restart Gemini CLI. The first Zebracat call opens your browser to sign in (OAuth, your plan credits). The extension adds the MCP server only; for the skills themselves, use Option 1 or 2 as well.
+Restart Gemini CLI. The first Zebracat call opens your browser to sign in (OAuth, your plan credits). The extension adds the MCP server only; for the skills themselves, add `npx skills add zebracatai/skills -a gemini-cli` (Option 1) or Option 2.
+
+## Option 7 — Claude.ai and Claude Desktop
+
+1. Customize → Connectors → Add custom connector, URL `https://mcp.zebracat.ai/mcp`, and sign in.
+2. Optional, for the skills themselves: download a skill zip (one per skill, `zebracat-video.zip` and so on) from the [latest release](https://github.com/zebracatai/skills/releases/latest) and upload it in Claude's Skills settings.
+
+## ChatGPT
+
+Zebracat is an [official ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6b0861a8721c8191b8894f489ac1f6a7?open_in_app) with the same tools; open it and sign in. Skills do not apply in ChatGPT.
 
 ## Using the skills
 
 Type the skill's command in Claude Code, or just ask ("make a 30-second video about …"):
 
-`/zebracat-video`, `/zebracat-swap`, `/zebracat-avatar`, `/zebracat-voice`, `/zebracat-brand`, `/zebracat-brainrot`, `/zebracat-translate`
+`/zebracat-video`, `/zebracat-swap`, `/zebracat-avatar`, `/zebracat-voice`, `/zebracat-brand`, `/zebracat-brainrot`, `/zebracat-translate`, `/zebracat-workflows`, `/zebracat-media`, `/zebracat-repurpose`
 
 These work with every install option above. A plugin install (Option 4 for Claude Code, or Option 5) also lists them under the plugin's name, as `/zebracat:zebracat-video` and so on; both forms run the same skill.
 
-## Auth — three ways to reach Zebracat
+## Auth — two ways to reach Zebracat
 
 The skills auto-detect a transport at runtime. The full ladder lives in [CLAUDE.md](./CLAUDE.md); the short version:
 
@@ -150,7 +164,7 @@ The first call triggers an OAuth consent flow in your browser.
 
 ### API key (pay-as-you-go, recommended for agents/CI)
 
-Get a key from your Zebracat account, then:
+Make a key at [studio.zebracat.ai/developers](https://studio.zebracat.ai/developers), then:
 
 ```bash
 export ZEBRACAT_API_KEY=sk-your-key-here

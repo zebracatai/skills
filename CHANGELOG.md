@@ -5,6 +5,26 @@ All notable changes to the Zebracat Skills are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-12-08
+
+Easy to install: one line per client, which surface to use, a first run, and skill zips for Claude.ai. The skills themselves do not change.
+
+### Added
+
+- **Install in one line per client:** the README opens with a table for Claude Code, Claude.ai and Claude Desktop, Cursor, Codex, Gemini CLI, OpenClaw and ChatGPT, each with its sign-in; then "Which one do I use?" (skills, MCP, CLI, REST, SDKs), a first-run block (sign in, or a key from studio.zebracat.ai/developers) and a "Try this first" line per skill. The six lettered options moved under "Other ways to install".
+- **Skill zips for Claude.ai:** `scripts/package.sh` makes `dist/<skill>.zip` (the skill folder at the zip root); each release carries them.
+- **README category table generated from the API:** `scripts/readme_table.py` writes it from `GET /capabilities` (snapshot in `scripts/capabilities.json`), now ten categories with Media tools and Workflows; deprecated names are left out.
+- **Repo checks:** `scripts/check_skills.py` also fails when a version differs from `VERSION`, the Cursor list differs from the skill folders, the README misses a skill, or the README table is not the generated one.
+
+### Changed
+
+- Plugin manifests, README, INSTALL and INSTALL_FOR_AGENTS: a person or character who speaks in AI videos instead of "AI avatar presenter"; the three new skills in every list; keywords drop `ai-avatar` and add `workflows`, `captions`, `clips`. "Three ways to reach Zebracat" over a two-row table is now "two ways".
+- Bumped `VERSION`, every `SKILL.md` `metadata.version` and the plugin manifests to `1.4.1`.
+
+### Fixed
+
+- "Get a key from your Zebracat account" named no page: keys are made at `https://studio.zebracat.ai/developers`. Out of credits shows the `402`'s `topup_url` or `upgrade_url` instead of "point to billing".
+
 ## [1.4.0] - 2026-12-08
 
 Three new skills, and the seven skills made current with the live API, MCP tools and CLI 0.8.0.
