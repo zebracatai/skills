@@ -68,6 +68,11 @@ class BuildTest(unittest.TestCase):
             manifest["resources"], [{"uri": "zebracat://docs/primer", "name": "primer", "mimeType": "text/markdown"}]
         )
 
+    def test_the_registry_icon_wins_over_the_card_icon(self):
+        icon = lobehub_manifest.registry_icon()
+        self.assertTrue(icon and icon.startswith("https://"))
+        self.assertEqual(lobehub_manifest.build(CARD, icon=icon)["icon"], icon)
+
     def test_a_card_without_tools_is_refused(self):
         with self.assertRaises(ValueError):
             lobehub_manifest.build({**CARD, "tools": []})
@@ -78,6 +83,7 @@ class BuildTest(unittest.TestCase):
             committed = json.load(fh)
         self.assertEqual(committed["identifier"], lobehub_manifest.IDENTIFIER)
         self.assertEqual(committed["cloudEndpoint"], lobehub_manifest.ENDPOINT)
+        self.assertEqual(committed["icon"], lobehub_manifest.registry_icon())
         self.assertGreater(len(committed["tools"]), 0)
         for tool in committed["tools"]:
             self.assertLessEqual(set(tool), set(lobehub_manifest.TOOL_KEYS), tool["name"])

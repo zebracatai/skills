@@ -38,13 +38,21 @@ RESOURCE_KEYS = ("uri", "uriTemplate", "name", "title", "description", "mimeType
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "lhm.plugin.json")
+SERVER_JSON = os.path.join(ROOT, "server.json")
+
+
+def registry_icon():
+    """The icon the official MCP Registry shows (server.json), so every directory shows the same logo."""
+    with open(SERVER_JSON, encoding="utf-8") as fh:
+        icons = json.load(fh).get("icons") or []
+    return next((icon["src"] for icon in icons if icon.get("src")), None)
 
 
 def _pick(item, keys):
     return {key: item[key] for key in keys if item.get(key) not in (None, "", [], {})}
 
 
-def build(card):
+def build(card, icon=None):
     """The manifest for a server card (the JSON at /.well-known/mcp/server-card.json)."""
     info = card.get("serverInfo") or {}
     tools = [_pick(tool, TOOL_KEYS) for tool in card.get("tools") or []]
@@ -59,7 +67,7 @@ def build(card):
         "cloudEndpoint": ENDPOINT,
         "description": info.get("description") or card.get("description"),
         "homepage": HOMEPAGE,
-        "icon": card.get("iconUrl"),
+        "icon": icon or card.get("iconUrl"),
         "identifier": IDENTIFIER,
         "name": info.get("title") or info.get("name") or "Zebracat",
         "prompts": [_pick(prompt, PROMPT_KEYS) for prompt in card.get("prompts") or []],
@@ -81,7 +89,7 @@ def main(argv=None):
         request = urllib.request.Request(CARD_URL, headers={"User-Agent": "zebracat-skills/lobehub-manifest"})
         with urllib.request.urlopen(request, timeout=30) as resp:
             card = json.load(resp)
-    manifest = build(card)
+    manifest = build(card, icon=registry_icon())
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=2, ensure_ascii=False)
         fh.write("\n")

@@ -4,7 +4,7 @@
   "cloudEndpoint": "https://mcp.zebracat.ai/mcp",
   "description": "Plan and make short AI videos (script, voices, visuals, music and captions) from your ideas, scripts and links, with your Zebracat account.",
   "homepage": "https://www.zebracat.ai/mcp",
-  "icon": "https://mcp.zebracat.ai/icon-512.png",
+  "icon": "https://cdata.zebracat.ai/website/653c03c7c53a2bcd281722c6/65eed03a8cdb3e4c96fede65_web.png",
   "identifier": "zebracatai-skills",
   "name": "Zebracat",
   "prompts": [
