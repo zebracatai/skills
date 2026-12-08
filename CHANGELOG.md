@@ -5,6 +5,12 @@ All notable changes to the Zebracat Skills are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Removed
+
+- The `clawhub install zebracat-skills` / `clawhub update zebracat-skills` lines in README, INSTALL, INSTALL_FOR_AGENTS and CLAUDE.md: the skills are not on ClawHub, so the command found nothing. OpenClaw installs with `npx skills add zebracatai/skills -a openclaw` or a git clone. Docs only; the skills and the release zips do not change.
+
 ## [1.4.1] - 2026-12-08
 
 Easy to install: one line per client, which surface to use, a first run, and skill zips for Claude.ai. The skills themselves do not change.

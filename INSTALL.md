@@ -56,13 +56,13 @@ gh skill install zebracatai/skills zebracat-repurpose
 
 Project scope (current repo only) is the default. For user scope (every project on this machine), add `--scope user`. Pin to a release tag for reproducibility, e.g. `zebracat-video@v1.4.0 --pin`.
 
-## Option 3 — ClawHub (OpenClaw marketplace)
+## Option 3 — OpenClaw
 
 ```bash
-clawhub install zebracat-skills
+npx skills add zebracatai/skills -a openclaw
 ```
 
-Installs all ten skills to your agent's default skills directory automatically.
+Installs all ten skills into OpenClaw's skills directory. A git clone works too (Option 4).
 
 ## Option 4 — Git clone
 

@@ -20,7 +20,7 @@ Works with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI, OpenClaw and other
 | **Cursor** | `npx skills add zebracatai/skills -a cursor` | Add the MCP server ([one click](#cursor-the-mcp-server-in-one-click)), or set `ZEBRACAT_API_KEY` |
 | **Codex** | `npx skills add zebracatai/skills -a codex` | Add the MCP server `https://mcp.zebracat.ai/mcp`, or set `ZEBRACAT_API_KEY` |
 | **Gemini CLI** | `gemini extensions install https://github.com/zebracatai/skills` (the MCP server), then `npx skills add zebracatai/skills -a gemini-cli` (the skills) | The first Zebracat call opens your browser |
-| **OpenClaw** | `clawhub install zebracat-skills` | Add the MCP server, or set `ZEBRACAT_API_KEY` |
+| **OpenClaw** | `npx skills add zebracatai/skills -a openclaw` | Add the MCP server, or set `ZEBRACAT_API_KEY` |
 | **ChatGPT** | The [Zebracat app for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b0861a8721c8191b8894f489ac1f6a7?open_in_app). Skills do not apply there; the app has the same tools | In the app |
 | **Any other agent** | Paste: `Read https://raw.githubusercontent.com/zebracatai/skills/main/INSTALL_FOR_AGENTS.md and follow it.` | The agent asks you |
 
@@ -105,10 +105,6 @@ gh skill install zebracatai/skills zebracat-workflows
 gh skill install zebracatai/skills zebracat-media
 gh skill install zebracatai/skills zebracat-repurpose
 ```
-
-### ClawHub (OpenClaw marketplace)
-
-`clawhub install zebracat-skills` installs all ten skills to your agent's default skills directory.
 
 ### Git clone
 

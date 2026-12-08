@@ -40,7 +40,7 @@ npx skills add zebracatai/skills                 # all ten skills
 npx skills add zebracatai/skills --skill zebracat-video   # just one
 ```
 
-Force a specific agent with `-a` (`claude-code`, `cursor`, `codex`, `gemini-cli`, `openclaw`) and install at user scope with `-g`. Claude.ai has no command line: the user adds the connector `https://mcp.zebracat.ai/mcp` (Customize → Connectors) and may upload a skill zip from the latest GitHub release. ChatGPT uses the Zebracat ChatGPT app; skills do not apply there. For OpenClaw specifically, `npx skills add zebracatai/skills -a openclaw` or ClawHub (`clawhub install zebracat-skills`) also works.
+Force a specific agent with `-a` (`claude-code`, `cursor`, `codex`, `gemini-cli`, `openclaw`) and install at user scope with `-g`. Claude.ai has no command line: the user adds the connector `https://mcp.zebracat.ai/mcp` (Customize → Connectors) and may upload a skill zip from the latest GitHub release. ChatGPT uses the Zebracat ChatGPT app; skills do not apply there. For OpenClaw specifically, `npx skills add zebracatai/skills -a openclaw` also works.
 
 **Manual clone (if `npx` isn't available).** Each host expects skills at a different path. If unsure, ask the user "which AI coding agent are you running this from?"
 
@@ -200,7 +200,6 @@ The skills handle intent discovery, scripting, style + voice selection, generati
 
 - Installed via `npx skills`: re-run `npx skills add zebracatai/skills` to pull the latest.
 - Installed via git clone: `cd <install-path> && git pull origin main`.
-- Installed via ClawHub: `clawhub update zebracat-skills`.
 
 Re-read the active skill's `SKILL.md` after an upgrade if the version bumped — the transport ladder occasionally gains new options.
 
