@@ -1,23 +1,20 @@
 ---
-version: 1.3.1
 name: zebracat-voice
 description: |
-  Browse, preview, and pick a Zebracat voice — or clone a voice from a sample — and choose its
-  tone, for use in Zebracat videos and avatars.
-  Use when: (1) "what voices are available", "preview voices", "pick a voice for my video";
-  (2) "clone my voice", "use my own voice", "make a voice from this recording/sample";
-  (3) "I want a <calm/energetic/deep> voice", "choose a tone"; (4) selecting a voice_id before
-  generating a video.
-  Returns a voice_id (and tone) — pass it to zebracat-video (voice_id) or save it into an
-  AVATAR-<NAME>.md via zebracat-avatar.
-  Chain signal: after picking/cloning a voice, offer to make a video (zebracat-video) or attach
-  it to an avatar (zebracat-avatar).
-  NOT for: generating videos (use zebracat-video), avatar selection (use zebracat-avatar), or
-  translating videos (use zebracat-translate).
-argument-hint: "[tone or 'clone']"
-homepage: https://zebracat.ai
-allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*
+  Browse, preview and pick a Zebracat voice, clone the user's voice from a sample, or design a
+  new voice from a description, and settle the tone. Returns a voice_id for zebracat-video and
+  zebracat-avatar.
+  Use when the user says "what voices are available", "preview voices", "pick a voice for my
+  video", "clone my voice", "use my own voice", "make a voice from this recording", "design a
+  voice", "I want a calm / energetic / deep voice", "choose a tone", or a voice is needed before
+  a video.
+  Not for: making the video (zebracat-video), setting up a person on camera (zebracat-avatar),
+  dubbing a video into another language (zebracat-translate).
+allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
+  version: "1.4.0"
+  homepage: https://zebracat.ai
+  argument-hint: "[tone or 'clone']"
   openclaw:
     requires:
       env: [ZEBRACAT_API_KEY]
@@ -54,18 +51,25 @@ Detect the user's language; reply in it. When listing voices, filter by the targ
 
 ## Transport Detection (pick one silently)
 
-Same ladder as the suite — full version in [CLAUDE.md](../CLAUDE.md):
+Same ladder as the suite — full version: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
-1. **CLI (API key)** → 2. **REST (API key)** → 3. **MCP (OAuth, preferred)** → 4. **CLI (saved API key)** → 5. tell the user how to connect.
+1. **CLI (API key)** → 2. **REST (API key)** → 3. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix) → 4. **CLI (saved API key)** → 5. tell the user how to connect.
 
 > **Hard rule:** `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP OAuth.
 
+## Try this first
+
+> Find me a calm, warm female voice in English for a meditation video.
+
+You get back two or three voices with previews to listen to. Browsing and previews are free.
+
 ## Workflow
 
-### Phase 0 — Browse or clone?
+### Phase 0 — Browse, clone or design?
 
 - **Browse / pick** (default) → Phase 1.
 - **Clone** ("use my own voice", "clone this recording") → Phase 2.
+- **Design** ("a warm, deep narrator in his fifties", no recording) → Phase 2b.
 
 ### Phase 1 — Browse & preview
 
@@ -80,7 +84,7 @@ List voices, filtered to the target language and (if stated) gender/tone:
 3. **Preview each** — download the preview audio to `/tmp/zebracat/` and play it inline (or share the preview URLs).
 4. ⛔ **STOP.** Wait for the user to pick. Don't auto-select.
 
-Default to Zebracat (Runware) voices. Only auto-suggest a cloned/premium voice if the user asked for it.
+Default to Zebracat's voices. Only auto-suggest a cloned/premium voice if the user asked for it.
 
 📖 **Tone vocabulary, gender/age/energy filters, language matching → [references/tones.md](references/tones.md)**
 
@@ -99,15 +103,27 @@ Clone the user's own voice from a sample.
 
 📖 **Sample requirements, quality tips, consent, troubleshooting → [references/voice-cloning.md](references/voice-cloning.md)**
 
+### Phase 2b — Design a voice from a description
+
+For a voice nobody has recorded. API key (REST) only: no MCP tool and no CLI command yet; in MCP mode
+say so and offer the catalog or a clone.
+
+1. **Design:** `POST /voices/design {"description", "sample_text"?, "language"?}` (`"dry_run": true`
+   first: it answers the price, 1 AI credit per design) → `202 {media_id}`.
+2. **Listen:** `GET /media/{media_id}` until `status` is done; `result.candidates[].audio_url` are three
+   candidates. Play them; the user picks one.
+3. **Save:** `POST /voices/design/{media_id}/save {"candidate_id", "name"}` → a `voice_id` (it uses one
+   of the plan's voice slots; `409 voice_limit_reached` when they are full).
+
 ### Phase 3 — Pick tone
 
-Tone shapes delivery (pace, warmth, energy). Confirm the tone alongside the voice — e.g. "calm and reassuring", "energetic and upbeat", "authoritative". Pass tone through to the video brief (`mood`) so the delivery matches. Some voices read better in some tones; preview before committing.
+Tone shapes delivery (pace, warmth, energy). Confirm the tone alongside the voice — e.g. "calm and reassuring", "energetic and upbeat", "authoritative". Write the tone into the video brief in plain words (there is no separate mood field) so the delivery matches. Some voices read better in some tones; preview before committing.
 
 ### Phase 4 — Hand off
 
 Return the `voice_id` (and tone). Then offer:
 - *"Want to make a video with this voice?"* → **zebracat-video** (`voice_id=<id>`).
-- *"Want to attach it to a presenter?"* → **zebracat-avatar** (save into `AVATAR-<NAME>.md`).
+- *"Want to give it to a character?"* → **zebracat-avatar** (save into `AVATAR-<NAME>.md`).
 
 If the user is mid-way through a video and just needed a voice, hand the `voice_id` straight back to zebracat-video.
 
@@ -117,4 +133,4 @@ If the user is mid-way through a video and just needed a voice, hand the `voice_
 - **Match the language first**, then tone — a perfect tone in the wrong language is useless.
 - **Clone responsibly.** Own-voice + consent + a clean sample. Decline if the sample isn't the user's own voice.
 - **Tone follows content.** Calm for wellness/education, high-energy for ads/social, authoritative for finance/B2B.
-- **Default Runware.** Use Zebracat's standard voices unless the user explicitly wants their own.
+- **Default to Zebracat's voices.** Use the standard voices unless the user explicitly wants their own.

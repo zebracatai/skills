@@ -1,42 +1,28 @@
 ---
-version: 1.3.1
 name: zebracat-video
 description: |
-  Turn an idea, script, URL or a reference video into a finished Zebracat video, through the
-  same engine as the zebracat.ai chat: one plan (script, cast, places, shots, voices), then
-  every shot generated with the right model, then the MP4. Acts as a producer: discovers
-  intent, plans, shows the plan and its exact price, generates on the user's yes, delivers.
-  Use when: (1) "make a video about X", "create a video", "generate a video";
-  (2) turning content into video ("turn this blog into a video", "make a video from this
-  script"); (3) marketing/social/explainer/ad/promo/UGC/interview/podcast/story videos;
-  (4) "make a TikTok / Reel / YouTube short / product demo"; (5) "make one like this video"
-  (clone a reference).
-  Accepts people/product pictures as uploads, voice_id from zebracat-voice, and avatar ids
-  from zebracat-avatar.
-  Also: ideas from trending videos (Inspiration), music, motion graphics and 3D animation,
-  and posting the finished video to the user's social accounts.
-  Chain signal: if they want a viral subway-surfers / minecraft / italian-brainrot clip, use
-  zebracat-brainrot. To localize a FINISHED video, use zebracat-translate. To put a new face
-  into an existing clip, use zebracat-swap.
-  NOT for: voice cloning (use zebracat-voice), translating an existing video (use
-  zebracat-translate).
-argument-hint: "[idea or topic]"
-homepage: https://zebracat.ai
-allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*
+  Turn an idea, a script, an article link or a reference video into a finished Zebracat video:
+  one plan (script, cast, places, shots, voices) with its exact price, generated on the user's
+  yes, then the MP4. Also: trending ideas, templates, music, motion graphics, 3D, ad variants
+  from a product page, changes to a made video, posting it.
+  Use when the user says "make a video about X", "create a video", "turn this blog into a
+  video", "make a video from this script", "make a TikTok / Reel / YouTube short", wants an ad,
+  promo, explainer, UGC, interview, podcast or story video, says "make one like this video",
+  "several ad versions from my product page", or "change a line / the captions of my video".
+  Not for: a gameplay-background short (zebracat-brainrot), dubbing a finished video
+  (zebracat-translate), a new face in a clip (zebracat-swap), voice cloning (zebracat-voice),
+  videos on a schedule (zebracat-workflows), one image or clip (zebracat-media), cutting a long
+  video into clips (zebracat-repurpose).
+allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
+  version: "1.4.0"
+  homepage: https://zebracat.ai
+  argument-hint: "[idea or topic]"
   openclaw:
     requires:
       env: [ZEBRACAT_API_KEY]
     primaryEnv: ZEBRACAT_API_KEY
 ---
-
-## Preamble (run first)
-
-No auto-run steps. Check for updates manually when desired:
-```bash
-"${SKILL_DIR}/scripts/update-check.sh" 2>/dev/null || true
-```
-Opt-in only. Do not run it automatically on skill invocation.
 
 # Zebracat Video Producer 🦓
 
@@ -45,6 +31,13 @@ plan, you show it to the user with its price, change it if they ask, and generat
 
 **Docs for agents:** https://api.zebracat.ai/docs/llms.txt · everything in one file:
 https://api.zebracat.ai/docs/llms-full.txt · API base `https://api.zebracat.ai/api/v1/public/`
+
+## Try this first
+
+> Make a 30-second vertical video about three tips for better sleep.
+
+You get back the plan (script, who is on camera, voice, look) and its price. Nothing is spent until
+the user says yes.
 
 ## Skill Announcement
 
@@ -56,7 +49,7 @@ Start every invocation with one line:
 
 | Operation | Path | Purpose |
 |-----------|------|---------|
-| Read | `AVATAR-<NAME>.md` | A saved avatar/character (avatar_id, voice_id, portrait URL) from zebracat-avatar |
+| Read | `AVATAR-<NAME>.md` | A saved character (its picture, voice_id) from zebracat-avatar |
 | Write | `zebracat-video-log.jsonl` | One JSON line per finished video (local learning log) |
 | Temp write | `/tmp/zebracat/` | Downloaded MP4s, deleted after the session |
 
@@ -73,15 +66,16 @@ Start every invocation with one line:
 ## Language Awareness
 
 Detect the user's language; reply in it. The **video language** defaults to it (confirm if
-different). Technical args (`media_type`, `aspect`, `quality`, ids) stay in English.
+different); `list_languages()` / `zebracat language list` names the languages a video can be in.
+Technical args (`media_type`, `aspect`, `quality`, ids) stay in English.
 
 ## Transport Detection (pick one silently, never switch)
 
-Full ladder in [CLAUDE.md](../CLAUDE.md). Summary:
+Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md. Summary:
 
 1. **CLI (API key)** — `ZEBRACAT_API_KEY` set AND `zebracat auth status` exits 0.
 2. **REST (API key)** — `ZEBRACAT_API_KEY` set AND no CLI.
-3. **MCP (OAuth)** — no key AND `mcp__zebracat__*` tools visible. **Preferred for end users.**
+3. **MCP (OAuth)** — no key AND the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix). **Preferred for end users.**
 4. **CLI (saved API key)** — no env key, no MCP, `zebracat auth status` exits 0 (key saved with `zebracat auth login`).
 5. **Neither** → tell the user once how to connect MCP (`https://mcp.zebracat.ai/mcp`) or
    install the CLI (`curl -fsSL https://cli.zebracat.ai | bash`).
@@ -90,7 +84,9 @@ Full ladder in [CLAUDE.md](../CLAUDE.md). Summary:
 
 > **API keys pay in dollars:** with `ZEBRACAT_API_KEY`, Generate, clones and swaps
 > are paid from the API dollar balance at the quote's `usd`. A short balance answers `402`
-> (`type: insufficient_funds`, `required_usd` / `available_usd`, a top-up `hint`): show it to the user.
+> (`type: insufficient_funds`, `required_usd` / `available_usd`, a `topup_url`): show the amounts and that
+> link. On plan credits a 402 carries `upgrade_url` instead; keys are made at https://studio.zebracat.ai/developers.
+> What the keys have spent and the dollar balance: `get_usage()` / `zebracat account usage`.
 > A server that has not switched API-key billing on answers `api_key_billing_pending` instead: then
 > offer the MCP/OAuth path (plan credits).
 
@@ -115,9 +111,15 @@ create (plan only) → wait for plan_ready (or answer a question) → show plan 
 | A video to copy ("make one like this") | `clone_video` → Clone | `zebracat video clone` | `POST /video/clone` |
 | A finished video, other language | **zebracat-translate** | `zebracat video translate` | `POST /video/translate` |
 | A finished video, a new face in it | **zebracat-swap** | `zebracat swap` | `POST /character-swap` |
-| Pictures (a person, product, place) | `uploads=[{url, kind}]`; a local file: `create_upload_link` | `--upload <url>:<kind>` | `POST /uploads` |
+| Pictures (a person, product, place) | `uploads=[{url, kind}]`; a local file: `create_upload_link`; already uploaded: `list_uploads` | `--upload <url>:<kind>` | `POST /uploads` |
 | A person to reuse in every video | **zebracat-avatar** (character) | `zebracat character` | `/characters` |
 | A gameplay-background short | **zebracat-brainrot** | `zebracat background list` | `GET /video/backgrounds` |
+| A product page, several ad versions | `plan_ad_variants(url, variants)` → `get_ad_variants(job_id)` → [ad variants](references/ad-variants.md) | — | `POST /videos/from-link` |
+| A finished Zebracat video to change | `get_video_edits` → `edit_video` (`undo_video_edit`) → [edit after](references/edit-after.md) | — | `GET`/`POST /videos/{task_id}/edits` |
+| A ready-made template | `list_templates` → `resolve_template` → its prompt as the brief | `zebracat template list` | `GET /templates` |
+| Videos on a schedule ("every Monday") | **zebracat-workflows** | | |
+| One image, clip, music track or sound | **zebracat-media** | | |
+| A long video to cut, caption or reframe | **zebracat-repurpose** | | |
 
 Every path above plans first and shows the price; nothing is spent before the user's yes.
 
@@ -154,8 +156,8 @@ Leave out what the user does not care about: the plan decides from the brief.
 | `uploads` | up to 15 `{url, kind}`: `person` (cast them), `place`, `product`, `style` (copy a look), `other` |
 | `voice_id`, `style_id`, `brand_id` | from zebracat-voice, `list_visual_styles`, zebracat-brand |
 
-A presenter from zebracat-avatar goes in as an upload: `{url: <portrait URL>, kind: "person"}`; the
-portrait URL is that `Avatar ID`'s image in `list_avatars` / `zebracat avatar list` / `GET /avatars`.
+A character from zebracat-avatar goes in as an upload: `{url: <Picture>, kind: "person"}` (the `Picture`
+line of its `AVATAR-<NAME>.md`), with its `Voice ID` as `voice_id`. Never send `media_type: avatar`.
 
 📖 **Formats, media types, prompt craft → [references/video-types.md](references/video-types.md),
 [references/prompt-craft.md](references/prompt-craft.md), [references/styles.md](references/styles.md)**
@@ -168,7 +170,8 @@ create_video(brief="<the user's words>", aspect="vertical", seconds=30,
              media_type="ai_video", preset=<optional>, uploads=[…], idempotency_key="<uuid>")
 ```
 MCP plans only by default (`auto_generate` false). Then `get_video(task_id)` until `phase` is
-`plan_ready` or `needs_input`.
+`plan_ready` or `needs_input`. `plan_video(brief, …)` does both in one call (it waits up to 45 s).
+An earlier video: `list_videos()` / `zebracat video list` / `GET /videos`.
 
 **CLI:**
 ```bash
@@ -204,7 +207,8 @@ script, and the price (`credits`, or `usd` on an API key). Ask: generate, or cha
 - The script itself → it is in the plan: `get_plan` shows it, `rewrite_line` or `chat_plan`
   changes it. Planning and changes are free; only Generate spends.
 
-Show the new price after a change.
+Show the new price after a change. What each kind of video costs: `get_pricing()` /
+`zebracat account pricing`.
 
 ## Generate (on the user's yes)
 
@@ -243,17 +247,14 @@ credits and get a yes before calling it (REST `POST /video/clone` takes `"dry_ru
 3. **Offer the next step:** post it (below); other languages → **zebracat-translate**; a viral
    short → **zebracat-brainrot**.
 
-For changes after delivery, open the editor link or start a new plan with the adjusted brief.
+Changes after delivery: captions, a caption line, a re-animated scene → `get_video_edits` then
+`edit_video` ([references/edit-after.md](references/edit-after.md)); anything bigger → a new plan with
+the adjusted brief, or the editor link.
 
 ## Post it (if asked)
 
-`list_social_accounts()` shows where the user can publish (`can_post`); accounts are connected
-at https://studio.zebracat.ai/scheduling. `schedule_post(platforms, caption, task_id,
-schedule_time?)` without `confirmed` answers `would_post`: show it word for word, and only on
-the user's yes call it again with `confirmed=true`. **Posts are public.** `list_scheduled_posts`
-shows what went out; `get_post(post_id)` reads one, `cancel_post(post_id)` stops a scheduled one
-(it also asks for `confirmed`). CLI: `zebracat post`. REST: `GET /scheduling/connected`,
-`POST /scheduling/posts`, `GET /scheduling/posts/list`, `/scheduling/posts/{id}`.
+`schedule_post(…)` without `confirmed` answers `would_post`: show it word for word, post only on the
+user's yes. **Posts are public.** Accounts, scheduling, cancel → [references/posting.md](references/posting.md).
 
 ## Best Practices
 

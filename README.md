@@ -26,7 +26,7 @@ Want to install manually instead? Pick the path that matches your tooling.
 
 ### Option A — `npx skills` (easiest, no clone)
 
-The [Vercel Labs `skills` CLI](https://github.com/vercel-labs/skills) installs straight from GitHub — no clone, no config. All seven skills:
+The [Vercel Labs `skills` CLI](https://github.com/vercel-labs/skills) installs straight from GitHub — no clone, no config. All ten skills:
 
 ```bash
 npx skills add zebracatai/skills
@@ -65,7 +65,7 @@ gh skill install zebracatai/skills zebracat-translate
 clawhub install zebracat-skills
 ```
 
-Installs all seven skills to your agent's default skills directory.
+Installs all ten skills to your agent's default skills directory.
 
 ### Option D — Git clone
 
@@ -79,13 +79,13 @@ claude plugin marketplace add ~/zebracat-skills && claude plugin install zebraca
 git clone https://github.com/zebracatai/skills.git ~/.openclaw/skills/zebracat-skills
 ```
 
-Claude Code loads only skills one folder deep in `~/.claude/skills/`, so a clone there gives no commands; install the clone as a plugin as shown. After cloning, all seven skills are at `zebracat-video/SKILL.md`, `zebracat-avatar/SKILL.md`, `zebracat-voice/SKILL.md`, `zebracat-brand/SKILL.md`, `zebracat-swap/SKILL.md`, `zebracat-brainrot/SKILL.md`, and `zebracat-translate/SKILL.md`.
+Claude Code loads only skills one folder deep in `~/.claude/skills/`, so a clone there gives no commands; install the clone as a plugin as shown. After cloning, all ten skills are at `zebracat-video/SKILL.md`, `zebracat-avatar/SKILL.md`, `zebracat-voice/SKILL.md`, `zebracat-brand/SKILL.md`, `zebracat-swap/SKILL.md`, `zebracat-brainrot/SKILL.md`, `zebracat-translate/SKILL.md`, `zebracat-workflows/SKILL.md`, `zebracat-media/SKILL.md` and `zebracat-repurpose/SKILL.md`.
 
 > Not sure where your skills directory is? Ask your agent: *"Where is your skills directory?"*
 
 ### Option E — Claude Code plugin
 
-Installs all seven skills and connects the Zebracat MCP server in one step. Inside Claude Code:
+Installs all ten skills and connects the Zebracat MCP server in one step. Inside Claude Code:
 
 ```
 /plugin marketplace add zebracatai/skills
@@ -98,9 +98,15 @@ Or from your shell: `claude plugin marketplace add zebracatai/skills && claude p
 
 `gemini extensions install https://github.com/zebracatai/skills` connects the Zebracat MCP server to Gemini CLI. Restart it; the first Zebracat call opens your browser to sign in. For the skills themselves, add Option A or B.
 
+### Option G — Cursor
+
+[![Add Zebracat to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=zebracat&config=eyJ1cmwiOiJodHRwczovL21jcC56ZWJyYWNhdC5haS9tY3AifQ%3D%3D)
+
+The button adds the Zebracat MCP server (`https://mcp.zebracat.ai/mcp`) to Cursor; the first Zebracat call opens your browser to sign in. The same link for Cursor itself: `cursor://anysphere.cursor-deeplink/mcp/install?name=zebracat&config=eyJ1cmwiOiJodHRwczovL21jcC56ZWJyYWNhdC5haS9tY3AifQ==`. Or add `{"mcpServers": {"zebracat": {"url": "https://mcp.zebracat.ai/mcp"}}}` to `~/.cursor/mcp.json`. For the skills themselves, add Option A or B.
+
 ## What's Included
 
-Seven skills that work standalone or chain together:
+Ten skills that work standalone or chain together:
 
 | Skill | What it does | Invoke |
 |-------|--------------|--------|
@@ -111,6 +117,9 @@ Seven skills that work standalone or chain together:
 | **zebracat-swap** | Character Swap: put your character in place of the person in a clip (paid plans). | `/zebracat-swap` |
 | **zebracat-brainrot** | Viral short-form: subway-surfers / minecraft-parkour / italian-brainrot / general. | `/zebracat-brainrot` |
 | **zebracat-translate** | Existing video → dubbed + captioned version in 25+ languages. | `/zebracat-translate` |
+| **zebracat-workflows** | Videos on a schedule: plan a week, drafts and approvals, auto-approve, run, pause. | `/zebracat-workflows` |
+| **zebracat-media** | One thing with no plan: an image, a clip, music, a sound effect, a photo that speaks. | `/zebracat-media` |
+| **zebracat-repurpose** | Rework a video you have: clips, captions, reframe, transcribe, filler removal, virality score. | `/zebracat-repurpose` |
 
 Type the command, or just ask ("make a 30-second video about …") and your agent picks the skill. In Claude Code the commands above work on every install path. A plugin install (Option E) also lists them under the plugin's name, as `/zebracat:zebracat-video` and so on; both forms run the same skill.
 

@@ -1,3 +1,10 @@
 # Exclude developer tooling from the published skill bundle
 evals/
 scripts/release.sh
+scripts/check_names.py
+scripts/test_check_names.py
+scripts/names-allow.txt
+scripts/not-covered.txt
+scripts/testdata/
+scripts/check_skills.py
+scripts/test_check_skills.py

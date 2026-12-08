@@ -1,0 +1,7 @@
+[
+  {"name": "auth status", "group": "account", "paid": false, "needs_yes": false},
+  {"name": "auth whoami", "group": "account", "paid": false, "needs_yes": false},
+  {"name": "video create", "group": "videos", "paid": false, "needs_yes": false},
+  {"name": "post list", "group": "publish", "paid": false, "needs_yes": false},
+  {"name": "swap", "group": "remake", "paid": true, "needs_yes": true}
+]

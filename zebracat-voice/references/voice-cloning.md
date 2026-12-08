@@ -51,9 +51,9 @@ Cloning is asynchronous — it may take a short while. Confirm the clone is read
 | Upload fails | Auth-walled URL, wrong format, too large | Use a clean local file in a supported audio format; retry. |
 | Clone "not ready" | Asynchronous processing | Wait for it to finish; confirm readiness before generating. |
 | Wrong language output | Voice cloned from one language, used for another | Cloned voices speak best in the sample's language; for other languages, use a catalog voice that speaks it. |
-| `402` insufficient credits | Plan/balance empty | Check `get_balance()` / `zebracat account usage`; point to billing. |
+| `402` insufficient credits | Plan/balance empty | Check `get_balance()` / `zebracat account usage`; show the `topup_url` or `upgrade_url` the 402 carries. |
 
 ## When to clone vs pick a catalog voice
 
 - **Clone** when the brand IS the person (founder-led content, personal creators, a signature spokesperson).
-- **Pick a catalog voice** for speed, for multi-language needs, or when no specific person's voice is required. Catalog (Runware) voices are instant and cover many languages and tones.
+- **Pick a catalog voice** for speed, for multi-language needs, or when no specific person's voice is required. Zebracat's catalog voices are instant and cover many languages and tones.

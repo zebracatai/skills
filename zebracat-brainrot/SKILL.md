@@ -1,24 +1,19 @@
 ---
-version: 1.3.1
 name: zebracat-brainrot
 description: |
-  Create viral, high-retention short-form "brainrot" videos with Zebracat — vertical clips with
-  a gameplay or chaotic background, fast captions, and a punchy voice-over. Formats: subway-
-  surfers, minecraft-parkour, italian-brainrot, and general viral.
-  Use when: (1) "make a brainrot video", "subway surfers video", "minecraft parkour with a
-  story", "italian brainrot", "make this go viral on TikTok"; (2) the user wants the chaotic,
-  bottom-caption, gameplay-background TikTok/Reels/Shorts style specifically; (3) "turn this
-  fact/script into a viral short".
-  Returns a vertical short-form video task. Builds on zebracat-video with brainrot-specific
-  defaults (vertical, fast pacing, the right background).
-  Chain signal: if the user wants a normal cinematic/explainer/avatar video, use zebracat-video
-  instead. If they want to localize a finished short, use zebracat-translate.
-  NOT for: standard video types (use zebracat-video), avatars (use zebracat-avatar), voice
-  cloning (use zebracat-voice), or translation (use zebracat-translate).
-argument-hint: "[topic] [--format subway|minecraft|italian|general]"
-homepage: https://zebracat.ai
-allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*
+  Make viral, high-retention "brainrot" shorts with Zebracat: vertical clips over a gameplay or
+  chaotic background, fast captions and a punchy voice-over (subway-surfers, minecraft-parkour,
+  italian-brainrot, general viral). A fast lane over zebracat-video with the right defaults.
+  Use when the user says "make a brainrot video", "subway surfers video", "minecraft parkour
+  with a story", "italian brainrot", "make this go viral on TikTok", "turn this fact / script
+  into a viral short", or wants the gameplay-background, bottom-caption style.
+  Not for: a normal cinematic, explainer or ad video (zebracat-video), cutting a long video
+  into shorts (zebracat-repurpose), translating a short (zebracat-translate).
+allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
+  version: "1.4.0"
+  homepage: https://zebracat.ai
+  argument-hint: "[topic] [--format subway|minecraft|italian|general]"
   openclaw:
     requires:
       env: [ZEBRACAT_API_KEY]
@@ -37,7 +32,7 @@ Make scroll-stopping vertical short-form: a gameplay/chaotic background, a punch
 
 | Operation | Path | Purpose |
 |-----------|------|---------|
-| Read | `AVATAR-<NAME>.md` | Only if the user wants a presenter (rare for brainrot) |
+| Read | `AVATAR-<NAME>.md` | Only if the user wants their own character on camera (rare for brainrot) |
 | Write | `zebracat-video-log.jsonl` | Append one JSON line per finished video |
 | Temp write | `/tmp/zebracat/` | Downloaded MP4, deleted after the session |
 
@@ -55,11 +50,17 @@ Detect the user's language; reply in it. Write captions/voice-over in the video 
 
 ## Transport Detection (pick one silently)
 
-Same ladder as the suite — full version in [CLAUDE.md](../CLAUDE.md):
+Same ladder as the suite — full version: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
-1. **CLI (API key)** → 2. **REST (API key)** → 3. **MCP (OAuth, preferred)** → 4. **CLI (saved API key)** → 5. tell the user how to connect.
+1. **CLI (API key)** → 2. **REST (API key)** → 3. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix) → 4. **CLI (saved API key)** → 5. tell the user how to connect.
 
 > **Hard rule:** `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP OAuth.
+
+## Try this first
+
+> Make a subway-surfers brainrot short about five weird facts about octopuses.
+
+You get back the plan and its price; the video is made after the user's yes.
 
 ## Workflow
 

@@ -81,7 +81,7 @@ Voice: confident, warm, concise
 
 - **Colors** — always hex, comma-separated, primary first.
 - **Assets** — only upload files the user provides and owns.
-- **Voice/tone** — one short phrase (e.g. "confident, warm, concise"); carries into the video `mood`.
+- **Voice/tone** — one short phrase (e.g. "confident, warm, concise"); carries into the video brief in plain words.
 
 ## Errors
 

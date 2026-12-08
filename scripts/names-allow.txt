@@ -1,0 +1,21 @@
+# Old names a file may mention on purpose (the "old names" paragraphs), one per line: "<file> <name>".
+# <name> is a deprecated MCP tool, or a deprecated REST path without the /api/v1/public prefix.
+# scripts/check_names.py fails on a deprecated name in any other file.
+
+README.md list_projects
+README.md get_project
+README.md list_media
+README.md get_video_status
+README.md list_latest_videos
+README.md generate_script
+README.md list_prompt_styles
+
+CLAUDE.md list_projects
+CLAUDE.md get_project
+CLAUDE.md list_media
+CLAUDE.md get_video_status
+CLAUDE.md list_latest_videos
+CLAUDE.md generate_script
+CLAUDE.md list_prompt_styles
+
+zebracat-video/references/styles.md list_prompt_styles

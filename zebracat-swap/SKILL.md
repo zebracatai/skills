@@ -1,22 +1,21 @@
 ---
-version: 1.3.1
 name: zebracat-swap
 description: |
-  Zebracat Character Swap: replace the main person in a video with a character from a picture,
-  keeping the motion, the camera and the original sound. The same engine and prices as the
-  dashboard's Swap page; the result is a normal Zebracat project you can edit.
-  Use when: (1) "put me / my mascot / this character in this video", "swap the person in this
-  clip", "replace the presenter with …"; (2) "make this TikTok with my avatar instead of them".
-  Needs: a clip on Zebracat storage, a picture of the character (or a saved AI character), a paid
-  plan (or API dollars), and the user's consent that it is them or they have the person's permission.
-  Chain signal: to make a new video from a brief → zebracat-video; to design a reusable character
-  first → zebracat-avatar, then come back with its picture.
-  NOT for: making videos from text (zebracat-video), cloning a video's style onto a new topic
-  (zebracat-video clone), voice changes (zebracat-voice).
-argument-hint: "[video url] [character picture]"
-homepage: https://zebracat.ai
-allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*
+  Zebracat Character Swap: put a character from a picture (or a saved character) in place of
+  the main person in a clip, keeping the motion, the camera and the sound. Same engine and
+  prices as the dashboard's Swap page; the result is a normal project you can edit. Needs a
+  paid plan or API dollars, and the user's consent.
+  Use when the user says "put me / my mascot / this character in this video", "swap the person
+  in this clip", "replace the person in the video with ...", "make this TikTok with my character
+  instead of them", or "character swap".
+  Not for: a new video from a brief or cloning a video's style onto a new topic
+  (zebracat-video), designing a reusable character first (zebracat-avatar), voices
+  (zebracat-voice).
+allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
+  version: "1.4.0"
+  homepage: https://zebracat.ai
+  argument-hint: "[video url] [character picture]"
   openclaw:
     requires:
       env: [ZEBRACAT_API_KEY]
@@ -40,6 +39,12 @@ another transport.
 
 > 🦓 **Using: zebracat-swap** — swapping in your character
 
+## Try this first
+
+> Put the character in this picture in place of the person in my clip: <clip link> <picture link>
+
+You get back who is in the clip and the price. Nothing is swapped or charged before the user's yes and consent.
+
 ## Hard rules
 
 1. **Consent is the user's to give.** Ask, in plain words: "Is this you, or do you have the person's permission to
@@ -47,7 +52,8 @@ another transport.
 2. **Price before spending.** Show the quote (credits per second × seconds) and wait for a yes.
 3. **Refusals are final.** Public figures, minors and explicit content are refused (`refused`): say so and stop. Do
    not retry with another crop or wording.
-4. One transport, picked silently (ladder in [CLAUDE.md](../CLAUDE.md)).
+4. One transport, picked silently: `ZEBRACAT_API_KEY` set ⇒ the CLI (or REST without it); no key ⇒ MCP
+   when the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix); else a CLI with a saved key. Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
 ## Steps
 
@@ -79,8 +85,9 @@ main person; ask only when the user meant someone else.
 ## Deliver
 
 `status` runs `queued` → `swapping` → `done` (`result.video_url`, `result.credits_charged`) or `failed` (`error`,
-`refunded: true`). Send the video link and the editor link for `project_id`
-(`https://studio.zebracat.ai/storyboard/<project_id>`).
+`refunded: true`). Send the video link. For the editor link, read the project: `get_video(project_id=<project_id>)`
+answers `editor_url`; never build a link yourself. CLI / REST: the answer has no editor link; say the video is
+in the user's Zebracat projects.
 
 ## Errors
 
@@ -88,7 +95,7 @@ main person; ask only when the user meant someone else.
 |--------|--------|
 | `upgrade_required` | Swap needs a paid plan: say so. |
 | `refused` | The safety check said no: say why (`message`) and stop. |
-| `insufficient_credits` | Show `required` vs `available`; point to billing. |
+| `insufficient_credits` | Show `required` vs `available` and the `topup_url` or `upgrade_url` the 402 carries. |
 | `api_key_billing_pending` | This server has not switched API-key billing on: use the MCP/OAuth path. |
 | `price_changed` | Re-quote and ask again. |
 | `invalid` on `analysis_id` | The analysis expired: analyze again. |

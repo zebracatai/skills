@@ -1,0 +1,3 @@
+# Live MCP tools that no skill names yet, one per line: "<tool> <reason>".
+# scripts/check_names.py fails on a live tool that is neither named in a skill folder nor listed here,
+# and on a line here whose tool a skill now names (remove the line then).

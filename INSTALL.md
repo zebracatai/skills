@@ -1,6 +1,6 @@
 # Install Zebracat Skills
 
-The repo ships *seven* skills you can install:
+The repo ships *ten* skills you can install:
 
 - **`zebracat-video`** — the flagship producer: idea / script / URL / reference video → finished video (also motion graphics, 3D, music, trending ideas, posting)
 - **`zebracat-avatar`** — choose or customize a presenter, build reusable characters
@@ -9,6 +9,9 @@ The repo ships *seven* skills you can install:
 - **`zebracat-swap`** — Character Swap: your character in place of the person in a clip (paid plans)
 - **`zebracat-brainrot`** — viral short-form (subway-surfers / minecraft-parkour / italian-brainrot)
 - **`zebracat-translate`** — dub existing videos into 25+ languages with captions
+- **`zebracat-workflows`** — videos on a schedule: plan a week, drafts and approvals, auto-approve
+- **`zebracat-media`** — one thing with no plan: an image, a clip, music, a sound effect, a photo that speaks
+- **`zebracat-repurpose`** — rework a video you have: clips, captions, reframe, transcribe, filler removal
 
 Most people start with `zebracat-video`. The others chain into it: `zebracat-avatar` and `zebracat-voice` produce a presenter and a `voice_id` that `zebracat-video` consumes; `zebracat-brand` supplies a reusable brand kit; `zebracat-swap` puts a character into an existing clip; `zebracat-translate` localizes finished videos; `zebracat-brainrot` is a fast lane for viral shorts.
 
@@ -16,7 +19,7 @@ Most people start with `zebracat-video`. The others chain into it: `zebracat-ava
 
 The [Vercel Labs `skills` CLI](https://github.com/vercel-labs/skills) installs directly from GitHub — no clone, no local config. It detects your agent and writes to the right directory.
 
-All seven skills:
+All ten skills:
 ```bash
 npx skills add zebracatai/skills
 ```
@@ -54,7 +57,7 @@ Project scope (current repo only) is the default. For user scope (every project 
 clawhub install zebracat-skills
 ```
 
-Installs all seven skills to your agent's default skills directory automatically.
+Installs all ten skills to your agent's default skills directory automatically.
 
 ## Option 4 — Git clone
 
@@ -76,7 +79,7 @@ git clone https://github.com/zebracatai/skills.git ~/.openclaw/skills/zebracat-s
 
 ## Option 5 — Claude Code plugin
 
-Installs all seven skills and the Zebracat MCP server config in one step. Inside Claude Code:
+Installs all ten skills and the Zebracat MCP server config in one step. Inside Claude Code:
 
 ```
 /plugin marketplace add zebracatai/skills

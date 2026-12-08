@@ -1,69 +1,78 @@
 ---
-version: 1.3.1
 name: zebracat-avatar
 description: |
-  Choose or customize a Zebracat AI avatar presenter, or build a reusable named character,
-  and save it to an AVATAR-<NAME>.md state file (Appearance / Voice / Zebracat IDs) that
-  zebracat-video reads to generate presenter-led videos.
-  Use when: (1) "set up an avatar", "pick a presenter", "give my videos a face",
-  "I want a spokesperson"; (2) "create a character called X", "design a presenter named Y";
-  (3) establishing a reusable presenter BEFORE making avatar videos — the correct first step
-  when no avatar exists yet; (4) "use my own avatar", "customize the avatar's look/voice".
-  Returns avatar_id + voice_id, saved to AVATAR-<NAME>.md — zebracat-video casts the avatar as
-  the person on camera.
-  Chain signal: if the user says an avatar/identity action AND a video action in one request
-  ("set up an avatar AND make a video", "design a presenter then record"), run zebracat-avatar
-  first, then zebracat-video.
-  NOT for: generating videos (use zebracat-video), cloning a voice from a sample
-  (use zebracat-voice), or translating videos (use zebracat-translate).
-argument-hint: "[name or description]"
-homepage: https://zebracat.ai
-allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*
+  Set up a person or character to reuse in Zebracat AI videos, from the user's photo, a saved
+  character or a ready-made person, with a voice, saved to an AVATAR-NAME.md file. zebracat-video then
+  casts them in AI videos, speaking with lip-sync. Also makes new looks (outfit, place) of them.
+  Use when the user says "set up an avatar", "give my videos a face", "I want a spokesperson",
+  "create a character called X", "design a character named Y", "use my photo as the person in
+  my videos", "put my character in a new outfit", or wants a person ready before a video. For a
+  character AND a video in one request, run this first, then zebracat-video.
+  Not for: making the video (zebracat-video), cloning a voice (zebracat-voice), a new face in an
+  existing clip (zebracat-swap), translating (zebracat-translate).
+allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
+  version: "1.4.0"
+  homepage: https://zebracat.ai
+  argument-hint: "[name or description]"
   openclaw:
     requires:
       env: [ZEBRACAT_API_KEY]
     primaryEnv: ZEBRACAT_API_KEY
 ---
 
-# Zebracat Avatar Designer 🦓
+# Zebracat Characters 🦓
 
-Choose, customize, and save Zebracat avatar presenters and named characters. Handles selection, voice pairing, and writes everything to `AVATAR-<NAME>.md` for consistent reuse across videos.
+Set up a person or character the user wants in their videos, and keep them the same from video to
+video. They appear in AI videos like any actor: zebracat-video casts them from their picture, and
+they speak with lip-sync in the chosen voice. This skill picks the person, pairs a voice, optionally
+makes new looks (outfit, place), and saves it all to `AVATAR-<NAME>.md`.
+
+There is no separate avatar format: never send `media_type: avatar`. A character goes into a
+normal video as an upload, `uploads: [{url: <picture URL>, kind: "person"}]`.
 
 ## Skill Announcement
 
-> 🦓 **Using: zebracat-avatar** — setting up your presenter
+> 🦓 **Using: zebracat-avatar** — setting up your character
+
+## Try this first
+
+> Set up a character called Maya from this photo, with a warm female voice: <photo link>
+
+You get back Maya's picture and two or three voices to choose from, then a saved character file
+that zebracat-video uses. Picking and saving are free.
 
 ## Files & Paths
 
 | Operation | Path | Purpose |
 |-----------|------|---------|
-| Read | `AVATAR-<NAME>.md` | Load an existing avatar/character to reuse or update |
-| Write | `AVATAR-<NAME>.md` | Save the avatar identity (Appearance / Voice / Zebracat IDs) |
-| Temp write | `/tmp/zebracat/` | Voice/avatar preview assets, deleted after the session |
+| Read | `AVATAR-<NAME>.md` | Load an existing character to reuse or update |
+| Write | `AVATAR-<NAME>.md` | Save the character (Appearance / Voice / Zebracat ids) |
+| Temp write | `/tmp/zebracat/` | Voice previews, deleted after the session |
 
-Assets are uploaded to Zebracat only when the user explicitly provides them (e.g. a reference photo for a custom avatar).
+Pictures are uploaded to Zebracat only when the user gives them (a photo of themselves, a mascot).
 
 ## UX Rules
 
-1. **Be concise.** No avatar IDs or raw payloads in chat — report "your presenter is ready", not the plumbing.
+1. **Be concise.** No ids or raw payloads in chat: "Maya is ready", not the plumbing.
 2. **No internal jargon.** Never name phases or transports to the user.
-3. **One or two questions per phase.** Walk the phases in order; don't batch a form.
+3. **One or two questions at a time.** Walk the phases in order; don't batch a form.
 4. **Read workspace files before asking.** Check `AVATAR-*.md` first; only ask for what's missing.
-5. **Stop at checkpoints.** Wait for explicit approval before saving an avatar and before picking a voice.
-6. **Never narrate transport choice.** MCP vs CLI vs REST is internal.
+5. **Stop at checkpoints.** Wait for approval before saving and before picking a voice.
+6. **Keep the person as they are.** Never ask for a "better" version of the user's photo.
 
 ## Language Awareness
 
-Detect the user's language; communicate in it. When pairing a voice, specify the target language so the catalog returns voices that speak it. Enum/id values (avatar mode, voice ids) stay in English.
+Detect the user's language; reply in it. When pairing a voice, filter by the video language so the
+voices speak it. Ids and enum values stay in English.
 
 ## Transport Detection (pick one silently)
 
-Same ladder as the rest of the suite — full version in [CLAUDE.md](../CLAUDE.md):
+Same ladder as the rest of the suite — full version: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
 1. **CLI (API key)** — `ZEBRACAT_API_KEY` set + CLI works.
 2. **REST (API key)** — key set, no CLI.
-3. **MCP (OAuth)** — no key + `mcp__zebracat__*` visible. **Preferred for end users.**
+3. **MCP (OAuth)** — no key + the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix). **Preferred for end users.**
 4. **CLI (saved API key)** — no env key, no MCP, `zebracat auth status` exits 0 (key saved with `zebracat auth login`).
 5. **Neither** → tell the user once how to connect MCP or the CLI.
 
@@ -71,95 +80,98 @@ Same ladder as the rest of the suite — full version in [CLAUDE.md](../CLAUDE.m
 
 ## AVATAR File Convention
 
-Every avatar/character gets one file: `AVATAR-<NAME>.md` at the workspace root.
+One file per character: `AVATAR-<NAME>.md` at the workspace root.
 
 ```markdown
-# Avatar: <Name>
+# Character: <Name>
 
 ## Appearance
-- Age / Gender / Ethnicity: <natural language>
-- Hair / Build / Features: <natural language>
-- Style / Wardrobe: <natural language>
-- Reference: <optional workspace-relative path or URL to a photo>
+- Who: <natural language: age, look, wardrobe>
+- Picture: <URL of the picture Zebracat casts>
 
 ## Voice
-- Tone: <natural language>
-- Accent / Language: <natural language>
-- Energy: <natural language>
+- Tone / accent / energy: <natural language>
 
 ## Zebracat
-- Avatar ID: <stable presenter id>
-- Avatar Mode: <stock | custom>
+- Avatar ID: <id from list_avatars or a photo avatar, if any>
+- Character ID: <id from list_characters, if any>
+- Look ID: <the look it is filmed in, if any>
 - Voice ID: <paired voice id>
 - Voice Name: <human-readable>
-- Aspect Looks: vertical=<ok>, horizontal=<ok>, square=<ok>
 - Last Synced: <ISO timestamp>
 ```
 
-**Top sections (Appearance, Voice)** are portable natural language. **The Zebracat section** is runtime config — zebracat-video reads `Avatar ID` + `Voice ID` from here.
+zebracat-video reads `Picture` (cast as an upload of kind `person`) and `Voice ID` from this file.
 
 ## Workflow
 
-Walk the phases in order. Ask at most one or two things per phase.
-
 ### Phase 0 — Who are we setting up?
 
-Routing signals:
-1. **Reuse / update** — an `AVATAR-<NAME>.md` already exists. Read it. "You already have <Name>. Reuse, update the look, or start fresh?" Wait.
+1. **Reuse / update** — an `AVATAR-<NAME>.md` exists. Read it: "You already have <Name>. Reuse, change the look, or start fresh?"
 2. **Named character** — "create a character called Cleo" → use the given name.
-3. **Presenter for the user / brand** (default) — "set up an avatar", "give my videos a face" → pick a name (ask if not obvious).
+3. **The user or their brand's face** (default) — "give my videos a face" → ask for a name if it is not obvious.
 
-### Phase 1 — Pick or describe the avatar
+### Phase 1 — Where the person comes from
 
-Two paths:
+| Source | MCP | CLI | REST (`/api/v1/public`) |
+|---|---|---|---|
+| **The user's photo** (themselves, a mascot) | `create_avatar_from_image` (a local file: `create_upload_link` first) | `zebracat avatar clone` | `POST /avatars/clone` |
+| **A saved character** (Library) | `list_characters()`, `create_character(…)`, `update_character(id, …)` | `zebracat character list` / `create` | `/characters`, `/characters/{id}` |
+| **A ready-made person** | `list_avatars()` | `zebracat avatar list --human` | `GET /avatars` |
 
-**Path A — Pick a stock avatar (default, fastest).** Browse Zebracat's avatar catalog and show previews:
+Show pictures, never just names: 3–5 options for a ready-made person. A photo avatar is made in the
+background: confirm it is ready before saving. Delete a saved character with
+`delete_character(id, confirmed=true)` / `zebracat character delete`.
 
-**MCP:** `list_avatars(mode=<optional>)`
-**CLI:** `zebracat avatar list --human`
+📖 **Picking a person, photo guidance, saved characters → [references/avatar-selection.md](references/avatar-selection.md)**
 
-Filter by the desired look (gender, age, vibe), show 3–5 options **with preview images**, and let the user choose. Never just list names.
+⛔ **STOP.** Show the chosen person (picture + one line) and wait for approval.
 
-**Path B — Customize / named character.** If the user wants a specific look or a real-person likeness, gather appearance traits conversationally (one or two at a time) and, if they offer a reference photo, note its path in the Appearance → Reference field. Custom-avatar creation runs through Zebracat's avatar pipeline.
+### Phase 2 — New looks (optional)
 
-Saved characters (the user's Library): `list_characters()`, `create_character(…)`, `update_character(id, …)`, `delete_character(id, confirmed=true)` (MCP); `zebracat character list|create|update|delete` (CLI); `/characters`, `/characters/{id}` (REST). An avatar from a photo: `create_avatar_from_image` (MCP), `zebracat avatar clone` (CLI), `POST /avatars/clone` (REST). A local photo: `create_upload_link` first.
+The same person in another outfit or place ("put Maya in a navy suit on a rooftop"), for an avatar
+the user owns:
 
-📖 **Selection criteria, customization options, reference-photo handling, mode tradeoffs → [references/avatar-selection.md](references/avatar-selection.md)**
+- **List:** `list_avatar_looks(avatar_id)` / `GET /avatars/{avatar_id}/looks`.
+- **Make:** `create_avatar_look(avatar_id, description, count)` without `confirmed` answers the price
+  (2 credits per look, paid plans); on the user's yes, the same call with `confirmed=true`
+  (REST `POST /avatars/{avatar_id}/looks`, `"dry_run": true` first). Read the job with `get_media(media_id)`:
+  `result.looks` are the new pictures. A look whose face changed is refused and not charged.
+- **Film in it:** `set_avatar_look(avatar_id, look_id)` / `POST /avatars/{avatar_id}/looks/current` (free);
+  `look_id: null` goes back to the person's own photos. Save the look's picture as `Picture`.
 
-⛔ **STOP.** Show the chosen avatar (preview + a one-line description) and wait for approval before saving.
+### Phase 3 — Pair a voice
 
-### Phase 2 — Pair a voice
+**MCP:** `list_voices(language=<lang>, gender=<optional>)` · **CLI:** `zebracat voice list --human`
 
-Match a voice to the character's tone and language:
+Default to Zebracat's voices. Present 2–3 with previews. For the user's **own** voice, hand off to
+**zebracat-voice** to clone one, then come back with the `voice_id`.
 
-**MCP:** `list_voices(language=<lang>, gender=<optional>)`
-**CLI:** `zebracat voice list --human`
+⛔ **STOP.** Wait for the user to pick. Don't auto-select.
 
-Default to a Zebracat (Runware) voice. Present 2–3 candidates with previews. If the user wants their **own** voice, hand off to **zebracat-voice** to clone one, then return with the `voice_id`.
+### Phase 4 — Save
 
-⛔ **STOP.** Wait for the user to pick a voice. Don't auto-select.
+Write `AVATAR-<NAME>.md` (Appearance, Voice, Zebracat ids, timestamp). Say it is saved and that
+zebracat-video will use it.
 
-### Phase 3 — Save to the AVATAR file
+### Phase 5 — Make a video (optional)
 
-Write `AVATAR-<NAME>.md` with Appearance, Voice, and the Zebracat section (Avatar ID, Voice ID, mode, timestamp). Confirm it's saved and that zebracat-video will pick it up automatically.
-
-### Phase 4 — Make a video (optional)
-
-If the user wants to see the presenter in action, hand off to **zebracat-video** with the new `Avatar ID` + `Voice ID` (it casts the avatar as the person on camera). Offer a short test clip first.
+Hand off to **zebracat-video** with the picture and the `Voice ID`: it casts the character in an AI
+video as `uploads: [{url: <Picture>, kind: "person"}]` with `voice_id`. Offer a short first video.
 
 ## Iteration
 
-- **"Different look"** → back to Phase 1, keep the name and voice.
-- **"Different voice"** → back to Phase 2.
-- **"Start over"** → new character, overwrite the Zebracat section.
+- **"Different look"** → Phase 2 (or back to Phase 1 for another person), keep the name and voice.
+- **"Different voice"** → Phase 3.
+- **"Start over"** → a new character; overwrite the Zebracat section.
 
-The AVATAR file is always the source of truth. Each iteration updates it.
+The AVATAR file is the source of truth; every change updates it.
 
 ## Error Handling
 
-- No catalog results for the filter → widen the filter or switch to a custom avatar.
-- Voice match poor → browse the full voice list, or hand off to zebracat-voice.
-- Reference photo upload fails → skip it, use a stock or prompt-based avatar.
-- Stale ids in an existing AVATAR file → offer to refresh by re-listing avatars/voices.
+- No match in the catalog → widen the filter, or use the user's photo.
+- Photo upload fails → ask for a public image link or a local file (`create_upload_link`).
+- `402` → show the `topup_url` (API key) or `upgrade_url` (plan) the answer carries.
+- Stale ids in an AVATAR file → re-list and refresh the file.
 
-📖 **Known issues, retry patterns, error → action mapping → [references/troubleshooting.md](references/troubleshooting.md)**
+📖 **Error → action → [references/troubleshooting.md](references/troubleshooting.md)**

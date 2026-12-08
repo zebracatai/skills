@@ -32,7 +32,7 @@ The API docs written for agents (generated from the live API, so they never drif
 **Preferred — `npx skills` (auto-detects the agent):**
 
 ```bash
-npx skills add zebracatai/skills                 # all seven skills
+npx skills add zebracatai/skills                 # all ten skills
 npx skills add zebracatai/skills --skill zebracat-video   # just one
 ```
 
@@ -114,7 +114,7 @@ Verify:
 
 ```bash
 zebracat auth status
-zebracat whoami
+zebracat auth whoami
 ```
 
 ### Option C — REST (no CLI, no MCP)
@@ -122,7 +122,7 @@ zebracat whoami
 Set `ZEBRACAT_API_KEY` and call the public API directly:
 
 ```bash
-curl -sS https://api.zebracat.ai/api/v1/public/account/balance \
+curl -sS https://api.zebracat.ai/api/v1/public/account \
   -H "X-API-KEY: $ZEBRACAT_API_KEY"
 ```
 
