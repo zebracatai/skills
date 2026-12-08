@@ -32,6 +32,7 @@ zebracat-skills/
 ├── .cursor-plugin/             # Cursor plugin manifest
 ├── gemini-extension.json       # Gemini CLI extension (connects the MCP server)
 ├── server.json                 # MCP Registry entry (ai.zebracat/zebracat → https://mcp.zebracat.ai/mcp)
+├── assets/logo.svg             # Plugin logo (the Cursor manifest's `logo`)
 ├── scripts/
 │   ├── update-check.sh         # Opt-in version-check shell script
 │   ├── check_names.py          # Names in the files must be live API paths, MCP tools, CLI commands
