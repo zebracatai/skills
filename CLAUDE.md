@@ -2,7 +2,7 @@
 
 ## What This Is
 
-The Zebracat Skills. Seven independent, self-contained skills for AI video generation:
+The Zebracat Skills. Ten independent, self-contained skills for AI video generation:
 
 - **zebracat-video** — idea / script / URL / reference video → finished video (also motion graphics, 3D, music, ideas from trending videos, posting). The flagship producer. Consumes characters from zebracat-avatar and voices from zebracat-voice.
 - **zebracat-avatar** — set up a person or character to reuse: they appear in AI videos, cast from their picture and speaking with lip-sync. Output (an `AVATAR-<NAME>.md` state file) is reused by zebracat-video.
@@ -11,6 +11,9 @@ The Zebracat Skills. Seven independent, self-contained skills for AI video gener
 - **zebracat-swap** — Character Swap: a character in place of the main person in a clip (consent, paid plans, quote first).
 - **zebracat-brainrot** — viral short-form (subway-surfers / minecraft-parkour / italian-brainrot / general). A specialized fast lane over zebracat-video.
 - **zebracat-translate** — existing video → dubbed video in another language with captions. Independent of the others.
+- **zebracat-workflows** — videos on a schedule: list, create, plan a week, drafts and approvals, auto-approve, run, pause, resume. Asks before anything spends or posts.
+- **zebracat-media** — one thing with no plan: an image, a clip, a music track, a sound effect, a photo that speaks, new words in a video. Quoted first, then made, then read back.
+- **zebracat-repurpose** — rework a video the user already has: clips, captions, reframe, transcribe, filler-word removal, virality score, reaction hook.
 
 Each skill ships its own bundle of references so it installs cleanly via `npx skills`, `gh skill install`, ClawHub, a plugin manifest, or direct git clone.
 
@@ -77,7 +80,7 @@ zebracat-skills/
         └── languages.md
 ```
 
-*No root SKILL.md, no root references/.* The seven skills are independent. If shared docs drift between them, that's acceptable — each skill is internally consistent and authored independently.
+*No root SKILL.md, no root references/.* The ten skills are independent. If shared docs drift between them, that's acceptable — each skill is internally consistent and authored independently.
 
 ## The 300-Line Rule
 

@@ -5,6 +5,31 @@ All notable changes to the Zebracat Skills are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-08
+
+Three new skills, and the seven skills made current with the live API, MCP tools and CLI 0.8.0.
+
+### Added
+
+- **zebracat-workflows:** videos on a schedule. All 17 Workflows MCP tools with their REST paths: list, create, plan a week, drafts and approvals, auto-approve, run, pause, resume, runs, inputs, next video. It asks before every call that spends and before anything posts.
+- **zebracat-media:** one thing with no plan: an image, a clip, a music track, a sound effect, a photo that speaks, new words in a video. Each call is quoted first, then made, then read back with `get_media`. Consent is required for faces.
+- **zebracat-repurpose:** rework a video the user already has: clips from a long video, captions, reframe, transcribe, filler-word removal, virality score, reaction hook.
+- Voice design, glossaries, avatar looks, changes after delivery, ad variants and templates in the existing skills; a "Try this first" section in every skill.
+- **Check scripts** (run by hand): `scripts/check_names.py` holds every REST path, MCP tool and CLI command the skills name to the live lists; `scripts/check_skills.py` checks the front matter and that each skill stands alone. `evals/triggers.md` holds ten trigger phrases per skill.
+
+### Changed
+
+- The MCP server is found on every client: `allowed-tools` and the detection sentence cover `mcp__zebracat__*`, `mcp__plugin_zebracat_zebracat__*` and `mcp__claude_ai_Zebracat__*`.
+- Front matter uses only the Agent Skills spec keys: `version`, `homepage` and `argument-hint` moved under `metadata`.
+- `zebracat-avatar` sets up a person or character who appears in AI videos (an upload of kind `person`), not an avatar video.
+- Each skill stands alone: no `../CLAUDE.md` links and no call to the root `update-check.sh`.
+- A `402` shows its `topup_url` or `upgrade_url`; translate quotes its price before `confirmed`.
+- The Cursor manifest lists the ten skills. Bumped `VERSION`, every `SKILL.md` `metadata.version` and the plugin manifests to `1.4.0`.
+
+### Fixed
+
+- Two dead names: `zebracat whoami` → `zebracat auth whoami`, `/account/balance` → `/account`.
+
 ## [1.3.2] - 2026-12-05
 
 Ready for the Cursor Marketplace. The skills themselves do not change.

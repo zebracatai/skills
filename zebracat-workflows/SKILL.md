@@ -14,7 +14,7 @@ description: |
   into clips (zebracat-repurpose), posting one finished video (zebracat-video).
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.3.1"
+  version: "1.4.0"
   homepage: https://zebracat.ai
   argument-hint: "[what to post, and how often]"
   openclaw:

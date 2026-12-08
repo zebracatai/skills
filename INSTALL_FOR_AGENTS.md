@@ -32,7 +32,7 @@ The API docs written for agents (generated from the live API, so they never drif
 **Preferred — `npx skills` (auto-detects the agent):**
 
 ```bash
-npx skills add zebracatai/skills                 # all seven skills
+npx skills add zebracatai/skills                 # all ten skills
 npx skills add zebracatai/skills --skill zebracat-video   # just one
 ```
 
