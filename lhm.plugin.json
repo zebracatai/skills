@@ -619,6 +619,13 @@
               "null"
             ]
           },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
+          },
           "run_id": {
             "type": [
               "string",
@@ -675,6 +682,24 @@
               "why": {
                 "type": [
                   "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "balance": {
+            "type": "object",
+            "description": "plan_ready, paid from the account's plan: the AI credits and the plan's videos left.",
+            "properties": {
+              "ai_credits_remaining": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "videos_remaining": {
+                "type": [
+                  "number",
                   "null"
                 ]
               }
@@ -1060,7 +1085,7 @@
     {
       "name": "create_video",
       "title": "Start a video",
-      "description": "Start a video from the user's words, the way the dashboard's /chat does: a plan first, then Generate.\n\nFor: a new video started at once and checked later (\"start it now, I'll check back\", an automation or script), answered with its task before the plan exists.\nOther tools: the same new video with its plan and price in the same answer, the usual case in a chat (plan_video); translating a video (translate_video), copying a reference video (clone_video).\nCost: planning is free. auto_generate=true also generates, which costs credits (API key: dollar balance; OAuth: plan credits). dry_run=true answers the estimate quote and creates nothing.\nReturns: task_id, status, phase (\"planning\"), project_id, links; dry_run: quote + would_create.\nRelated: get_video reads the plan once its phase is plan_ready or needs_input.\nExample: {\"brief\": \"A 30s ad for a lavender soy candle, cosy evening mood\", \"aspect\": \"vertical\"}",
+      "description": "Start a video from the user's words, the way the dashboard's /chat does: a plan first, then Generate.\n\nFor: a new video started at once and checked later (\"start it now, I'll check back\", an automation or script), answered with its task before the plan exists.\nOther tools: the same new video with its plan and price in the same answer, the usual case in a chat (plan_video); translating a video (translate_video), copying a reference video (clone_video).\nCost: planning is free. auto_generate=true also generates, which costs credits (API key: dollar balance; OAuth: plan credits). dry_run=true answers the estimate quote and creates nothing.\nReturns: task_id, status, phase (\"planning\"), project_id, video_id, links; dry_run: quote + would_create.\nRelated: get_video reads the plan once its phase is plan_ready or needs_input.\nExample: {\"brief\": \"A 30s ad for a lavender soy candle, cosy evening mood\", \"aspect\": \"vertical\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1272,6 +1297,13 @@
               "null"
             ]
           },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
+          },
           "run_id": {
             "type": [
               "string",
@@ -1328,6 +1360,24 @@
               "why": {
                 "type": [
                   "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "balance": {
+            "type": "object",
+            "description": "plan_ready, paid from the account's plan: the AI credits and the plan's videos left.",
+            "properties": {
+              "ai_credits_remaining": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "videos_remaining": {
+                "type": [
+                  "number",
                   "null"
                 ]
               }
@@ -1428,7 +1478,7 @@
               "integer",
               "string"
             ],
-            "description": "Or the project id, e.g. from an editor link .../storyboard/<project_id>. Send this or task_id."
+            "description": "Or the project id or video_id, e.g. from an editor link .../storyboard/<id>. Send this or task_id."
           },
           "wait_s": {
             "type": "integer",
@@ -1475,6 +1525,13 @@
               "integer",
               "null"
             ]
+          },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
           },
           "run_id": {
             "type": [
@@ -1532,6 +1589,24 @@
               "why": {
                 "type": [
                   "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "balance": {
+            "type": "object",
+            "description": "plan_ready, paid from the account's plan: the AI credits and the plan's videos left.",
+            "properties": {
+              "ai_credits_remaining": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "videos_remaining": {
+                "type": [
+                  "number",
                   "null"
                 ]
               }
@@ -1773,6 +1848,7 @@
               "set_captions",
               "set_duration",
               "set_language",
+              "set_line_emotion",
               "set_model",
               "set_music",
               "set_quality",
@@ -1788,7 +1864,7 @@
           },
           "args": {
             "type": "object",
-            "description": "The change's arguments as a JSON object; read the current values with get_plan. Per tool: add_scene {\"after\": \"n (0 = first)\", \"beat\": \"{kind, seconds, place, people, products, visual, lines|narration, on_screen_text, sound, covers}\"}; attach_upload {\"upload_id\": \"id\", \"as\": \"cast:<name> | new_cast | style | product | place\", \"name?\": \"str\", \"role?\": \"str\", \"gender?\": \"male|female\", \"id?\": \"product/place id\", \"append?\": \"bool\"}; move_scene {\"beat\": \"n\", \"to\": \"n\"}; reassign_speaker {\"beat\": \"n\", \"index\": \"0-based line\", \"speaker\": \"cast name\"}; remove_asset {\"kind\": \"place | product | object\", \"id\": \"the asset's id\"}; remove_cast {\"name\": \"the cast member's name\"}; remove_picture {\"name\": \"the cast member's name\"}; remove_scene {\"beat\": \"n\"}; replace_reference {\"target\": \"{kind: person|product|place|style, name|id}\", \"ref\": \"{upload: index}\", \"index?\": \"which photo\", \"append?\": \"bool\"}; rewrite_line {\"beat\": \"n\", \"index\": \"0-based line; = len(lines) appends\", \"text\": \"str\", \"speaker?\": \"cast name\", \"tone?\": \"str\", \"delete?\": \"bool\", \"narration?\": \"str (narrated video)\"}; set_aspect {\"aspect\": \"vertical|horizontal|square\"}; set_audio_mode {\"mode\": \"narration|dialogue|silent\", \"narrator_voice?\": \"catalogue voice id\"}; set_background {\"category\": \"a background category id (list_options: background_categories), or custom\", \"src?\": \"one of that category's clips, or the user's uploaded video for custom\"}; set_captions {\"show\": \"bool\", \"style_id?\": \"a caption style id (list_options: caption_styles)\"}; set_duration {\"seconds\": \"number\"}; set_language {\"language\": \"catalogue language name\"}; set_model {\"model\": \"a model in render.candidates | auto\"}; set_music {\"mood?\": \"music mood\", \"off?\": \"true\"}; set_quality {\"quality\": \"quick|balanced|cinematic|auto\"}; set_style {\"name?\": \"str\", \"look?\": \"str\", \"catalogue_id?\": \"id\", \"references?\": \"[{upload: index}]\"}; set_visual {\"beat\": \"n\", \"visual\": \"what happens (actions, props, states; never camera)\"}; set_voice {\"target\": \"narrator | cast name\", \"voice\": \"{kind: catalogue, id} | {kind: model, spec}\"}",
+            "description": "The change's arguments as a JSON object; read the current values with get_plan. Per tool: add_scene {\"after\": \"n (0 = first)\", \"beat\": \"{kind, seconds, place, people, products, visual, lines|narration, on_screen_text, sound, covers}\"}; attach_upload {\"upload_id\": \"id\", \"as\": \"cast:<name> | new_cast | style | product | place\", \"name?\": \"str\", \"role?\": \"str\", \"gender?\": \"male|female\", \"id?\": \"product/place id\", \"append?\": \"bool\"}; move_scene {\"beat\": \"n\", \"to\": \"n\"}; reassign_speaker {\"beat\": \"n\", \"index\": \"0-based line\", \"speaker\": \"cast name\"}; remove_asset {\"kind\": \"place | product | object\", \"id\": \"the asset's id\"}; remove_cast {\"name\": \"the cast member's name\"}; remove_picture {\"name\": \"the cast member's name\"}; remove_scene {\"beat\": \"n\"}; replace_reference {\"target\": \"{kind: person|product|place|style, name|id}\", \"ref\": \"{upload: index}\", \"index?\": \"which photo\", \"append?\": \"bool\"}; rewrite_line {\"beat\": \"n\", \"index\": \"0-based line; = len(lines) appends\", \"text\": \"str\", \"speaker?\": \"cast name\", \"tone?\": \"str\", \"delete?\": \"bool\", \"narration?\": \"str (narrated video)\"}; set_aspect {\"aspect\": \"vertical|horizontal|square\"}; set_audio_mode {\"mode\": \"narration|dialogue|silent\", \"narrator_voice?\": \"catalogue voice id\"}; set_background {\"category\": \"a background category id (list_options: background_categories), or custom\", \"src?\": \"one of that category's clips, or the user's uploaded video for custom\"}; set_captions {\"show\": \"bool\", \"style_id?\": \"a caption style id (list_options: caption_styles)\"}; set_duration {\"seconds\": \"number\"}; set_language {\"language\": \"catalogue language name\"}; set_line_emotion {}; set_model {\"model\": \"a model in render.candidates | auto\"}; set_music {\"mood?\": \"music mood\", \"off?\": \"true\"}; set_quality {\"quality\": \"quick|balanced|cinematic|auto\"}; set_style {\"name?\": \"str\", \"look?\": \"str\", \"catalogue_id?\": \"id\", \"references?\": \"[{upload: index}]\"}; set_visual {\"beat\": \"n\", \"visual\": \"what happens (actions, props, states; never camera)\"}; set_voice {\"target\": \"narrator | cast name\", \"voice\": \"{kind: catalogue, id} | {kind: model, spec}\"}",
             "properties": {
               "after": {
                 "description": "add_scene: n (0 = first)",
@@ -2160,6 +2236,13 @@
               "null"
             ]
           },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
+          },
           "run_id": {
             "type": [
               "string",
@@ -2216,6 +2299,24 @@
               "why": {
                 "type": [
                   "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "balance": {
+            "type": "object",
+            "description": "plan_ready, paid from the account's plan: the AI credits and the plan's videos left.",
+            "properties": {
+              "ai_credits_remaining": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "videos_remaining": {
+                "type": [
+                  "number",
                   "null"
                 ]
               }
@@ -2368,6 +2469,13 @@
               "null"
             ]
           },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
+          },
           "run_id": {
             "type": [
               "string",
@@ -2424,6 +2532,24 @@
               "why": {
                 "type": [
                   "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "balance": {
+            "type": "object",
+            "description": "plan_ready, paid from the account's plan: the AI credits and the plan's videos left.",
+            "properties": {
+              "ai_credits_remaining": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "videos_remaining": {
+                "type": [
+                  "number",
                   "null"
                 ]
               }
@@ -5903,6 +6029,9 @@
           },
           "truncated": {
             "type": "boolean"
+          },
+          "note": {
+            "type": "string"
           }
         },
         "required": [
@@ -6387,7 +6516,7 @@
     {
       "name": "list_videos",
       "title": "List videos",
-      "description": "List the caller's videos, newest first, optionally only those in one status.\n\nFor: which videos are done, failed or still running, with their task_ids (\"show my latest videos\").\nOther tools: one video's detail (get_video).\nCost: free.\nReturns: videos [{task_id, video_type, status, project_id, video_url (when completed), created_at}].\nRelated: get_video reads one video by task_id; the editor is https://studio.zebracat.ai/storyboard/<project_id>.\nExample: {\"status\": \"completed\", \"limit\": 10}",
+      "description": "List the caller's videos, newest first, optionally only those in one status.\n\nFor: which videos are done, failed or still running, with their task_ids (\"show my latest videos\").\nOther tools: one video's detail (get_video).\nCost: free.\nReturns: videos [{task_id, video_type, status, project_id, video_id, video_url (when completed), created_at}].\nRelated: get_video reads one video by task_id; the editor is https://studio.zebracat.ai/storyboard/<video_id>.\nExample: {\"status\": \"completed\", \"limit\": 10}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6426,6 +6555,13 @@
                     "integer",
                     "null"
                   ]
+                },
+                "video_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The video's string id; accepted wherever project_id is."
                 },
                 "video_url": {
                   "type": [
@@ -7203,7 +7339,7 @@
     {
       "name": "list_social_accounts",
       "title": "List connected social accounts",
-      "description": "List the social accounts the user connected to Zebracat (TikTok, Instagram, YouTube...) and whether each can post.\n\nFor: the social accounts Zebracat can publish to.\nOther tools: the posts themselves (list_scheduled_posts).\nCost: free.\nReturns: connected [{platform, username, can_post, message}], available (every platform that can be connected).\nRelated: schedule_post posts to a platform with can_post true; accounts are connected at https://studio.zebracat.ai/scheduling.\nExample: {}",
+      "description": "List the social accounts the user connected to Zebracat (TikTok, Instagram, YouTube...) and whether each can post.\n\nFor: the social accounts Zebracat can publish to.\nOther tools: the posts themselves (list_scheduled_posts).\nCost: free.\nReturns: connected [{platform, username, can_post, message}], available (every platform that can be connected),\nlatest_video {task_id, status, ready_to_post, title, watch_url} (the newest video job's state now, or null),\nlatest_ready_video (the newest finished video, same fields, or null).\nRelated: schedule_post posts to a platform with can_post true (latest_video.task_id when ready_to_post, else\nlatest_ready_video.task_id); accounts are connected at https://studio.zebracat.ai/scheduling.\nExample: {}",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -7246,11 +7382,83 @@
             "items": {
               "type": "string"
             }
+          },
+          "latest_video": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The user's newest video job as it is now (null when they have none). The video card can make a video without a tool call the model sees: this is its state, not the conversation's.",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "ready_to_post": {
+                "type": "boolean"
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "watch_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "task_id",
+              "status",
+              "ready_to_post"
+            ]
+          },
+          "latest_ready_video": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The user's newest finished video, the one to post when latest_video is not ready (null when none is finished).",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "ready_to_post": {
+                "type": "boolean"
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "watch_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "task_id",
+              "status",
+              "ready_to_post"
+            ]
           }
         },
         "required": [
           "connected",
-          "available"
+          "available",
+          "latest_video",
+          "latest_ready_video"
         ]
       },
       "annotations": {
@@ -7299,8 +7507,11 @@
             ]
           },
           "project_id": {
-            "type": "integer",
-            "description": "Only posts of this video's project (project_id from get_video)."
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Only posts of this video (its project_id or video_id, from get_video)."
           }
         }
       },
@@ -7619,7 +7830,7 @@
     {
       "name": "get_character_swap",
       "title": "Get a character swap",
-      "description": "Read a Character Swap job: queued, swapping, done (with the video) or failed (the hold is released).\n\nFor: the progress of a swap_character job.\nOther tools: videos (get_video).\nCost: free.\nReturns: job_id, status, progress, project_id, result {video_url, asset_id, credits_charged} when done, error, refunded.\nRelated: a done job has result.video_url; its editor link is https://studio.zebracat.ai/storyboard/<project_id>.\nExample: {\"job_id\": \"9a8b...\"}",
+      "description": "Read a Character Swap job: queued, swapping, done (with the video) or failed (the hold is released).\n\nFor: the progress of a swap_character job.\nOther tools: videos (get_video).\nCost: free.\nReturns: job_id, status, progress, project_id, result {video_url, project_id, public_id, asset_id, editor_url, credits_charged} when done, error, refunded.\nRelated: a done job has result.video_url; its editor link is result.editor_url.\nExample: {\"job_id\": \"9a8b...\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7967,8 +8178,11 @@
         "type": "object",
         "properties": {
           "project_id": {
-            "type": "integer",
-            "description": "The video's project_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<project_id>).",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<id>).",
             "minimum": 1
           }
         },
@@ -7981,6 +8195,13 @@
         "properties": {
           "project_id": {
             "type": "integer"
+          },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
           },
           "editor_url": {
             "type": "string"
@@ -8017,8 +8238,11 @@
         "type": "object",
         "properties": {
           "project_id": {
-            "type": "integer",
-            "description": "The video's project_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<project_id>).",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<id>).",
             "minimum": 1
           },
           "actions": {
@@ -8130,6 +8354,13 @@
           "project_id": {
             "type": "integer"
           },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
+          },
           "applied": {
             "type": "array",
             "description": "What changed on the saved video, in plain words."
@@ -8208,8 +8439,11 @@
         "type": "object",
         "properties": {
           "project_id": {
-            "type": "integer",
-            "description": "The video's project_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<project_id>).",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<id>).",
             "minimum": 1
           }
         },
@@ -8222,6 +8456,13 @@
         "properties": {
           "project_id": {
             "type": "integer"
+          },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
           },
           "restored": {
             "type": "boolean"
@@ -8282,8 +8523,11 @@
         "type": "object",
         "properties": {
           "project_id": {
-            "type": "integer",
-            "description": "The video's project_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<project_id>).",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<id>).",
             "minimum": 1
           },
           "wait_s": {
@@ -8303,6 +8547,13 @@
         "properties": {
           "project_id": {
             "type": "integer"
+          },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
           },
           "render": {
             "type": "object",
@@ -12379,5 +12630,5 @@
       }
     }
   ],
-  "version": "2026.12.04.1"
+  "version": "2026.12.10.1"
 }
