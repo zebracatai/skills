@@ -49,7 +49,8 @@ npx skills add zebracatai/skills
 ## If something fails
 
 - `401` after signing in: the sign-in did not finish; press Authorize again.
-- `402` on `generate_video`: the account is out of credits; the error carries a top-up or upgrade link to show the user.
+- `402` on `generate_video`: the account is out of credits; the error carries a top-up or upgrade link to show the user (`buy_credits` answers the same page with the pack that covers the shortfall).
+- A problem with Zebracat itself: `send_feedback` sends it to the team with the video attached and answers a reference.
 - Server shows "SSE error" or never connects: the `type` is missing or is not `streamableHttp` (there is no SSE endpoint).
 
 More: [README](./README.md), [INSTALL.md](./INSTALL.md), help at support@zebracat.ai.

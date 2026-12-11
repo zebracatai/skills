@@ -176,7 +176,7 @@ working, ready to ship." Render it, save the file locally, and tell me the path.
 Expected outcome: a vertical `.mp4`, ~15 seconds. If it fails, the common causes in order:
 
 1. **`ZEBRACAT_API_KEY` not in the current shell** (key path) — re-source the profile or restart the agent host.
-2. **No credits** — check `get_balance()` / `zebracat account show`. A `402` answer carries `topup_url` (API key: top up at `https://studio.zebracat.ai/developers`) or `upgrade_url` (plan credits); show that link.
+2. **No credits** — check `get_balance()` / `zebracat account show`. A `402` answer carries `topup_url` (API key: top up at `https://studio.zebracat.ai/developers`) or `upgrade_url` (plan credits); show that link. On MCP, `buy_credits()` answers the page that fits what the account is short of; it charges nothing.
 3. **Transport not detected** — confirm `zebracat auth status` (CLI) or that `mcp__zebracat__*` tools are visible (MCP).
 4. **MCP vs key conflict** — `ZEBRACAT_API_KEY` set forces CLI/REST. To use MCP plan credits, `unset ZEBRACAT_API_KEY`.
 
@@ -209,10 +209,12 @@ Re-read the active skill's `SKILL.md` after an upgrade if the version bumped —
 
 **MCP tools listed but the skill uses the CLI / REST.** `ZEBRACAT_API_KEY` being set short-circuits MCP. To make MCP the chosen transport, `unset ZEBRACAT_API_KEY` and re-detect.
 
+**The user wants to report a problem or send an idea.** On MCP, `send_feedback(message, kind, project_id)` sends it to the Zebracat team with their account and the video attached, and answers a reference. On the CLI or REST: support@zebracat.ai.
+
 **The CLI works in the terminal but the agent can't find it.** The agent's PATH differs from the user's interactive shell. Add the CLI's location to a PATH the agent inherits.
 
 ## What this skill does NOT do
 
 - It does not create a Zebracat account — the user must already have one with MCP access or an API key.
-- It does not bill or upgrade the user's plan. If they run out of credits, show the `topup_url` or `upgrade_url` from the `402` answer.
+- It does not bill or upgrade the user's plan. If they run out of credits, show the `topup_url` or `upgrade_url` from the `402` answer, or the page `buy_credits()` answers (MCP; a link only, nothing is charged).
 - It does not store or transmit the API key anywhere outside the local agent environment.

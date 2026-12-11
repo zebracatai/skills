@@ -45,7 +45,7 @@ is https://api.zebracat.ai/docs/guides/errors.md.
 |--------|--------|
 | `api_key_billing_pending` | This server has not switched API-key billing on. Plans and quotes work; to generate, use MCP/OAuth (plan credits). Tell the user once. |
 | `video_model_insufficient_credits`, `character_lipsync_credits` (402) | The balance does not cover Generate: show `required_usd` / `available_usd` and the top-up `hint`, or make the video shorter or cheaper. |
-| any 402 with `type: insufficient_funds` (`insufficient_credits`, `insufficient_balance`, …) | Out of credits or dollars. Show the quote and the `topup_url` (API key) or `upgrade_url` (plan) the 402 carries. |
+| any 402 with `type: insufficient_funds` (`insufficient_credits`, `insufficient_balance`, …) | Out of credits or dollars. Show the quote and the `topup_url` (API key) or `upgrade_url` (plan) the 402 carries. On MCP, `buy_credits(credits_needed=…)` answers the one page that fits (credit packs, plans or the API balance) and the pack that covers the shortfall; it charges nothing. |
 | `rev_conflict` (409) | The plan changed since you read it: `get_plan`, then retry with the new `rev`. |
 | `plan_not_ready` (409) | Still planning: keep polling `get_video`. |
 | `too_many_runs` (429) | Too many plans in progress. Wait for one to reach `plan_ready`, then retry. |
@@ -99,3 +99,10 @@ Prefer `--wait` (CLI). Never resubmit a job that is still running; resume pollin
 6. `media_type` fits the look (stock is real footage; a drawn style needs `ai_video` or `ai_image_video`)?
 
 Most "bad video" reports trace back to one of these, not the pipeline.
+
+## The user wants to tell Zebracat something
+
+A bug, an idea, praise or a question for the team: on MCP, `send_feedback(message, kind, project_id)` files it
+with their account and the video it is about, and answers a `reference` (`FB-…`) they can quote to support.
+`kind` is `bug`, `idea`, `praise`, `question` or `other`. Send the user's own words; show them the text first if
+you wrote it. CLI and REST have no feedback call yet: email support@zebracat.ai with the `task_id`.
