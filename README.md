@@ -1,4 +1,18 @@
+<div align="center">
+
 # Zebracat Skills 🦓
+
+[![Release](https://img.shields.io/github/v/release/zebracatai/skills?color=7c3aed)](https://github.com/zebracatai/skills/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-7c3aed)](LICENSE)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-ai.zebracat%2Fzebracat-7c3aed)](https://registry.modelcontextprotocol.io/v0.1/servers?search=ai.zebracat)
+[![Zebracat MCP connector](https://glama.ai/mcp/connectors/ai.zebracat/zebracat/badges/score.svg)](https://glama.ai/mcp/connectors/ai.zebracat/zebracat)
+[![GitHub stars](https://img.shields.io/github/stars/zebracatai/skills?style=flat&color=7c3aed)](https://github.com/zebracatai/skills/stargazers)
+
+<img src="assets/demo.gif" alt="Four short videos made with Zebracat: a product close-up, an anime-style animation, a street interview and a cinematic scene" width="688">
+
+<sub>Example videos made with Zebracat.</sub>
+
+</div>
 
 AI agent skills for making video. Describe an idea — your agent writes the script, picks the style and voice, generates the footage, and hands back a finished video. AI video with people and characters who speak on camera, moving AI images, stock footage and viral Brainrot, plus voices in 170+ languages, voice cloning, dubbing into 25+ languages, videos on a schedule and one-off media (images, clips, music, captions, clips from a long video).
 
@@ -25,6 +39,8 @@ Works with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI, OpenClaw and other
 | **Any other agent** | Paste: `Read https://raw.githubusercontent.com/zebracatai/skills/main/INSTALL_FOR_AGENTS.md and follow it.` | The agent asks you |
 
 Only one skill? Add `--skill zebracat-video` to any `npx skills add` line. More options (`gh skill`, a git clone, the Cursor button) are under [Other ways to install](#other-ways-to-install).
+
+Also listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=ai.zebracat), [Glama](https://glama.ai/mcp/connectors/ai.zebracat/zebracat), the [Gemini CLI extensions gallery](https://geminicli.com/extensions), [mcpservers.org](https://mcpservers.org) and [Grok Build Directory](https://grok-build.directory/plugins/zebracat). If these skills save you time, a ⭐ helps other people find them.
 
 ## Which one do I use?
 
