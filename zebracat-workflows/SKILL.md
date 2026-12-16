@@ -70,7 +70,7 @@ waits for the user's OK) and what each video spends. Nothing is created before t
 
 Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
-1. **REST (API key)**: `ZEBRACAT_API_KEY` set. The CLI has no workflow commands yet; send the
+1. **REST (API key)**: `ZEBRACAT_API_KEY` set. Send the
    REST calls below with the key (`X-API-KEY` header).
 2. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named
    `create_video` from the Zebracat server, under any prefix).

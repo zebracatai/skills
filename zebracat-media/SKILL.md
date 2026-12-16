@@ -68,7 +68,7 @@ You get back the price of the image (from the quote) and, on the user's yes, the
 
 Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
-1. **REST (API key)**: `ZEBRACAT_API_KEY` set. The CLI has no media commands yet; send the REST
+1. **REST (API key)**: `ZEBRACAT_API_KEY` set. Send the REST
    calls below with the key (`X-API-KEY` header). An API key pays the same credits in dollars
    (the quote's `usd`).
 2. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named

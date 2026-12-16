@@ -73,7 +73,7 @@ Same ladder as the rest of the suite — full version: https://github.com/zebrac
 1. **CLI (API key)** — `ZEBRACAT_API_KEY` set + CLI works.
 2. **REST (API key)** — key set, no CLI.
 3. **MCP (OAuth)** — no key + the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix). **Preferred for end users.**
-4. **CLI (saved API key)** — no env key, no MCP, `zebracat auth status` exits 0 (key saved with `zebracat auth login`).
+4. **CLI (signed in)** — no env key, no MCP, `zebracat auth status` exits 0 (signed in with `zebracat login`).
 5. **Neither** → tell the user once how to connect MCP or the CLI.
 
 > **Hard rule:** `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP OAuth.

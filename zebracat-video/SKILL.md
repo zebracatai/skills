@@ -76,7 +76,7 @@ Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md. Summary:
 1. **CLI (API key)** — `ZEBRACAT_API_KEY` set AND `zebracat auth status` exits 0.
 2. **REST (API key)** — `ZEBRACAT_API_KEY` set AND no CLI.
 3. **MCP (OAuth)** — no key AND the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix). **Preferred for end users.**
-4. **CLI (saved API key)** — no env key, no MCP, `zebracat auth status` exits 0 (key saved with `zebracat auth login`).
+4. **CLI (signed in)** — no env key, no MCP, `zebracat auth status` exits 0 (signed in with `zebracat login`).
 5. **Neither** → tell the user once how to connect MCP (`https://mcp.zebracat.ai/mcp`) or
    install the CLI (`curl -fsSL https://cli.zebracat.ai | bash`).
 

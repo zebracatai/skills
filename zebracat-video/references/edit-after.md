@@ -19,4 +19,4 @@ Ops (the read lists each one with its args and cost):
   answer lists them under `in_editor` with `editor_url`.
 
 Send `dry_run` first: it answers `credits` and the `rev`. Apply with `base_rev` = that `rev`; a `409
-rev_conflict` means the video changed: read it again. Rendering the new version is free. No CLI command yet.
+rev_conflict` means the video changed: read it again. Rendering the new version is free. CLI: `zebracat video edits` (read), `zebracat video edit` (change).

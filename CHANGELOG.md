@@ -16,7 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `lhm.plugin.json` rebuilt from the live server card `2026.12.10.1` (same 99 tools, 21 prompts, 3 resources; newer descriptions and output schemas), so the owner's first `lhm plugin update` publishes the current tools.
+- `lhm.plugin.json` rebuilt from the live server card `2026.12.10.1` (same 99 tools, 21 prompts, 3 resources; newer descriptions and output schemas), so the first `lhm plugin update` publishes the current tools.
+
+### Fixed
+
+- CLI sign-in: `zebracat login` signs in with your Zebracat account and spends plan credits; an API key is the other way in. The docs said the CLI takes an API key only.
+- `zebracat voice clone` takes `--audio`, not `--file`. Ad variants, video edits and voice design name their CLI commands.
 
 ### Removed
 
@@ -101,7 +106,7 @@ Studio's public API is gone, so the skills that drove it are gone too; zebracat-
 
 ### Removed
 
-- **zebracat-studio, zebracat-script, zebracat-image.** They drove Studio's public API (`/studio/scripts`, `/studio/images`, …), which was removed with Studio (owner, 2026-11-18). Script writing is the plan itself: `create_video` writes the script, `get_plan` shows it, `edit_plan` / `chat_plan` change it, all free before Generate. Seven skills remain.
+- **zebracat-studio, zebracat-script, zebracat-image.** They drove Studio's public API (`/studio/scripts`, `/studio/images`, …), which was removed with Studio. Script writing is the plan itself: `create_video` writes the script, `get_plan` shows it, `edit_plan` / `chat_plan` change it, all free before Generate. Seven skills remain.
 
 ### Added
 
@@ -124,7 +129,7 @@ Studio's public API is gone, so the skills that drove it are gone too; zebracat-
 
 ## [1.2.2] - 2026-11-09
 
-The skills only promise what the public Zebracat service does today (ZEB-659).
+The skills only promise what the public Zebracat service does today.
 
 ### Fixed
 

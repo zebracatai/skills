@@ -105,7 +105,7 @@ Clone the user's own voice from a sample.
 
 ### Phase 2b — Design a voice from a description
 
-For a voice nobody has recorded. API key (REST) only: no MCP tool and no CLI command yet; in MCP mode
+For a voice nobody has recorded. API key only (REST or `zebracat voice design`): no MCP tool yet; in MCP mode
 say so and offer the catalog or a clone.
 
 1. **Design:** `POST /voices/design {"description", "sample_text"?, "language"?}` (`"dry_run": true`

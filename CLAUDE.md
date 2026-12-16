@@ -78,10 +78,22 @@ zebracat-skills/
 │   ├── SKILL.md
 │   └── references/
 │       └── formats.md
-└── zebracat-translate/         # Dubbing / localization
+├── zebracat-translate/         # Dubbing / localization
+│   ├── SKILL.md
+│   └── references/
+│       └── languages.md
+├── zebracat-workflows/         # Videos on a schedule
+│   ├── SKILL.md
+│   └── references/
+│       └── workflows.md
+├── zebracat-media/             # One image, clip, track or sound, with no plan
+│   ├── SKILL.md
+│   └── references/
+│       └── media-tools.md
+└── zebracat-repurpose/         # Rework a video the user already has
     ├── SKILL.md
     └── references/
-        └── languages.md
+        └── tools.md
 ```
 
 *No root SKILL.md, no root references/.* The ten skills are independent. If shared docs drift between them, that's acceptable — each skill is internally consistent and authored independently.
@@ -120,7 +132,7 @@ If the Zebracat MCP tools are available (a tool named `create_video` from the Ze
 
 ### 2. CLI — the `zebracat` binary
 
-If the `zebracat` binary is installed (`zebracat auth status` exits 0), use it. Auth is an API key (pay-as-you-go): the `ZEBRACAT_API_KEY` env var, or a key saved with `zebracat auth login`. The CLI has no OAuth login.
+If the `zebracat` binary is installed (`zebracat auth status` exits 0), use it. Auth is the user's Zebracat account (`zebracat login`, in the browser; spends plan credits) or an API key (pay-as-you-go): the `ZEBRACAT_API_KEY` env var, or a key saved with `zebracat auth login --with-api-key`.
 
 - Pattern: `zebracat <noun> <verb>` — e.g. `zebracat video create`, `zebracat voice list`.
 - Output: JSON on stdout (add `--human` for tables). Add `--wait` on creation commands to block until completion.
@@ -141,8 +153,8 @@ Detection order, in full:
 1. **CLI (API key)** — `ZEBRACAT_API_KEY` is set AND `zebracat` CLI works → CLI with the key (pay-as-you-go). The API key is an explicit signal the user wants direct/billed access; it short-circuits MCP.
 2. **REST (API key)** — `ZEBRACAT_API_KEY` is set AND no CLI → direct REST with `X-API-KEY`.
 3. **MCP (OAuth)** — no `ZEBRACAT_API_KEY` AND the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix) → MCP, plan credits. **This is the preferred end-user path.**
-4. **CLI (saved API key)** — no `ZEBRACAT_API_KEY` AND no MCP AND `zebracat auth status` exits 0 (a key saved with `zebracat auth login`) → CLI, pay-as-you-go.
-5. **Neither** — tell the user once: *"To use this skill, connect the Zebracat MCP server (`https://mcp.zebracat.ai/mcp`) or install the Zebracat CLI (`curl -fsSL https://cli.zebracat.ai | bash`), then run `zebracat auth login` with a Zebracat API key."*
+4. **CLI (signed in)** — no `ZEBRACAT_API_KEY` AND no MCP AND `zebracat auth status` exits 0 (signed in with `zebracat login`) → CLI, plan credits (a saved API key is pay-as-you-go).
+5. **Neither** — tell the user once: *"To use this skill, connect the Zebracat MCP server (`https://mcp.zebracat.ai/mcp`) or install the Zebracat CLI (`curl -fsSL https://cli.zebracat.ai | bash`), then run `zebracat login` to sign in with your Zebracat account."*
 
 **Never cross transports mid-session.** Read only the column for your detected transport in each SKILL.md's operation blocks. If something isn't exposed in your transport, tell the user — don't silently switch.
 
