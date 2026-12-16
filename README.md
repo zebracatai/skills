@@ -227,6 +227,8 @@ The skills auto-detect a transport. Detailed ladder in [CLAUDE.md](./CLAUDE.md).
 
 ## Security
 
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 One optional shell script:
 
 - **`scripts/update-check.sh`** — compares your local `VERSION` against the latest on GitHub. Read-only, opt-in, transmits nothing.
