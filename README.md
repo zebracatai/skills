@@ -46,7 +46,7 @@ Also listed on the [official MCP Registry](https://registry.modelcontextprotocol
 
 - **Skills** teach your agent the flow: ask first, show the plan and its price, generate on a yes, deliver. They sit on top of the MCP server or the CLI: install the skills **and** one of the two.
 - **MCP server** (`https://mcp.zebracat.ai/mcp`): the tools, signed in with your Zebracat account. Spends your plan's credits.
-- **CLI** (`zebracat`): a shell command with an API key. Spends API dollars.
+- **CLI** (`zebracat`): a shell command. Sign in with your Zebracat account (spends your plan's credits) or use an API key (spends API dollars).
 - **REST API** (`https://api.zebracat.ai/api/v1/public`): for your own code, with an API key. Docs: [api.zebracat.ai/docs](https://api.zebracat.ai/docs), for agents [llms.txt](https://api.zebracat.ai/docs/llms.txt).
 - **SDKs**: `pip install zebracat` (Python) and `npm i @zebracat/sdk` (Node), the same API with types.
 
@@ -202,7 +202,7 @@ The skills auto-detect a transport. Detailed ladder in [CLAUDE.md](./CLAUDE.md).
 
 - **MCP (zero-setup if on a plan):** connect `https://mcp.zebracat.ai/mcp` to your agent. First call triggers OAuth in your browser.
 - **API key (pay-as-you-go):** make a key at [studio.zebracat.ai/developers](https://studio.zebracat.ai/developers), then `export ZEBRACAT_API_KEY=sk-…`.
-- **CLI (`zebracat`):** `curl -fsSL https://cli.zebracat.ai | bash`, then `zebracat auth login` (paste your API key) or `export ZEBRACAT_API_KEY=sk-…`. Verify with `zebracat auth status`.
+- **CLI (`zebracat`):** `curl -fsSL https://cli.zebracat.ai | bash`, then `zebracat login` (your Zebracat account, in the browser) or `export ZEBRACAT_API_KEY=sk-…`. Verify with `zebracat auth status`.
 
 ## Things to Try
 

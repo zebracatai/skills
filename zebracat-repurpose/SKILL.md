@@ -71,7 +71,7 @@ user's yes, each clip's title, hook line and link.
 
 Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
-1. **REST (API key)**: `ZEBRACAT_API_KEY` set. The CLI has no commands for these tools yet; send
+1. **REST (API key)**: `ZEBRACAT_API_KEY` set. Send
    the REST calls below with the key (`X-API-KEY` header). An API key pays dollars on any plan.
 2. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named
    `create_video` from the Zebracat server, under any prefix). Spends the plan's AI credits.

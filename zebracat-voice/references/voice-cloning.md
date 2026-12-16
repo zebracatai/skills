@@ -32,7 +32,7 @@ A phone voice-memo in a quiet room usually works. A noisy café recording usuall
 **CLI:**
 ```bash
 zebracat voice clone --help   # confirm the exact flags first
-zebracat voice clone --file /path/to/sample.wav --name "My Voice"
+zebracat voice clone --audio /path/to/sample.wav --name "My Voice" --yes
 ```
 
 Cloning is asynchronous — it may take a short while. Confirm the clone is ready, then preview it before using it in a video.

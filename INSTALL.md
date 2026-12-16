@@ -172,7 +172,7 @@ export ZEBRACAT_API_KEY=sk-your-key-here
 
 Ephemeral (current shell only). To persist, add the `export` line to your shell profile (`~/.zshrc`, `~/.bashrc`, or equivalent). If `ZEBRACAT_API_KEY` is set, the skills use the CLI (or REST). This is the most predictable setup for agent workflows.
 
-Install the `zebracat` CLI with `curl -fsSL https://cli.zebracat.ai | bash` (the same script: `https://raw.githubusercontent.com/zebracatai/zebracat-cli/main/install.sh`). It takes an API key, from `ZEBRACAT_API_KEY` or saved with `zebracat auth login`. The CLI pattern is `zebracat <noun> <verb>`; output is JSON on stdout (`--human` for tables). Verify with `zebracat auth status`.
+Install the `zebracat` CLI with `curl -fsSL https://cli.zebracat.ai | bash` (the same script: `https://raw.githubusercontent.com/zebracatai/zebracat-cli/main/install.sh`). Sign in with your Zebracat account (`zebracat login`, spends plan credits), or use an API key from `ZEBRACAT_API_KEY`. The CLI pattern is `zebracat <noun> <verb>`; output is JSON on stdout (`--human` for tables). Verify with `zebracat auth status`.
 
 ## First Run
 

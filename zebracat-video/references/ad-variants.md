@@ -14,4 +14,4 @@ claims, prices or reviews.
 - `variants`: 1–5 (a free plan makes one). `brand_id` (zebracat-brand) puts the brand kit on every variant.
 - Planning is free. Each Generate costs its own price: show every variant's brief and quote, and ask
   which ones to make. Never generate all of them on one yes unless the user said so.
-- No CLI command yet: with an API key, use REST.
+- CLI: `zebracat video from-link`. Without it, use REST with an API key.

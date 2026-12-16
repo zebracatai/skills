@@ -35,7 +35,7 @@ gh pr create --title "Short summary" --body "What / Why / Changes / Testing"
 
 ## Repository layout
 
-Seven **independent, self-contained skills**, each owning its own `references/`:
+Ten **independent, self-contained skills**, each owning its own `references/`:
 
 ```
 zebracat-video/      SKILL.md + references/{prompt-craft,video-types,styles,troubleshooting,ad-variants,edit-after,posting}.md
@@ -45,6 +45,9 @@ zebracat-brand/      SKILL.md + references/brand-kit.md
 zebracat-swap/       SKILL.md
 zebracat-brainrot/   SKILL.md + references/formats.md
 zebracat-translate/  SKILL.md + references/languages.md
+zebracat-workflows/  SKILL.md + references/workflows.md
+zebracat-media/      SKILL.md + references/media-tools.md
+zebracat-repurpose/  SKILL.md + references/tools.md
 ```
 
 There is **no root `SKILL.md`** and **no root `references/`**. Edit references inside the skill that owns them. If two skills share a doc (e.g. both have `troubleshooting.md`), edit the relevant copy — drift between independent skills is acceptable.
