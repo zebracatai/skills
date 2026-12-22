@@ -40,6 +40,16 @@ Works with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI, OpenClaw and other
 
 Only one skill? Add `--skill zebracat-video` to any `npx skills add` line. More options (`gh skill`, a git clone, the Cursor button) are under [Other ways to install](#other-ways-to-install).
 
+### The MCP server alone, in one line
+
+No skills, only the tools. Sign in with your Zebracat account on the first call.
+
+| Client | Connect |
+|--------|---------|
+| **Claude Code** | `claude mcp add --transport http zebracat https://mcp.zebracat.ai/mcp`, then `/mcp` to sign in |
+| **Cursor** | [Add Zebracat to Cursor](https://cursor.com/install-mcp?name=zebracat&config=eyJ1cmwiOiJodHRwczovL21jcC56ZWJyYWNhdC5haS9tY3AifQ%3D%3D) |
+| **Codex** | `codex mcp add zebracat --url https://mcp.zebracat.ai/mcp`, then `codex mcp login zebracat` |
+
 Also listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=ai.zebracat), [Glama](https://glama.ai/mcp/connectors/ai.zebracat/zebracat), the [Gemini CLI extensions gallery](https://geminicli.com/extensions), [mcpservers.org](https://mcpservers.org) and [Grok Build Directory](https://grok-build.directory/plugins/zebracat). If these skills save you time, a ⭐ helps other people find them.
 
 ## Which one do I use?
