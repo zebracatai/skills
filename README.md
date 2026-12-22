@@ -132,6 +132,14 @@ gh skill install zebracatai/skills zebracat-media
 gh skill install zebracatai/skills zebracat-repurpose
 ```
 
+### ClawHub (OpenClaw)
+
+All ten skills are on [ClawHub](https://clawhub.ai/zebracat), one listing each. The command installs into `skills/` in the current folder, so run it in your OpenClaw workspace:
+
+```bash
+npx clawhub install zebracat/zebracat-video     # swap in any skill name from the list above
+```
+
 ### Git clone
 
 ```bash
