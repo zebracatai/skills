@@ -15,7 +15,7 @@ description: |
   video into clips (zebracat-repurpose).
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
   homepage: https://zebracat.ai
   argument-hint: "[idea or topic]"
   openclaw:
@@ -53,6 +53,12 @@ Start every invocation with one line:
 | Write | `zebracat-video-log.jsonl` | One JSON line per finished video (local learning log) |
 | Temp write | `/tmp/zebracat/` | Downloaded MP4s, deleted after the session |
 
+## What leaves the user's machine
+
+Planning sends the brief, script, links and any pictures or videos the user gives to Zebracat, which
+makes the video from them. Say so once, before the first plan. Upload a local file, or a picture of a
+person, only after the user says yes to sending that file. Never send a file they did not name.
+
 ## UX Rules
 
 1. **Be concise.** No task ids or payloads in chat. Report the plan, the price, then the result.
@@ -78,7 +84,7 @@ Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md. Summary:
 3. **MCP (OAuth)** — no key AND the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix). **Preferred for end users.**
 4. **CLI (signed in)** — no env key, no MCP, `zebracat auth status` exits 0 (signed in with `zebracat login`).
 5. **Neither** → tell the user once how to connect MCP (`https://mcp.zebracat.ai/mcp`) or
-   install the CLI (`curl -fsSL https://cli.zebracat.ai | bash`).
+   install the CLI (steps: https://api.zebracat.ai/docs/guides/cli.md).
 
 > **Hard rule:** `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP OAuth.
 
@@ -121,7 +127,7 @@ create (plan only) → wait for plan_ready (or answer a question) → show plan 
 | One image, clip, music track or sound | **zebracat-media** | | |
 | A long video to cut, caption or reframe | **zebracat-repurpose** | | |
 
-Every path above plans first and shows the price; nothing is spent before the user's yes.
+Every path above shows a price first (a clone: the price list, see Clone); nothing is spent before the user's yes.
 
 ## Find an idea (optional)
 
@@ -232,9 +238,12 @@ before Generate with `cancel_video`; after Generate it answers `already_generati
 
 `clone_video(video_url, mode, topic)` / `zebracat video clone --url … --mode … --topic …`.
 Modes: `generate_similar`, `recreate_script`, `remix` (needs `topic`), `remake_niche` (needs
-`topic`), `avatar_reaction`, `face_swap`. Ask for the topic before a `remix` / `remake_niche`.
-A clone plans and generates in one go, and `clone_video` has no quote step: tell the user it spends
-credits and get a yes before calling it (REST `POST /video/clone` takes `"dry_run": true` where the v2 engine is on).
+`topic`), `avatar_reaction`, `face_swap` (the user's character in their own clip → **zebracat-swap**).
+Ask for the topic before a `remix` / `remake_niche`.
+A clone plans and generates in one go, and `clone_video` has no quote step. Before calling it, show the
+user what a video of that kind and length costs (`get_pricing()` / `zebracat account pricing`; REST
+`POST /video/clone` takes `"dry_run": true` where the v2 engine is on), say the final price can differ,
+and get a yes. No yes, no clone.
 
 ## Deliver
 

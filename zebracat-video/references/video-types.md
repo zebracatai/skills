@@ -25,7 +25,7 @@ the user's plan can use it, how it is priced), `list_presets` / `zebracat preset
 **People and characters:** there is no separate "AI Avatar" type any more. A person on camera is an
 `ai_video` with them in it: pass their picture as `uploads: [{url, kind: "person"}]`
 (zebracat-avatar stores it as `Picture` in `AVATAR-<NAME>.md`). The old `video_type: ai_avatar` on the v1
-endpoints maps to exactly that.
+endpoints maps to exactly that. The picture is sent to Zebracat: get the user's yes before uploading it.
 
 ## Audio modes (`audio_mode`)
 

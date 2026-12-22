@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-22
+
+The skills ask before they upload or delete, and say that the user's content goes to Zebracat. What they do does not change.
+
+### Changed
+
+- zebracat-video, zebracat-avatar and zebracat-translate say that briefs, photos and source videos are sent to Zebracat, and wait for a yes before uploading a local file or a photo of a person. A video behind a login is uploaded only after the user agrees.
+- zebracat-avatar deletes a saved character only when the user asks, after an explicit yes.
+- zebracat-video shows the price list before a clone, which has no quote step, and links the CLI install guide instead of a piped install script.
+- Bumped `VERSION`, every `SKILL.md` `metadata.version` and the plugin manifests to `1.4.2`.
+
 ### Added
 
 - README: a one-line connect for the MCP server alone (Claude Code, Cursor, Codex).

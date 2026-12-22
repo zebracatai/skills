@@ -12,7 +12,7 @@ description: |
   existing clip (zebracat-swap), translating (zebracat-translate).
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
   homepage: https://zebracat.ai
   argument-hint: "[name or description]"
   openclaw:
@@ -51,6 +51,8 @@ that zebracat-video uses. Picking and saving are free.
 | Temp write | `/tmp/zebracat/` | Voice previews, deleted after the session |
 
 Pictures are uploaded to Zebracat only when the user gives them (a photo of themselves, a mascot).
+Before the upload, say that the photo is sent to Zebracat, which stores it to make the character, and
+wait for a yes. For a photo of someone else, ask first whether that person agreed.
 
 ## UX Rules
 
@@ -120,8 +122,11 @@ zebracat-video reads `Picture` (cast as an upload of kind `person`) and `Voice I
 | **A ready-made person** | `list_avatars()` | `zebracat avatar list --human` | `GET /avatars` |
 
 Show pictures, never just names: 3–5 options for a ready-made person. A photo avatar is made in the
-background: confirm it is ready before saving. Delete a saved character with
-`delete_character(id, confirmed=true)` / `zebracat character delete`.
+background: confirm it is ready before saving.
+
+**Deleting a saved character** happens only when the user asks for it. Name the character, say it is
+removed from their Zebracat library, and wait for an explicit yes. Only after that yes:
+`delete_character(id, confirmed=true)` / `zebracat character delete`. Never delete as part of a setup, an update or "start over".
 
 📖 **Picking a person, photo guidance, saved characters → [references/avatar-selection.md](references/avatar-selection.md)**
 
@@ -170,7 +175,8 @@ The AVATAR file is the source of truth; every change updates it.
 ## Error Handling
 
 - No match in the catalog → widen the filter, or use the user's photo.
-- Photo upload fails → ask for a public image link or a local file (`create_upload_link`).
+- Photo upload fails → ask for the photo as a local file (`create_upload_link`) or a link, and get
+  a yes again if it is a different photo.
 - `402` → show the `topup_url` (API key) or `upgrade_url` (plan) the answer carries.
 - Stale ids in an AVATAR file → re-list and refresh the file.
 
