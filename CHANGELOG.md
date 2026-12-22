@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- README: a one-line connect for the MCP server alone (Claude Code, Cursor, Codex).
 - `SECURITY.md`: how to report a vulnerability and what it covers. The two GitHub workflows now pin `actions/checkout` to a commit.
 - `send_feedback` and `buy_credits` (MCP, 2026-12-11) in `INSTALL_FOR_AGENTS.md`, `llms-install.md` and `zebracat-video/references/troubleshooting.md`: feedback reaches the Zebracat team with the account and the video attached and answers a reference; `buy_credits` answers the Studio page for credit packs, plans or the API balance, with the pack that covers a shortfall, and charges nothing. CLI and REST users email support@zebracat.ai until the CLI has a feedback command. The README's capability table picks both up from `GET /capabilities` once the server ships them.
 - README header: release, license, MCP Registry, Glama and stars badges; a demo GIF (`assets/demo.gif`, four example videos made with Zebracat); a line naming the directories that list Zebracat.
