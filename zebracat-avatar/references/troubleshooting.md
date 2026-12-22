@@ -26,7 +26,7 @@ Error → cause → action across all three transports (MCP, CLI, REST).
 
 | Symptom | Cause | Action |
 |---------|-------|--------|
-| Photo upload fails | Auth-walled URL, wrong type, too large | Ask for a public image URL or a local file (`create_upload_link`); if it keeps failing, offer a ready-made person. |
+| Photo upload fails | Auth-walled URL, wrong type, too large | Ask for a local file (`create_upload_link`) or an image URL. Say the photo is sent to Zebracat and wait for a yes before uploading. A local file is better for a personal photo than putting it on a public link; if it keeps failing, offer a ready-made person. |
 | Weak likeness | Low-quality source photo | Ask for a front-facing, well-lit photo. |
 | Photo avatar not usable yet | It is made in the background | Wait until it is ready before saving or making a video. |
 | A new look was refused | The face changed in the picture | Not charged; try another description. |

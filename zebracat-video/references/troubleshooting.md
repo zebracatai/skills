@@ -63,7 +63,7 @@ is https://api.zebracat.ai/docs/guides/errors.md.
 |---------|--------------|--------|
 | `phase: failed` | `error.code` says which step | Act on the code above; don't resubmit the identical brief. |
 | Wrong language | `language` not set / voice in another language | Set `language` and a matching `voice_id`. |
-| Wrong person on camera | no `person` upload | Pass the portrait as `uploads: [{url, kind: "person"}]`. |
+| Wrong person on camera | no `person` upload | Tell the user the portrait goes to Zebracat; on their yes, pass it as `uploads: [{url, kind: "person"}]`. |
 | Blog/URL "not accessible" | auth-walled or 404 | Ask for a public URL; never invent content from an unreachable source. |
 
 ## Polling & stuck jobs

@@ -12,7 +12,7 @@ description: |
   text-only translation.
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
   homepage: https://zebracat.ai
   argument-hint: "[video_url] [--to language]"
   openclaw:
@@ -35,6 +35,12 @@ Localize a finished video into one or more languages. You provide a source video
 |-----------|------|---------|
 | Write | `zebracat-video-log.jsonl` | Append one JSON line per finished translation |
 | Temp write | `/tmp/zebracat/` | Downloaded source / result MP4s, deleted after the session |
+
+## What leaves the user's machine
+
+The source video is sent to Zebracat to be transcribed, re-voiced and rendered; say so when you ask for
+it. A public link the user gave can be used as it is. A local file, or a video behind a login, is
+uploaded only after the user says yes to sending that file.
 
 ## UX Rules
 
@@ -65,11 +71,11 @@ You get back the price first; the Spanish video comes after the user's yes.
 
 ## Workflow
 
-Four phases. Phase 1 is the only place you ask questions. Phases 2–3 are silent. Phase 4 is one short message per language.
+Four phases. Phase 1 is the only place you ask questions. Phases 2–3 are silent, except for the upload question and the price. Phase 4 is one short message per language.
 
 ```
 Phase 1 — Discover     gather source video + target language(s)
-Phase 2 — Pre-flight   validate language, check source reachability, set flags (silent)
+Phase 2 — Pre-flight   validate language, check source reachability, set flags (silent, asks before any upload)
 Phase 3 — Submit+Poll  kick off, background poll, surface only on done/fail
 Phase 4 — Deliver      post each result with a one-line summary
 ```
@@ -88,13 +94,13 @@ Ask only what you don't already have. One or two questions per turn.
 
 📖 **Language list, regional variants, RTL + locale gotchas → [references/languages.md](references/languages.md)**
 
-### Phase 2 — Pre-flight (silent)
+### Phase 2 — Pre-flight (silent, except before an upload)
 
 - **Validate the language** against the supported list: `list_translate_languages()` (MCP), `zebracat language list --translate` (CLI), `GET /video/translate/languages` (REST). Send the ISO 639-1 code ("Spanish" → `es`, "Chinese" → `zh`, "Brazilian Portuguese" → `pt`). If the language is not in the list, say so and offer the closest ones.
-- **Check the source is reachable.** A public HTTPS URL returning a video works directly. A local file, or an auth-walled / 403 / 404 / HTML link → a one-time upload link (`create_upload_link` / `POST /uploads/link`), then use the final URL it gives.
+- **Check the source is reachable.** A public HTTPS URL returning a video works directly. A 404 or an HTML page → ask for another link. A local file, or a video behind a login → stop and ask: *"This video isn't public. Can I upload it to Zebracat to translate it?"* Only on a yes: a one-time upload link (`create_upload_link` / `POST /uploads/link`), then use the final URL it gives. Never work around a login.
 - **Brand and product names:** if the video says names that must not be translated, use a glossary:
   `list_glossaries()`, or `create_glossary(name, terms)`; change one with `update_glossary`, remove one
-  with `delete_glossary`. Pass its id as `glossary_id` (REST `/glossaries`, same field). Free.
+  with `delete_glossary` (only when the user asks, after their yes). Pass its id as `glossary_id` (REST `/glossaries`, same field). Free.
 - **No regional variants.** The API takes the language only (`es`, not Spain vs Mexico): if the user asks for a region, say so before submitting.
 
 ### Phase 3 — Submit + Poll (silent)

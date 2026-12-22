@@ -45,6 +45,9 @@ CTA:       what to do next (if any)
 
 ## Generating a script
 
+The idea or script goes to Zebracat to be planned; tell the user before the first plan, and leave out
+anything they want kept private.
+
 Usually you don't need to: `create_video` with `input_kind: "idea"` writes the script inside the
 plan, and `get_plan` shows it for approval. Planning is free, so the plan is the draft: change
 lines with `edit_plan` (`rewrite_line`) or `chat_plan` until the user likes the words, then
