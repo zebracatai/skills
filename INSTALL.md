@@ -64,6 +64,12 @@ npx skills add zebracatai/skills -a openclaw
 
 Installs all ten skills into OpenClaw's skills directory. A git clone works too (Option 4).
 
+One skill from [ClawHub](https://clawhub.ai/zebracat), run in your OpenClaw workspace (it installs into `skills/` there):
+
+```bash
+npx clawhub install zebracat/zebracat-video
+```
+
 ## Option 4 — Git clone
 
 Clone into your agent's skills directory:

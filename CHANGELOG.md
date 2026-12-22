@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- README and INSTALL: the ClawHub install line. The ten skills are listed under the `zebracat` publisher.
+
 ## [1.4.2] - 2026-12-22
 
 The skills ask before they upload or delete, and say that the user's content goes to Zebracat. What they do does not change.
