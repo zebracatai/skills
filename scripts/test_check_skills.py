@@ -100,7 +100,7 @@ class CheckSkillsTest(unittest.TestCase):
 
     def test_banned_words_in_a_skill(self):
         for word in ("a Zebracat (Runware) voice", "presenter-led videos", "making avatar videos",
-                     "Autopilot", "15 billable minutes"):
+                     "15 billable minutes"):
             self.write("zebracat-demo/references/notes.md", f"Use {word}.\n")
             self.assertFinding("banned words")
 

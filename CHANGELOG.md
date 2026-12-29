@@ -15,6 +15,7 @@ The skills say what the service does today.
 
 - 3D is no longer listed as its own look: `animation_3d` is made in the 2D motion graphics look for now.
 - `ai_image_video` needs a signed-in account; the API refuses it with an API key.
+- `zebracat-workflows` names the dashboard page Autopilot, as the dashboard does.
 - The capability table and the LobeHub manifest match the live server (104 tools).
 
 ### Added

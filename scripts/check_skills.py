@@ -35,7 +35,7 @@ MAX_DESCRIPTION = 1024
 MAX_LINES = 300
 MCP_PREFIXES = ("mcp__zebracat__*", "mcp__plugin_zebracat_zebracat__*", "mcp__claude_ai_Zebracat__*")
 BANNED = ("Runware", "presenter-led", "avatar video", "talking avatar", "AI avatar presenter",
-          "Autopilot", "billable minutes")
+          "billable minutes")
 SKIP_DIRS = {".git", "node_modules", "dist"}
 # (file, path to the version) for each manifest that carries the release version.
 MANIFESTS = (
