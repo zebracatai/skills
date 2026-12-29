@@ -7,8 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-29
+
+The skills say what the service does today.
+
+### Changed
+
+- 3D is no longer listed as its own look: `animation_3d` is made in the 2D motion graphics look for now.
+- `ai_image_video` needs a signed-in account; the API refuses it with an API key.
+- The capability table and the LobeHub manifest match the live server (104 tools).
+
 ### Added
 
+- `get_timeline`, `get_video_frames` and `rate_video` in `zebracat-video`.
 - README and INSTALL: the ClawHub install line. The ten skills are listed under the `zebracat` publisher.
 
 ## [1.4.2] - 2026-12-22
@@ -160,7 +171,6 @@ The skills only promise what the public Zebracat service does today.
 - Bumped `VERSION`, every `SKILL.md` frontmatter and the plugin manifests to `1.2.2`.
 
 [1.3.0]: https://github.com/zebracatai/skills/releases/tag/v1.3.0
-[1.2.2]: https://github.com/zebracatai/skills/releases/tag/v1.2.2
 
 ## [1.2.1] - 2026-11-06
 
@@ -183,7 +193,6 @@ The Claude Code plugin installs, and the docs name the commands it really gives.
 
 - Bumped `VERSION`, every `SKILL.md` frontmatter and the plugin manifests to `1.2.1`.
 
-[1.2.1]: https://github.com/zebracatai/skills/releases/tag/v1.2.1
 
 ## [1.2.0] - 2026-10-19
 
@@ -201,7 +210,6 @@ The skills move to the v2 video engine (the zebracat.ai chat's engine) and the a
 - **`zebracat-script`** writes with Studio's writer: `write_script` / `POST /studio/scripts` / `zebracat studio script` (async job, free within an allowance). The legacy `generate_script` / `script_generator` is the fallback where Studio is closed.
 - Bumped `VERSION`, every `SKILL.md` frontmatter and the plugin manifests to `1.2.0`.
 
-[1.2.0]: https://github.com/zebracatai/skills/releases/tag/v1.2.0
 
 ## [1.1.0] - 2026-07-06
 
@@ -220,7 +228,6 @@ Distribution and docs release — new install channels, concrete CLI install, an
 - Content polish across the original five `SKILL.md` files and their `references/` — tightened wording and fixed clarity issues (e.g. the language-validation note and a stale troubleshooting pointer in zebracat-translate). No API tools, endpoints, or parameters changed.
 - Bumped `VERSION` and each `SKILL.md` frontmatter to `1.1.0`.
 
-[1.1.0]: https://github.com/zebracatai/skills/releases/tag/v1.1.0
 
 ## [1.0.0] - 2026-06-25
 
@@ -238,4 +245,3 @@ Initial release.
 - **Skill chaining** — avatar → video, voice → video, video → translate, video → brainrot.
 - **Repo scaffolding** — `README.md`, `INSTALL.md`, `INSTALL_FOR_AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `LICENSE` (MIT), `VERSION`, this changelog; plugin manifests for Claude Code / OpenClaw (`.claude-plugin/`), Codex (`.codex-plugin/`), and Cursor (`.cursor-plugin/`); MCP server config (`.mcp.json`, `mcp.json`); and an opt-in `scripts/update-check.sh`.
 
-[1.0.0]: https://github.com/zebracatai/skills/releases/tag/v1.0.0

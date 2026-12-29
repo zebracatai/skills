@@ -406,6 +406,27 @@
       "title": "Video card",
       "description": "Shows a Zebracat video job: its phase while it is planned and made, then the finished video with a player and a link to open it in Zebracat.",
       "mimeType": "text/html;profile=mcp-app"
+    },
+    {
+      "uri": "ui://zebracat/voice-picker.html",
+      "name": "voice_picker",
+      "title": "Voice picker",
+      "description": "The voices as cards with a play button for each voice's sample; a tap picks the voice.",
+      "mimeType": "text/html;profile=mcp-app"
+    },
+    {
+      "uri": "ui://zebracat/style-picker.html",
+      "name": "style_picker",
+      "title": "Visual style picker",
+      "description": "The visual styles as picture cards by category; a tap picks the style.",
+      "mimeType": "text/html;profile=mcp-app"
+    },
+    {
+      "uri": "ui://zebracat/avatar-picker.html",
+      "name": "avatar_picker",
+      "title": "Avatar picker",
+      "description": "The avatars as picture cards; a tap picks the presenter.",
+      "mimeType": "text/html;profile=mcp-app"
     }
   ],
   "tags": [
@@ -422,7 +443,7 @@
     {
       "name": "plan_video",
       "title": "Write a video script",
-      "description": "Plan a video from the user's words and wait (up to 45 s) for the plan: screenplay summary and price. Nothing is generated.\n\nFor: a new video from an idea, script, product photo or link: \"make me a TikTok about...\", \"a 30-second ad for my candle\", \"turn this product photo into an ad\", \"a UGC-style ad\", \"a faceless YouTube Short\", \"turn this blog post into a video\", \"a Reel with my AI influencer\".\nOther tools: generating the plan (generate_video), translating (translate_video), copying a reference video (clone_video).\nCost: free (counts against the daily generation cap). Generating later costs credits; the quote says how many.\nReturns: task_id, phase (plan_ready, needs_input or still planning), plan_summary, quote, question, editor_url, next_step.\nRelated: generate_video makes the planned video (it spends only with confirmed=true), answer_video_question answers a needs_input question, get_video reads a plan still being made.\nExample: {\"brief\": \"A 30s ad for a lavender soy candle\", \"aspect\": \"vertical\", \"language\": \"english\"}",
+      "description": "Plan a video from the user's words and wait (up to 45 s) for the plan: screenplay summary and price. Nothing is generated.\n\nFor: a new video from an idea, script, product photo or link: \"make me a TikTok about...\", \"a 30-second ad for my candle\", \"turn this product photo into an ad\", \"a UGC-style ad\", \"a faceless YouTube Short\", \"turn this blog post into a video\", \"a Reel with my AI influencer\".\nOther tools: generating the plan (generate_video), translating (translate_video), copying a reference video (clone_video).\nCost: free (counts against the daily generation cap). Generating later costs credits; the quote says how many.\nReturns: task_id, phase (plan_ready, needs_input or still planning), plan_summary, quote, question, editor_url, next_step.\nRelated: generate_video makes the planned video (it spends only with confirmed=true), answer_video_question answers a needs_input question, get_video reads a plan still being made, chat_plan edits one (plan_video writes another).\nLength: a script sets the length by its words, so seconds is left out with it; seconds is for an idea or a link.\nExample: {\"brief\": \"A 30s ad for a lavender soy candle\", \"aspect\": \"vertical\", \"language\": \"english\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -476,7 +497,7 @@
           },
           "media_type": {
             "type": "string",
-            "description": "Footage: 'ai_video' (generated clips), 'ai_image_video' (moving AI images), 'brainrot' (gameplay background), 'stock', 'motion_graphics' (animated type, charts and diagrams, paid plans), 'animation_3d' (a 3D animation, paid plans), or 'avatar' (an AI video with a presenter speaking). Omit to let the plan choose.",
+            "description": "Footage. Left out, the video is AI video, or moving AI images when the account's plan does not include AI video. Set it only to the kind of footage the user names: 'ai_video' (generated clips), 'ai_image_video' (moving AI images; refused with an API key), 'brainrot' (gameplay background), 'stock', 'motion_graphics' (animated type, charts and diagrams, paid plans), 'animation_3d' (a 3D animation, paid plans), or 'avatar' (an AI video with a presenter speaking). Never pick a cheaper type yourself: when the quote is more than the AI credits left, the choice is the user's (on a signed-in account moving AI images spend no AI credits; a shorter video costs less).",
             "enum": [
               "ai_video",
               "ai_image_video",
@@ -507,7 +528,7 @@
           },
           "seconds": {
             "type": "number",
-            "description": "Target length in seconds (1-600; your plan caps it). Omit to let the plan choose.",
+            "description": "Target length in seconds (1-600; your plan caps it) of a video from an idea or a link. Omit to let the plan choose. A script (input_kind 'script', 'voiceover_script' or 'script_with_scenes') sets the length by its words, so seconds is left out with it.",
             "minimum": 1,
             "maximum": 600
           },
@@ -719,6 +740,48 @@
             "type": "string",
             "description": "The video's page, which plays it in a browser (completed)."
           },
+          "progress": {
+            "type": "object",
+            "description": "While the video is made: how far it has come, from the pipeline's own steps.",
+            "properties": {
+              "percent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "0-100; null while the script is written."
+              },
+              "step": {
+                "type": "string",
+                "description": "The current step in plain words."
+              },
+              "step_index": {
+                "type": "integer"
+              },
+              "step_count": {
+                "type": "integer"
+              },
+              "scenes": {
+                "type": "object",
+                "properties": {
+                  "done": {
+                    "type": "integer"
+                  },
+                  "total": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "seconds_left": {
+                "type": "integer",
+                "description": "The studio's estimate of the time left."
+              },
+              "line": {
+                "type": "string",
+                "description": "One line to show the user: bar, percentage, step."
+              }
+            }
+          },
           "editor_url": {
             "type": "string"
           },
@@ -783,7 +846,7 @@
     {
       "name": "translate_video",
       "title": "Translate and dub a video",
-      "description": "Translate and dub an existing video into another language: the speech is re-voiced, with optional translated captions.\n\nFor: an existing video with speech, wanted in another language: \"dub my video in Spanish\", \"translate this video into German with subtitles\".\nOther tools: making a new video in another language (create_video with language), copying a video's style (clone_video).\nCost: one translation costs one video: 1 account credit with OAuth, a flat dollar price from the API dollar balance with an X-API-KEY. confirmed=false answers the price and spends nothing.\nReturns: task_id, project_id, status \"pending\" and editor_url; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: with confirmed=true the same call starts the translation and spends the quoted price. get_video (wait_s, or every poll_after_s) reports its progress. list_translate_languages lists the targets; list_glossaries the user's kept terms.\nExample: {\"video_url\": \"https://example.com/promo.mp4\", \"target_language\": \"es\", \"confirmed\": true}",
+      "description": "Translate and dub an existing video into another language: the speech is re-voiced, with optional translated captions.\n\nFor: an existing video with speech, wanted in another language: \"dub my video in Spanish\", \"translate this video into German with subtitles\".\nOther tools: making a new video in another language (create_video with language), copying a video's style (clone_video).\nCost: one translation costs one video: 1 account credit with OAuth, a flat dollar price from the API dollar balance with an X-API-KEY. confirmed=false answers the price and spends nothing.\nReturns: task_id, project_id, status \"pending\" and editor_url; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: with confirmed=true the same call starts the translation and spends the quoted price. get_video (wait_s, or every poll_after_s) reports its progress. list_translate_languages lists the targets; list_glossaries the user's kept terms. Works with: add_captions, schedule_post.\nExample: {\"video_url\": \"https://example.com/promo.mp4\", \"target_language\": \"es\", \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -898,6 +961,26 @@
               "integer",
               "null"
             ]
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -1006,6 +1089,26 @@
               "integer",
               "null"
             ]
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -1085,7 +1188,7 @@
     {
       "name": "create_video",
       "title": "Start a video",
-      "description": "Start a video from the user's words, the way the dashboard's /chat does: a plan first, then Generate.\n\nFor: a new video started at once and checked later (\"start it now, I'll check back\", an automation or script), answered with its task before the plan exists.\nOther tools: the same new video with its plan and price in the same answer, the usual case in a chat (plan_video); translating a video (translate_video), copying a reference video (clone_video).\nCost: planning is free. auto_generate=true also generates, which costs credits (API key: dollar balance; OAuth: plan credits). dry_run=true answers the estimate quote and creates nothing.\nReturns: task_id, status, phase (\"planning\"), project_id, video_id, links; dry_run: quote + would_create.\nRelated: get_video reads the plan once its phase is plan_ready or needs_input.\nExample: {\"brief\": \"A 30s ad for a lavender soy candle, cosy evening mood\", \"aspect\": \"vertical\"}",
+      "description": "Start a video from the user's words, the way the dashboard's /chat does: a plan first, then Generate.\n\nFor: a new video started at once and checked later (\"start it now, I'll check back\", an automation or script), answered with its task before the plan exists.\nOther tools: the same new video with its plan and price in the same answer, the usual case in a chat (plan_video); translating a video (translate_video), copying a reference video (clone_video).\nCost: planning is free. auto_generate=true also generates, which costs credits (API key: dollar balance; OAuth: plan credits). dry_run=true answers the estimate quote and creates nothing.\nReturns: task_id, status, phase (\"planning\"), project_id, video_id, links; dry_run: quote + would_create.\nRelated: get_video reads the plan once its phase is plan_ready or needs_input.\nLength: a script sets the length by its words, so seconds is left out with it; seconds is for an idea or a link.\nExample: {\"brief\": \"A 30s ad for a lavender soy candle, cosy evening mood\", \"aspect\": \"vertical\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1132,7 +1235,7 @@
           },
           "media_type": {
             "type": "string",
-            "description": "Footage: 'ai_video' (generated clips), 'ai_image_video' (moving AI images), 'brainrot' (gameplay background), 'stock', 'motion_graphics' (animated type, charts and diagrams, paid plans), 'animation_3d' (a 3D animation, paid plans), or 'avatar' (an AI video with a presenter speaking). Omit to let the plan choose.",
+            "description": "Footage. Left out, the video is AI video, or moving AI images when the account's plan does not include AI video. Set it only to the kind of footage the user names: 'ai_video' (generated clips), 'ai_image_video' (moving AI images; refused with an API key), 'brainrot' (gameplay background), 'stock', 'motion_graphics' (animated type, charts and diagrams, paid plans), 'animation_3d' (a 3D animation, paid plans), or 'avatar' (an AI video with a presenter speaking). Never pick a cheaper type yourself: when the quote is more than the AI credits left, the choice is the user's (on a signed-in account moving AI images spend no AI credits; a shorter video costs less).",
             "enum": [
               "ai_video",
               "ai_image_video",
@@ -1167,7 +1270,7 @@
           },
           "seconds": {
             "type": "number",
-            "description": "Target length in seconds (1-600; your plan caps it). Omit to let the plan choose.",
+            "description": "Target length in seconds (1-600; your plan caps it) of a video from an idea or a link. Omit to let the plan choose. A script (input_kind 'script', 'voiceover_script' or 'script_with_scenes') sets the length by its words, so seconds is left out with it.",
             "minimum": 1,
             "maximum": 600
           },
@@ -1397,6 +1500,48 @@
             "type": "string",
             "description": "The video's page, which plays it in a browser (completed)."
           },
+          "progress": {
+            "type": "object",
+            "description": "While the video is made: how far it has come, from the pipeline's own steps.",
+            "properties": {
+              "percent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "0-100; null while the script is written."
+              },
+              "step": {
+                "type": "string",
+                "description": "The current step in plain words."
+              },
+              "step_index": {
+                "type": "integer"
+              },
+              "step_count": {
+                "type": "integer"
+              },
+              "scenes": {
+                "type": "object",
+                "properties": {
+                  "done": {
+                    "type": "integer"
+                  },
+                  "total": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "seconds_left": {
+                "type": "integer",
+                "description": "The studio's estimate of the time left."
+              },
+              "line": {
+                "type": "string",
+                "description": "One line to show the user: bar, percentage, step."
+              }
+            }
+          },
           "editor_url": {
             "type": "string"
           },
@@ -1465,7 +1610,7 @@
     {
       "name": "get_video",
       "title": "Get a video",
-      "description": "Read any video job: its phase, the plan's question or summary, the quote, and the video once made.\n\nFor: a video from any create tool (create_video, plan_video, generate_video, clone_video, translate_video), or an editor link's project_id: \"is my video ready?\", \"send me the link\".\nOther tools: the full plan (get_plan), listing videos (list_videos).\nCost: free.\nReturns: task_id, status, phase (planning, needs_input, plan_ready, generating, rendering, completed, failed, cancelled), question (needs_input), plan_summary, quote (plan_ready), video_url (completed), editor_url, error, next_step, poll_after_s.\nRelated: next_step says what the job's state allows. While it runs, poll_after_s is when it changes next, and wait_s (up to 45) waits for the next phase in one call.\nExample: {\"task_id\": \"a1b2c3d4-...\", \"wait_s\": 30}",
+      "description": "Read any video job: its phase, the plan's question or summary, the quote, and the video once made.\n\nFor: a video from any create tool (create_video, plan_video, generate_video, clone_video, translate_video), or an editor link's project_id: \"is my video ready?\", \"send me the link\".\nOther tools: the full plan (get_plan), listing videos (list_videos).\nCost: free.\nReturns: task_id, status, phase (planning, needs_input, plan_ready, generating, rendering, completed, failed, cancelled), question (needs_input), plan_summary, quote (plan_ready), video_url (completed), editor_url, error, next_step, poll_after_s.\nRelated: next_step says what the job's state allows. While it runs, poll_after_s is when it changes next, and wait_s (up to 45) waits for the next phase in one call. A finished video works with translate_video, schedule_post, create_clips.\nExample: {\"task_id\": \"a1b2c3d4-...\", \"wait_s\": 30}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1626,6 +1771,48 @@
             "type": "string",
             "description": "The video's page, which plays it in a browser (completed)."
           },
+          "progress": {
+            "type": "object",
+            "description": "While the video is made: how far it has come, from the pipeline's own steps.",
+            "properties": {
+              "percent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "0-100; null while the script is written."
+              },
+              "step": {
+                "type": "string",
+                "description": "The current step in plain words."
+              },
+              "step_index": {
+                "type": "integer"
+              },
+              "step_count": {
+                "type": "integer"
+              },
+              "scenes": {
+                "type": "object",
+                "properties": {
+                  "done": {
+                    "type": "integer"
+                  },
+                  "total": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "seconds_left": {
+                "type": "integer",
+                "description": "The studio's estimate of the time left."
+              },
+              "line": {
+                "type": "string",
+                "description": "One line to show the user: bar, percentage, step."
+              }
+            }
+          },
           "editor_url": {
             "type": "string"
           },
@@ -1711,10 +1898,22 @@
             "type": "integer"
           },
           "screenplay": {
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "promise": {
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "render": {
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "third_party_content": {
             "type": "object",
@@ -1845,6 +2044,7 @@
               "set_aspect",
               "set_audio_mode",
               "set_background",
+              "set_brand",
               "set_captions",
               "set_duration",
               "set_language",
@@ -1852,6 +2052,7 @@
               "set_model",
               "set_music",
               "set_quality",
+              "set_screen_text",
               "set_style",
               "set_visual",
               "set_voice"
@@ -1864,14 +2065,14 @@
           },
           "args": {
             "type": "object",
-            "description": "The change's arguments as a JSON object; read the current values with get_plan. Per tool: add_scene {\"after\": \"n (0 = first)\", \"beat\": \"{kind, seconds, place, people, products, visual, lines|narration, on_screen_text, sound, covers}\"}; attach_upload {\"upload_id\": \"id\", \"as\": \"cast:<name> | new_cast | style | product | place\", \"name?\": \"str\", \"role?\": \"str\", \"gender?\": \"male|female\", \"id?\": \"product/place id\", \"append?\": \"bool\"}; move_scene {\"beat\": \"n\", \"to\": \"n\"}; reassign_speaker {\"beat\": \"n\", \"index\": \"0-based line\", \"speaker\": \"cast name\"}; remove_asset {\"kind\": \"place | product | object\", \"id\": \"the asset's id\"}; remove_cast {\"name\": \"the cast member's name\"}; remove_picture {\"name\": \"the cast member's name\"}; remove_scene {\"beat\": \"n\"}; replace_reference {\"target\": \"{kind: person|product|place|style, name|id}\", \"ref\": \"{upload: index}\", \"index?\": \"which photo\", \"append?\": \"bool\"}; rewrite_line {\"beat\": \"n\", \"index\": \"0-based line; = len(lines) appends\", \"text\": \"str\", \"speaker?\": \"cast name\", \"tone?\": \"str\", \"delete?\": \"bool\", \"narration?\": \"str (narrated video)\"}; set_aspect {\"aspect\": \"vertical|horizontal|square\"}; set_audio_mode {\"mode\": \"narration|dialogue|silent\", \"narrator_voice?\": \"catalogue voice id\"}; set_background {\"category\": \"a background category id (list_options: background_categories), or custom\", \"src?\": \"one of that category's clips, or the user's uploaded video for custom\"}; set_captions {\"show\": \"bool\", \"style_id?\": \"a caption style id (list_options: caption_styles)\"}; set_duration {\"seconds\": \"number\"}; set_language {\"language\": \"catalogue language name\"}; set_line_emotion {}; set_model {\"model\": \"a model in render.candidates | auto\"}; set_music {\"mood?\": \"music mood\", \"off?\": \"true\"}; set_quality {\"quality\": \"quick|balanced|cinematic|auto\"}; set_style {\"name?\": \"str\", \"look?\": \"str\", \"catalogue_id?\": \"id\", \"references?\": \"[{upload: index}]\"}; set_visual {\"beat\": \"n\", \"visual\": \"what happens (actions, props, states; never camera)\"}; set_voice {\"target\": \"narrator | cast name\", \"voice\": \"{kind: catalogue, id} | {kind: model, spec}\"}",
+            "description": "The change's arguments as a JSON object; read the current values with get_plan. Per tool: add_scene {\"after\": \"n (0 = first)\", \"beat\": \"{kind, seconds, place, people, products, visual, lines|narration, on_screen_text, sound, covers}\"}; attach_upload {\"upload_id\": \"id\", \"as\": \"cast:<name> | new_cast | style | product | place\", \"name?\": \"str\", \"role?\": \"str\", \"gender?\": \"male|female\", \"id?\": \"product/place id\", \"append?\": \"bool\"}; move_scene {\"beat\": \"n\", \"to\": \"n\"}; reassign_speaker {\"beat\": \"n\", \"index\": \"0-based line\", \"speaker\": \"cast name\"}; remove_asset {\"kind\": \"place | product | object\", \"id\": \"the asset's id\"}; remove_cast {\"name\": \"the cast member's name\"}; remove_picture {\"name\": \"the cast member's name\"}; remove_scene {\"beat\": \"n\"}; replace_reference {\"target\": \"{kind: person|product|place|style, name|id}\", \"ref\": \"{upload: index}\", \"index?\": \"which photo\", \"append?\": \"bool\"}; rewrite_line {\"beat\": \"n\", \"index\": \"0-based line; = len(lines) appends\", \"text\": \"str\", \"speaker?\": \"cast name\", \"tone?\": \"str\", \"delete?\": \"bool\", \"narration?\": \"str (narrated video)\"}; set_aspect {\"aspect\": \"vertical|horizontal|square\"}; set_audio_mode {\"mode\": \"narration|dialogue|silent\", \"narrator_voice?\": \"catalogue voice id\"}; set_background {\"category\": \"a background category id (list_options: background_categories), or custom\", \"src?\": \"one of that category's clips, or the user's uploaded video for custom\"}; set_brand {}; set_captions {\"show\": \"bool\", \"style_id?\": \"a caption style id (list_options: caption_styles)\", \"auto?\": \"true: no pick\"}; set_duration {\"seconds\": \"number\"}; set_language {\"language\": \"catalogue language name\"}; set_line_emotion {\"beat\": \"n\", \"emotion\": \"cheerful | excited | calm | serious | sad | whispering | angry | friendly | confident | dramatic | empathetic | neutral (clears it)\", \"text?\": \"str\", \"index?\": \"0-based line of the beat\"}; set_model {\"model\": \"a model in render.candidates | auto\"}; set_music {\"mood?\": \"music mood\", \"off?\": \"true\"}; set_quality {\"quality\": \"quick|balanced|cinematic|auto\"}; set_screen_text {}; set_style {\"name?\": \"str\", \"look?\": \"str\", \"catalogue_id?\": \"id\", \"references?\": \"[{upload: index}]\"}; set_visual {\"beat\": \"n\", \"visual\": \"what happens (actions, props, states; never camera)\"}; set_voice {\"target\": \"narrator | cast name\", \"voice\": \"{kind: catalogue, id} | {kind: model, spec}\"}",
             "properties": {
               "after": {
                 "description": "add_scene: n (0 = first)",
                 "type": "integer"
               },
               "beat": {
-                "description": "add_scene: {kind, seconds, place, people, products, visual, lines|narration, on_screen_text, sound, covers}; move_scene: n; reassign_speaker: n; remove_scene: n; rewrite_line: n; set_visual: n"
+                "description": "add_scene: {kind, seconds, place, people, products, visual, lines|narration, on_screen_text, sound, covers}; move_scene: n; reassign_speaker: n; remove_scene: n; rewrite_line: n; set_line_emotion: n; set_visual: n"
               },
               "upload_id": {
                 "description": "attach_upload: id"
@@ -1901,7 +2102,7 @@
                 "type": "integer"
               },
               "index": {
-                "description": "reassign_speaker: 0-based line; replace_reference: which photo; rewrite_line: 0-based line; = len(lines) appends"
+                "description": "reassign_speaker: 0-based line; replace_reference: which photo; rewrite_line: 0-based line; = len(lines) appends; set_line_emotion: 0-based line of the beat"
               },
               "speaker": {
                 "description": "reassign_speaker: cast name; rewrite_line: cast name"
@@ -1916,7 +2117,7 @@
                 "description": "replace_reference: {upload: index}"
               },
               "text": {
-                "description": "rewrite_line: str",
+                "description": "rewrite_line: str; set_line_emotion: str",
                 "type": "string"
               },
               "tone": {
@@ -1952,12 +2153,18 @@
               "style_id": {
                 "description": "set_captions: a caption style id (list_options: caption_styles)"
               },
+              "auto": {
+                "description": "set_captions: true: no pick"
+              },
               "seconds": {
                 "description": "set_duration: number",
                 "type": "number"
               },
               "language": {
                 "description": "set_language: catalogue language name"
+              },
+              "emotion": {
+                "description": "set_line_emotion: cheerful | excited | calm | serious | sad | whispering | angry | friendly | confident | dramatic | empathetic | neutral (clears it)"
               },
               "model": {
                 "description": "set_model: a model in render.candidates | auto"
@@ -2005,10 +2212,22 @@
             "type": "integer"
           },
           "screenplay": {
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "promise": {
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "render": {
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "third_party_content": {
             "type": "object",
@@ -2137,10 +2356,22 @@
             "type": "integer"
           },
           "screenplay": {
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "promise": {
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "render": {
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "third_party_content": {
             "type": "object",
@@ -2335,6 +2566,48 @@
           "watch_url": {
             "type": "string",
             "description": "The video's page, which plays it in a browser (completed)."
+          },
+          "progress": {
+            "type": "object",
+            "description": "While the video is made: how far it has come, from the pipeline's own steps.",
+            "properties": {
+              "percent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "0-100; null while the script is written."
+              },
+              "step": {
+                "type": "string",
+                "description": "The current step in plain words."
+              },
+              "step_index": {
+                "type": "integer"
+              },
+              "step_count": {
+                "type": "integer"
+              },
+              "scenes": {
+                "type": "object",
+                "properties": {
+                  "done": {
+                    "type": "integer"
+                  },
+                  "total": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "seconds_left": {
+                "type": "integer",
+                "description": "The studio's estimate of the time left."
+              },
+              "line": {
+                "type": "string",
+                "description": "One line to show the user: bar, percentage, step."
+              }
+            }
           },
           "editor_url": {
             "type": "string"
@@ -2569,6 +2842,48 @@
             "type": "string",
             "description": "The video's page, which plays it in a browser (completed)."
           },
+          "progress": {
+            "type": "object",
+            "description": "While the video is made: how far it has come, from the pipeline's own steps.",
+            "properties": {
+              "percent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "0-100; null while the script is written."
+              },
+              "step": {
+                "type": "string",
+                "description": "The current step in plain words."
+              },
+              "step_index": {
+                "type": "integer"
+              },
+              "step_count": {
+                "type": "integer"
+              },
+              "scenes": {
+                "type": "object",
+                "properties": {
+                  "done": {
+                    "type": "integer"
+                  },
+                  "total": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "seconds_left": {
+                "type": "integer",
+                "description": "The studio's estimate of the time left."
+              },
+              "line": {
+                "type": "string",
+                "description": "One line to show the user: bar, percentage, step."
+              }
+            }
+          },
           "editor_url": {
             "type": "string"
           },
@@ -2615,8 +2930,37 @@
               "note"
             ]
           },
+          "rev": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "instructions": {
             "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -2634,7 +2978,7 @@
     {
       "name": "list_presets",
       "title": "List video presets",
-      "description": "List the video presets: formats (street interview, podcast, UGC ad...) and tool pages (Ghibli, brainrot...), each with the defaults it pre-fills.\n\nFor: video formats by name (\"a street interview\", \"a podcast clip\", \"a UGC ad\", \"a Ghibli-style video\"), and the kinds of video Zebracat makes.\nOther tools: visual looks (list_visual_styles), templates with blanks (list_templates).\nCost: free.\nReturns: presets [{preset, door, defaults, picks_shown}].\nRelated: create_video and plan_video take a preset id as preset.\nExample: {}",
+      "description": "List the video presets: formats (street interview, podcast, UGC ad...) and tool pages (Ghibli, brainrot...), each with the defaults it pre-fills.\n\nFor: video formats by name (\"a street interview\", \"a podcast clip\", \"a UGC ad\", \"a Ghibli-style video\"), and the kinds of video Zebracat makes.\nOther tools: visual looks (list_visual_styles), templates with blanks (list_templates).\nCost: free.\nReturns: presets [{preset, defaults}].\nRelated: create_video and plan_video take a preset id as preset.\nExample: {}",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -2650,14 +2994,8 @@
                 "preset": {
                   "type": "string"
                 },
-                "door": {
-                  "type": "string"
-                },
                 "defaults": {
                   "type": "object"
-                },
-                "picks_shown": {
-                  "type": "array"
                 }
               },
               "required": [
@@ -2754,8 +3092,8 @@
             ]
           },
           "seconds": {
-            "type": "string",
-            "description": "Target length in seconds (1-600; your plan caps it). Omit to let the plan choose.",
+            "type": "number",
+            "description": "Target length in seconds (1-600; your plan caps it) of a video from an idea or a link. Omit to let the plan choose. A script (input_kind 'script', 'voiceover_script' or 'script_with_scenes') sets the length by its words, so seconds is left out with it.",
             "minimum": 1,
             "maximum": 600
           },
@@ -2764,7 +3102,7 @@
             "description": "Spoken language as a lowercase English name, e.g. 'english', 'spanish' (see list_languages). Omit to follow the brief."
           },
           "brand_id": {
-            "type": "string",
+            "type": "integer",
             "description": "Brand kit id (integer) from list_brands, to apply its logo and colours."
           }
         },
@@ -2979,7 +3317,7 @@
     {
       "name": "generate_image",
       "title": "Generate an AI image",
-      "description": "Draw one picture from a prompt (optionally from library images) and save it to the user's library. No plan.\n\nFor: a single picture from a text prompt or reference images (a thumbnail, a character, a product shot: \"an image of my AI influencer at the beach\"), not a video.\nOther tools: a moving clip (generate_clip), a whole video (create_video).\nCost: AI credits per image: Nano Banana 2 Lite 2 (paid plans), FLUX.2 klein 1 (every plan). Held at the start, charged when made, released if it fails. confirmed=false answers the quote first and spends nothing.\nReturns: media_id, kind \"image\", status, credits, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (wait_s waits in one call); a done job has result.url.\nExample: {\"prompt\": \"A sunlit kitchen at 6 am, steam over a coffee cup\", \"aspect_ratio\": \"9:16\", \"confirmed\": true}",
+      "description": "Draw one picture from a prompt (optionally from library images) and save it to the user's library. No plan.\n\nFor: a picture for a Zebracat video, or a picture made with Zebracat, from a text prompt or reference images (a thumbnail, a character, a product shot: \"an image of my AI influencer at the beach\"). It spends the user's Zebracat credits.\nOther tools: a moving clip (generate_clip), a whole video (create_video).\nCost: AI credits per image: Nano Banana 2 Lite 2 (paid plans), FLUX.2 klein 1 (every plan). Held at the start, charged when made, released if it fails. confirmed=false answers the quote first and spends nothing.\nReturns: media_id, kind \"image\", status, credits, credits_used, credits_left, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (wait_s waits in one call); a done job has result.url.\nExample: {\"prompt\": \"A sunlit kitchen at 6 am, steam over a coffee cup\", \"aspect_ratio\": \"9:16\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3096,6 +3434,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -3113,7 +3471,7 @@
     {
       "name": "generate_clip",
       "title": "Generate an AI video clip",
-      "description": "Film one short AI video clip from a prompt on a chosen model (optionally with library images). No plan, script or voice.\n\nFor: a single clip from a text prompt or reference images (b-roll, a product shot, a moment: \"a 5-second clip of my product on a beach\"), not a whole video.\nOther tools: a full video (create_video), a still picture (generate_image).\nCost: the model's AI credits per second, as a video's clips (higher with reference images). Paid plans only (an API key pays dollars on any plan). Held at the start, charged when made, released if it fails. confirmed=false answers the quote first and spends nothing.\nReturns: media_id, kind \"clip\", status, credits, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (a few minutes; wait_s waits in one call); a done job has result.url.\nExample: {\"prompt\": \"Steam curls up from a coffee cup, slow push in\", \"seconds\": 5, \"aspect_ratio\": \"9:16\", \"confirmed\": true}",
+      "description": "Film one short AI video clip from a prompt on a chosen model (optionally with library images). No plan, script or voice.\n\nFor: a single clip from a text prompt or reference images (b-roll, a product shot, a moment: \"a 5-second clip of my product on a beach\"), not a whole video.\nOther tools: a full video (create_video), a still picture (generate_image).\nCost: AI credits per second of the model: 10 to 76 per 5 s (list_media_models has each model's credits_per_5s), more with reference images. Paid plans only (an API key pays dollars on any plan). Held at the start, charged when made, released if it fails. confirmed=false answers the quote first and spends nothing.\nReturns: media_id, kind \"clip\", status, credits, credits_used, credits_left, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (a few minutes; wait_s waits in one call); a done job has result.url.\nExample: {\"prompt\": \"Steam curls up from a coffee cup, slow push in\", \"seconds\": 5, \"aspect_ratio\": \"9:16\", \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3234,6 +3592,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -3343,6 +3721,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -3469,6 +3867,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -3593,6 +4011,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -3712,6 +4150,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -3837,6 +4295,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         }
       },
@@ -4137,7 +4615,7 @@
     {
       "name": "create_clips",
       "title": "Cut a long video into clips",
-      "description": "Cut a long video (podcast, webinar, interview, YouTube video) into short captioned vertical clips, each its own finished video.\n\nFor: shorts, reels or TikToks cut out of a long video the user has, or a link.\nOther tools: making a new video from an idea (create_video); changing one video's shape only (reframe_video).\nCost: ceil(source minutes / 3) + 1 AI credit per clip; clips not made are not charged. Paid plans only (an X-API-KEY pays it in API dollars). confirmed=false answers the price and spends nothing (a link's price is the rule until it is fetched).\nReturns: media_id, kind \"clips\", status, credits, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (minutes for an hour of video; wait_s waits in one call); result.clips[] has each clip's task_id, title, hook_line, why, video_url and virality. Each task_id works with get_video like any video.\nExample: {\"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\", \"count\": 5, \"max_seconds\": 60, \"confirmed\": true}",
+      "description": "Cut a long video (podcast, webinar, interview, YouTube video) into short captioned vertical clips, each its own finished video.\n\nFor: shorts, reels or TikToks cut out of a long video the user has, or a link.\nOther tools: making a new video from an idea (create_video); changing one video's shape only (reframe_video).\nCost: ceil(source minutes / 3) + 1 AI credit per clip; clips not made are not charged. Paid plans only (an X-API-KEY pays it in API dollars). confirmed=false answers the price and spends nothing (a link's price is the rule until it is fetched).\nReturns: media_id, kind \"clips\", status, credits, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (minutes for an hour of video; wait_s waits in one call); result.clips[] has each clip's task_id, title, hook_line, why, video_url and virality. Each task_id works with get_video like any video. Works with: add_captions, reframe_video, schedule_post.\nExample: {\"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\", \"count\": 5, \"max_seconds\": 60, \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4147,7 +4625,7 @@
           },
           "upload_id": {
             "type": "integer",
-            "description": "A video in the user's library (id from list_uploads with kind video; create_upload_link with use 'translate' brings a long file in)."
+            "description": "A video in the user's library (id from list_uploads with kind video; create_upload_link with use 'clone' takes a file up to 100 MB; a bigger one needs a link)."
           },
           "count": {
             "type": "integer",
@@ -4256,6 +4734,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -4890,7 +5388,7 @@
     {
       "name": "search_inspiration",
       "title": "Search Inspiration",
-      "description": "Find viral short videos (TikTok, YouTube Shorts) for ideas: by keyword or niche, or trending for the user's brands.\n\nFor: inspiration: trending or viral videos in a niche, and reference videos to copy.\nOther tools: the user's own videos (list_videos).\nCost: free. A free plan always gets the shared trending feed, whatever was asked.\nReturns: videos [{id, platform, url, cover, views, likes, duration, author, script, published_at}], page, total, free_feed.\nRelated: get_inspiration_transcript gives what a video says, clone_video makes one like it from its url (paid plans).\nExample: {\"keyword\": \"skincare routine\", \"sort_by\": \"views\"}",
+      "description": "Find viral short videos (TikTok, YouTube Shorts) for ideas: by keyword or niche, or trending for the user's brands.\n\nFor: \"show me some viral videos\", trending or viral videos in a niche, examples of videos that work to get ideas from, and reference videos to copy.\nOther tools: the user's own videos (list_videos).\nCost: free. A free plan always gets the shared trending feed, whatever was asked.\nReturns: videos [{id, platform, url, cover, views, likes, duration, author, script, published_at}], page, total, free_feed.\nRelated: get_inspiration_transcript gives what a video says, clone_video makes one like it from its url (paid plans).\nExample: {\"keyword\": \"skincare routine\", \"sort_by\": \"views\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5579,7 +6077,7 @@
             },
             "minItems": 1,
             "maxItems": 5,
-            "description": "Public https links to recordings of the voice (MP3 or WAV, up to 30 MB each; a clear minute or more of speech). create_upload_link with use 'voice_clone' gives one for a file the user has."
+            "description": "Public https links to recordings of the voice (MP3 or WAV, up to 30 MB each; a clear minute or more of speech). create_upload_link with use 'voice_clone' gives one for a file the user has, up to 10 MB."
           },
           "consent": {
             "type": "boolean",
@@ -5694,7 +6192,7 @@
           "use": {
             "type": "string",
             "default": "picture",
-            "description": "What the file is for: 'picture' (PNG, JPEG, WebP, 12 MB; for a video's uploads), 'translate' (MP4 or MOV, 100 MB, 10 minutes), 'clone' or 'swap' (MP4 or MOV, 100 MB), 'voice_clone' (MP3 or WAV, 10 MB).",
+            "description": "What the file is for: 'picture' (PNG, JPEG, WebP, 12 MB; for a video's uploads), 'translate' (MP4 or MOV, 100 MB; translate_video takes up to 5 minutes), 'clone' or 'swap' (MP4 or MOV, 100 MB), 'voice_clone' (MP3 or WAV, 10 MB).",
             "enum": [
               "picture",
               "translate",
@@ -5762,7 +6260,7 @@
     {
       "name": "get_balance",
       "title": "Get credits left and plan",
-      "description": "Read what the caller can spend and what their plan includes: credits, the API dollar balance, the plan's features, their API keys.\n\nFor: how much credit or money is left (\"how many credits do I have?\"), what the plan includes, and whether a large video fits the balance.\nOther tools: the price of a video (each paid tool quotes its own price before it spends).\nCost: free.\nReturns: auth_mode (api_key bills api_dollar_balance, oauth bills the plan), ai_credits {limit, used, packs, remaining} (the AI credits a Generate spends: compare them with quote_video's credits), account_credit {limit, used, remaining} (the plan's videos), api_dollar_balance (USD string), plan_name, is_paid, can {clone, swap, motion_graphics, max_seconds, qualities}, keys.\nRelated: quote_video gives a plan's price to compare with this balance; reading either spends nothing.\nExample: {}",
+      "description": "Read what the caller can spend and what their plan includes: credits, the API dollar balance, the plan's features, their API keys.\n\nFor: how much credit or money is left (\"how many credits do I have?\"), what the plan includes, and whether a large video fits the balance.\nOther tools: the price of a video (each paid tool quotes its own price before it spends).\nCost: free.\nReturns: auth_mode (api_key bills api_dollar_balance, oauth bills the plan), ai_credits {limit, used, packs, remaining} (the AI credits a Generate spends: compare them with quote_video's credits), account_credit {limit, used, remaining} (the plan's videos, as Studio counts them), api_dollar_balance (USD string), plan_name, active_till (renewal, UTC), is_paid, can {clone, swap, motion_graphics, max_seconds, qualities}, keys.\nRelated: quote_video gives a plan's price to compare with this balance; reading either spends nothing.\nExample: {}",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -5779,7 +6277,7 @@
           },
           "account_credit": {
             "type": "object",
-            "description": "The plan's videos this period (each Generate also counts one video).",
+            "description": "The plan's videos this period, as Studio counts them (each Generate also counts one video). Not a refusal by itself: the plan and its price say whether a video can be made.",
             "properties": {
               "limit": {
                 "type": "number"
@@ -5829,6 +6327,13 @@
               "string",
               "null"
             ]
+          },
+          "active_till": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the plan's current period ends (its renewal), ISO 8601 in UTC; null when none."
           },
           "is_paid": {
             "type": "boolean"
@@ -5918,7 +6423,7 @@
     {
       "name": "list_voices",
       "title": "List voices",
-      "description": "List the voices this account can use for a voice-over: the studio's voice picker list (same voices, names and accents) that the account's plan can speak, plus the caller's cloned voices (is_cloned true).\n\nFor: the voices to pick from (\"a calm British female voice\", \"a deep male voice in Spanish\"), and the voice_id a create tool takes.\nOther tools: only the user's own cloned voices (list_cloned_voices).\nCost: free.\nReturns: voices [{voice_id, name, names, gender, language, accent, accents, flag, is_premium, provider, is_cloned}] in the picker's order (accents: every accent the picker lists the voice under), count, and total (truncated true when more than the first 500 matched: narrow with language, accent or gender).\nRelated: create_video and plan_video take voice_id (an exact name from this list is accepted too); edit_plan set_voice changes it on a plan.\nExample: {\"language\": \"english\", \"accent\": \"United Kingdom\", \"gender\": \"male\"}",
+      "description": "List the voices this account can use for a voice-over: the studio's voice picker list (same voices, names and accents) that the account's plan can speak, plus the caller's cloned voices (is_cloned true).\n\nFor: the voices to pick from (\"a calm British female voice\", \"a deep male voice in Spanish\"), and the voice_id a create tool takes.\nOther tools: only the user's own cloned voices (list_cloned_voices).\nCost: free.\nReturns: voices [{voice_id, name, names, gender, language, accent, accents, flag, is_premium, provider, is_cloned, preview_url (a sample to listen to), tagline}] in the picker's order (accents: every accent the picker lists the voice under), count, and total (truncated true when more than 100 matched: the answer then holds the user's own voices and the first of each gender; language, accent or gender finds the others).\nRelated: create_video and plan_video take voice_id (an exact name from this list is accepted too); edit_plan set_voice changes it on a plan.\nExample: {\"language\": \"english\", \"accent\": \"United Kingdom\", \"gender\": \"male\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6013,6 +6518,19 @@
                 },
                 "is_cloned": {
                   "type": "boolean"
+                },
+                "preview_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A short sample of the voice."
+                },
+                "tagline": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
@@ -6168,7 +6686,7 @@
     {
       "name": "list_avatars",
       "title": "List avatars",
-      "description": "List the AI presenters (avatars) a video can put on camera: the user's own and any catalogue presenters.\n\nFor: the presenters of a presenter-led (ai_avatar) video.\nOther tools: saved story characters (list_characters), making an avatar from a photo (create_avatar_from_image).\nCost: free.\nReturns: avatars [{id, name, gender, mode, category, preview}] (newest first, up to 100) and count. Empty when the account has none: make one with create_avatar_from_image, or put any person on camera with a public photo link as a create_video upload (kind 'person').\nRelated: an avatar goes on camera as a create_video upload: {\"url\": its preview, \"kind\": \"person\", \"name\": its name}.\nExample: {\"mode\": \"video\"}",
+      "description": "List the AI presenters (avatars) a video can put on camera: the user's own and any catalogue presenters.\n\nFor: the presenters of a presenter-led video (media_type 'avatar').\nOther tools: saved story characters (list_characters), making an avatar from a photo (create_avatar_from_image).\nCost: free.\nReturns: avatars [{id, name, gender, mode, category, preview}] (newest first, up to 100) and count. Empty when the account has none: make one with create_avatar_from_image, or put any person on camera with a public photo link as a create_video upload (kind 'person').\nRelated: an avatar goes on camera as a create_video upload: {\"url\": its preview, \"kind\": \"person\", \"name\": its name}.\nExample: {\"mode\": \"video\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6249,7 +6767,7 @@
     {
       "name": "list_visual_styles",
       "title": "List visual styles",
-      "description": "List the visual styles (looks such as Cinematic or Ghibli Studio), grouped by category.\n\nFor: the looks and art styles a video can have.\nOther tools: moods/music (see the mood parameter).\nCost: free.\nReturns: an object mapping each category name to [{id, name, is_premium}].\nRelated: create_video and plan_video take a style's id as style_id (edit_plan set_style changes it on a plan).\nExample: {}",
+      "description": "List the visual styles (looks such as Cinematic or Ghibli Studio), grouped by category.\n\nFor: the looks and art styles a video can have.\nOther tools: music (list_music, search_music), video formats such as an interview or a podcast (list_presets).\nCost: free.\nReturns: an object mapping each category name to [{id, name, is_premium, image}] (image: a picture in that style).\nRelated: create_video and plan_video take a style's id as style_id (edit_plan set_style changes it on a plan).\nExample: {}",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -6273,6 +6791,13 @@
                   "boolean",
                   "null"
                 ]
+              },
+              "image": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "A picture in this style."
               }
             },
             "required": [
@@ -6434,7 +6959,7 @@
     {
       "name": "resolve_template",
       "title": "Fill in a template",
-      "description": "Fill a template's blanks and return the prompt that makes its video.\n\nFor: one template from list_templates, filled in.\nOther tools: browsing templates (list_templates).\nCost: free.\nReturns: template {id, slug, name}, answers (merged with defaults), prompt, aspect_ratio, duration_seconds. Unknown answer keys return an error listing the expected ones.\nRelated: plan_video takes the filled prompt as its idea, plus aspect and seconds.\nExample: {\"template\": \"product-hero\", \"answers\": \"{\\\"subject\\\": \\\"our espresso machine\\\"}\"}",
+      "description": "Fill a template's blanks and return the prompt that makes its video.\n\nFor: one template from list_templates, filled in.\nOther tools: browsing templates (list_templates).\nCost: free.\nReturns: template {id, slug, name}, answers (merged with defaults), prompt, aspect_ratio, duration_seconds. Unknown answer keys return an error listing the expected ones.\nRelated: plan_video takes the filled prompt as its brief, plus aspect and seconds.\nExample: {\"template\": \"<slug from list_templates>\", \"answers\": \"{\\\"subject\\\": \\\"our espresso machine\\\"}\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6685,7 +7210,7 @@
     {
       "name": "list_brands",
       "title": "List brand kits",
-      "description": "List the user's brand kits (logo, colours, fonts).\n\nFor: the user's brand kits.\nOther tools: visual styles (list_visual_styles), making or changing a kit (create_brand, update_brand).\nCost: free.\nReturns: brands [{id, name}].\nRelated: the REST API applies a kit with brand_id.\nExample: {}",
+      "description": "List the user's brand kits (each a saved logo, colours and fonts) by id and name.\n\nFor: the user's brand kits.\nOther tools: visual styles (list_visual_styles), making or changing a kit (create_brand, update_brand).\nCost: free.\nReturns: brands [{id, name}].\nRelated: create_video and plan_video take a kit's id as brand_id.\nExample: {}",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -7544,7 +8069,7 @@
     {
       "name": "schedule_post",
       "title": "Post or schedule a video to social media",
-      "description": "Publish a finished video to the user's connected social accounts, now or at a set time. Posts are public.\n\nFor: posting or scheduling a finished video to TikTok, Instagram, YouTube, Facebook and the others: \"post it to my TikTok now\", \"schedule it for tomorrow at 9\".\nOther tools: a video's state (get_video), connecting an account (done in the studio).\nCost: free, but public and permanent. confirmed=false answers what would be posted and posts nothing.\nReturns: status (\"awaiting_confirmation\", \"scheduled\" or \"posting\"), scheduling_id, results per platform, message.\nRelated: without confirmed=true the answer is would_post and nothing is posted; with confirmed=true the same call posts it. list_scheduled_posts lists the posts.\nExample: {\"platforms\": [\"tiktok\"], \"caption\": \"Octopuses have 3 hearts\", \"task_id\": \"a1b2c3d4-...\"}",
+      "description": "Publish a finished video to the user's connected social accounts, now or at a set time. Posts are public.\n\nFor: posting or scheduling a finished video to TikTok, Instagram, YouTube, Facebook and the others: \"post it to my TikTok now\", \"schedule it for tomorrow at 9\".\nOther tools: a video's state (get_video), connecting an account (done in the studio).\nCost: free, but public and permanent. confirmed=false answers what would be posted and posts nothing.\nReturns: status (\"awaiting_confirmation\", \"scheduled\" or \"posting\"), scheduling_id, results per platform, message.\nRelated: without confirmed=true the answer is would_post and nothing is posted; with confirmed=true the same call posts it. list_scheduled_posts lists the posts. Works with: list_social_accounts, create_workflow.\nExample: {\"platforms\": [\"tiktok\"], \"caption\": \"Octopuses have 3 hearts\", \"task_id\": \"a1b2c3d4-...\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7700,7 +8225,7 @@
     {
       "name": "swap_character",
       "title": "Swap a character in a video",
-      "description": "Put a new face into an analysed clip. It is made like every video (a project, then Generate), so it opens in the editor and exports.\n\nFor: the swap itself, on a clip analyze_character_swap analysed, with the person and the face chosen.\nOther tools: analysing a clip (analyze_character_swap).\nCost: AI-video credits per started second of the clip (an X-API-KEY pays them in API dollars on any plan; an OAuth login needs a paid plan), held at the start and charged for what is made. confirmed=false answers the quote first and spends nothing.\nReturns: job_id, project_id, status \"queued\", links; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_character_swap reports the job's progress by job_id.\nExample: {\"analysis_id\": \"5e6f...\", \"person\": \"p1\", \"character_image_url\": \"https://example.com/face.jpg\", \"consent\": true, \"quoted_credits\": 105, \"confirmed\": true}",
+      "description": "Put a new face into an analysed clip. It is made like every video (a project, then Generate), so it opens in the editor and exports.\n\nFor: the swap itself, on a clip analyze_character_swap analysed, with the person and the face chosen.\nOther tools: analysing a clip (analyze_character_swap).\nCost: 50 AI credits per started second of the clip (the quote has the exact price; an X-API-KEY pays them in API dollars on any plan; an OAuth login needs a paid plan), held at the start and charged for what is made. confirmed=false answers the quote first and spends nothing.\nReturns: job_id, project_id, status \"queued\", links; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_character_swap reports the job's progress by job_id.\nExample: {\"analysis_id\": \"5e6f...\", \"person\": \"p1\", \"character_image_url\": \"https://example.com/face.jpg\", \"consent\": true, \"quoted_credits\": 105, \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7813,6 +8338,26 @@
           },
           "editor_url": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -7871,6 +8416,26 @@
               "boolean",
               "null"
             ]
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -7888,7 +8453,7 @@
     {
       "name": "create_avatar_video",
       "title": "Make a talking avatar video from a photo",
-      "description": "Turn one photo of a person into a talking video of them saying a script or an audio; the face stays exactly as in the photo.\n\nFor: a talking presenter, spokesperson, AI influencer or greeting from a single photo: \"make my photo say this script\", \"a talking avatar video of me\".\nOther tools: a whole video with scenes (create_video); making an existing video say new words (lipsync_video).\nCost: 5.75 AI credits per second of speech on high, 2.81 on low; a script's voice-over costs what a voice-over costs on the plan. Paid plans only (an X-API-KEY pays in API dollars). confirmed=false answers the price and spends nothing.\nReturns: media_id, kind \"avatar_talk\", status, credits, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (a few minutes; wait_s waits in one call); result.url is the video, also saved to the library.\nExample: {\"upload_id\": 912, \"script\": \"Hi, I'm Sam.\", \"voice_id\": \"en-US-Neural2-F\", \"consent\": true, \"confirmed\": true}",
+      "description": "Turn one photo of a person into a talking video of them saying a script or an audio; the face stays exactly as in the photo.\n\nFor: a talking presenter, spokesperson, AI influencer or greeting from a single photo: \"make my photo say this script\", \"a talking avatar video of me\".\nOther tools: a whole video with scenes (create_video); making an existing video say new words (lipsync_video).\nCost: 5.75 AI credits per second of speech on high, 2.81 on low; a script's voice-over costs what a voice-over costs on the plan. Paid plans only (an X-API-KEY pays in API dollars). confirmed=false answers the price and spends nothing.\nReturns: media_id, kind \"avatar_talk\", status, credits, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (a few minutes; wait_s waits in one call); result.url is the video, also saved to the library.\nOne at a time per account: start the next one when get_media says this one is done (else 429 one_at_a_time).\nExample: {\"upload_id\": 912, \"script\": \"Hi, I'm Sam.\", \"voice_id\": \"<voice_id from list_voices>\", \"consent\": true, \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8018,6 +8583,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -8035,7 +8620,7 @@
     {
       "name": "lipsync_video",
       "title": "Lip-sync a video to new words",
-      "description": "Make the person in a video say new words: their mouth is synced to a script (voiced by our TTS) or an audio.\n\nFor: changing what someone says in a clip the user has, a new line for a talking-head video.\nOther tools: a photo instead of a video (create_avatar_video); a whole new language with its voices (translate_video).\nCost: the lip-sync rate in AI credits per second of speech; a script's voice-over costs what a voice-over costs on the plan. A video with no clear face fails before the paid step and costs nothing. Paid plans only (an X-API-KEY pays in API dollars). confirmed=false answers the price and spends nothing.\nReturns: media_id, kind \"lipsync\", status, credits, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (a few minutes; wait_s waits in one call); result.url is the video, also saved to the library.\nExample: {\"upload_id\": 915, \"script\": \"Welcome back!\", \"voice_id\": \"en-US-Neural2-D\", \"consent\": true, \"confirmed\": true}",
+      "description": "Make the person in a video say new words: their mouth is synced to a script (voiced by our TTS) or an audio.\n\nFor: changing what someone says in a clip the user has, a new line for a talking-head video.\nOther tools: a photo instead of a video (create_avatar_video); a whole new language with its voices (translate_video).\nCost: 1 AI credit per second of speech; a script's voice-over costs what a voice-over costs on the plan. A video with no clear face fails before the paid step and costs nothing. Paid plans only (an X-API-KEY pays in API dollars). confirmed=false answers the price and spends nothing.\nReturns: media_id, kind \"lipsync\", status, credits, poll_after_s, next_step; unconfirmed: status \"awaiting_confirmation\" + quote.\nRelated: get_media reports the job (a few minutes; wait_s waits in one call); result.url is the video, also saved to the library.\nOne at a time per account: start the next one when get_media says this one is done (else 429 one_at_a_time).\nExample: {\"upload_id\": 915, \"script\": \"Welcome back!\", \"voice_id\": \"<voice_id from list_voices>\", \"consent\": true, \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8156,6 +8741,26 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -8182,7 +8787,7 @@
               "integer",
               "string"
             ],
-            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<id>).",
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://studio.zebracat.ai/storyboard/<id>).",
             "minimum": 1
           }
         },
@@ -8242,7 +8847,7 @@
               "integer",
               "string"
             ],
-            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<id>).",
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://studio.zebracat.ai/storyboard/<id>).",
             "minimum": 1
           },
           "actions": {
@@ -8294,9 +8899,17 @@
                       "description": "Taken by set_music_volume, set_voice_volume.",
                       "type": "integer"
                     },
+                    "scene_id": {
+                      "description": "Taken by delete_scene, move_scene, duplicate_scene, set_transition, reanimate_scene.",
+                      "type": "string"
+                    },
                     "scene": {
                       "description": "Taken by delete_scene, move_scene, duplicate_scene, set_transition, reanimate_scene.",
                       "type": "integer"
+                    },
+                    "to_id": {
+                      "description": "Taken by move_scene.",
+                      "type": "string"
                     },
                     "to": {
                       "description": "Taken by move_scene.",
@@ -8443,7 +9056,7 @@
               "integer",
               "string"
             ],
-            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<id>).",
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://studio.zebracat.ai/storyboard/<id>).",
             "minimum": 1
           }
         },
@@ -8527,7 +9140,7 @@
               "integer",
               "string"
             ],
-            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://editor.zebracat.ai/<id>).",
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://studio.zebracat.ai/storyboard/<id>).",
             "minimum": 1
           },
           "wait_s": {
@@ -8599,6 +9212,333 @@
       }
     },
     {
+      "name": "get_timeline",
+      "title": "Read a video's timeline",
+      "description": "Read a saved video's timeline: every scene with its start and end, what it shows and the words spoken in it, the caption lines, when the voice speaks, the music and the on-screen texts, all in seconds from the start.\n\nFor: knowing what happens when in a video before changing it (\"what is said in scene 3?\", \"when does the music start?\", \"which caption is on screen at 0:12?\").\nOther tools: the stills of each scene or the frame at a time (get_video_frames); the list of edits (get_video_edits).\nCost: free. Reads the saved video only; nothing is rendered.\nReturns: scenes [{scene, start, end, seconds, shows, says, still, clip_url, footage_type}], captions {on, lines [{line, text, start, end}]}, voice [{start, end}], music [{name, start, end, volume}], texts [{id, text, start, end}], seconds, timing ('editor' = the editor's timeline, exact; 'plan' = a video not opened in the editor yet, timed from its plan), video_url and render_current (false: the render is older than this version), editor_url.\nRelated: edit_video changes captions, texts, music and voice (caption line and text ids are the ones here).\nExample: {\"project_id\": 1123277}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://studio.zebracat.ai/storyboard/<id>).",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
+          },
+          "editor_url": {
+            "type": "string"
+          },
+          "video_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "render_current": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "timing": {
+            "type": "string",
+            "enum": [
+              "editor",
+              "plan"
+            ]
+          },
+          "seconds": {
+            "type": "number"
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scene": {
+                  "type": "integer"
+                },
+                "start": {
+                  "type": "number"
+                },
+                "end": {
+                  "type": "number"
+                },
+                "seconds": {
+                  "type": "number"
+                },
+                "shows": {
+                  "type": "string"
+                },
+                "says": {
+                  "type": "string"
+                },
+                "still": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "clip_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "footage_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "scene",
+                "start",
+                "end",
+                "shows",
+                "says"
+              ]
+            }
+          },
+          "captions": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "line": {
+                      "type": "integer"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "number"
+                    },
+                    "end": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "voice": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "number"
+                },
+                "end": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "music": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "texts": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "project_id",
+          "editor_url",
+          "timing",
+          "seconds",
+          "scenes",
+          "captions",
+          "voice",
+          "music",
+          "texts"
+        ]
+      },
+      "annotations": {
+        "title": "Read a video's timeline",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_video_frames",
+      "title": "Look at a video's frames",
+      "description": "Look at a saved video: one still per scene, or the frame shown at given times, each sent as an image together with the words spoken there and what the scene shows.\n\nFor: checking a video with your own eyes before or after an edit (\"does scene 2 match the line?\", \"is the caption readable at 0:08?\", \"which scene should be re-animated?\").\nOther tools: the timings alone (get_timeline); changing the video (edit_video).\nCost: free. Uses the stills we keep and the finished render; nothing is rendered or generated.\nReturns: frames [{scene, start, end, at, source ('scene_still' = the stored first frame of the scene's clip; 'render' = the finished video at that time), image_url, image (true when its picture follows in the answer), says, shows}] and notes; after the JSON, one image per frame with a line naming it. Up to 12 stills or 8 times per call.\nRelated: get_timeline gives the times to ask for; edit_video's reanimate_scene takes the scene number.\nExample: {\"project_id\": 1123277, \"at\": [0, 6.5, 14]}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The video's project_id or video_id (from get_video, list_videos or an editor link https://studio.zebracat.ai/storyboard/<id>).",
+            "minimum": 1
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maxItems": 8,
+            "description": "Seconds from the start (up to 8), e.g. [0, 4.5, 12]: the frame the viewer sees at each time, taken from the finished render (captions and texts included). Omit for one still per scene."
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxItems": 12,
+            "description": "Scene numbers (from 1, as get_timeline numbers them) when not every scene is wanted."
+          },
+          "include_images": {
+            "type": "boolean",
+            "default": true,
+            "description": "false: links and text only, no images in the answer."
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "video_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The video's string id; accepted wherever project_id is."
+          },
+          "editor_url": {
+            "type": "string"
+          },
+          "video_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scene": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "at": {
+                  "type": "number"
+                },
+                "start": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "end": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "scene_still",
+                    "render"
+                  ]
+                },
+                "image_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "image": {
+                  "type": "boolean"
+                },
+                "says": {
+                  "type": "string"
+                },
+                "shows": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scene",
+                "source",
+                "says",
+                "shows"
+              ]
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "project_id",
+          "editor_url",
+          "frames"
+        ]
+      },
+      "annotations": {
+        "title": "Look at a video's frames",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "score_virality",
       "title": "Score a video's virality",
       "description": "Score how likely a video is to hold viewers and spread: 0-100, with hook, pacing and caption scores, the 3 reasons and 3 fixes, and the best opening second.\n\nFor: how good, viral or engaging a finished video is, and what to change to make it perform: \"will this video go viral?\", \"how strong is my hook?\".\nOther tools: a plan that is not generated yet (there is no video to watch).\nCost: free for task_id (the stored score). url/upload: 1 AI credit per started minute, paid plans only (an X-API-KEY pays it in API dollars); confirmed=false answers the price and spends nothing.\nReturns: task_id: status \"done\" + result (score, part scores, reasons, fixes, issues), or 404 not_scored. url/upload: media_id, status \"queued\", credits, next_step; unconfirmed: \"awaiting_confirmation\" + quote.\nRelated: url/upload: get_media reports the job by media_id until status is done.\nExample: {\"task_id\": \"6f1c0d2e9b8a4c7d8e9f0a1b2c3d4e5f\", \"confirmed\": true}",
@@ -8648,6 +9588,26 @@
           },
           "next_step": {
             "type": "object"
+          },
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
           }
         },
         "required": [
@@ -8664,8 +9624,8 @@
     },
     {
       "name": "list_workflows",
-      "title": "List workflows",
-      "description": "List the user's workflows: videos made on a schedule, with their state (needs_input, waiting_approval), next video and last run.\n\nFor: the user's workflows, automations and scheduled videos.\nOther tools: one-off videos (list_videos).\nCost: free.\nReturns: workflows (id, name, status, source, state, needs_input, next_video, settings, schedule, next_run_at, last_run, history), count, limit (the plan's cap), allowed.\nRelated: get_workflow and list_workflow_runs read one; create_workflow makes a new one.\nExample: {}",
+      "title": "List Autopilots",
+      "description": "List the user's Autopilots: videos made on a schedule, with their state (needs_input, waiting_approval), next video and last run.\n\nFor: the user's Autopilots, automations and scheduled videos.\nOther tools: one-off videos (list_videos).\nCost: free.\nReturns: workflows (id, name, status, source, state, needs_input, next_video, settings, schedule, next_run_at, last_run, history), count, limit (the plan's cap), allowed.\nRelated: get_workflow and list_workflow_runs read one; create_workflow makes a new one.\nExample: {}",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -8935,7 +9895,7 @@
         ]
       },
       "annotations": {
-        "title": "List workflows",
+        "title": "List Autopilots",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -8944,14 +9904,14 @@
     },
     {
       "name": "get_workflow",
-      "title": "Get a workflow",
-      "description": "Read one workflow: its source, settings, state, the next video it will make, its inbox, a plan waiting for approval, and the history of what it used.\n\nFor: one workflow's settings and state.\nOther tools: its run history (list_workflow_runs).\nCost: free.\nReturns: id, name, status, source, state (active, paused, needs_input, waiting_approval), needs_input, next_video, inbox, approval, history, settings, schedule, next_run_at, last_run.\nRelated: add_workflow_input gives it input, decide_workflow_plan settles a waiting plan, change_workflow_next_video swaps the next idea.\nExample: {\"workflow_id\": 12}",
+      "title": "Get an Autopilot",
+      "description": "Read one Autopilot: its source, settings, state, the next video it will make, its inbox, a plan waiting for approval, and the history of what it used.\n\nFor: one Autopilot's settings and state.\nOther tools: its run history (list_workflow_runs).\nCost: free.\nReturns: id, name, status, source, state (active, paused, needs_input, waiting_approval), needs_input, next_video, inbox, approval, history, settings, schedule, next_run_at, last_run.\nRelated: add_workflow_input gives it input, decide_workflow_plan settles a waiting plan, change_workflow_next_video swaps the next idea.\nExample: {\"workflow_id\": 12}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           }
         },
         "required": [
@@ -9200,7 +10160,7 @@
         ]
       },
       "annotations": {
-        "title": "Get a workflow",
+        "title": "Get an Autopilot",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -9209,18 +10169,18 @@
     },
     {
       "name": "create_workflow",
-      "title": "Create a workflow",
-      "description": "Create a workflow that makes a video on a schedule: we find ideas for a niche, the user gives a link or idea each time, we adapt trending videos, or (source viral) we plan each week from the niche's viral videos, watched channels or the user's own winners (remake_sources).\n\nFor: videos made regularly (\"a video every day about…\", \"a link each day\", \"remake what's trending in my niche\", \"remake my best posts every week\"), optionally posted to the user's accounts or held for their OK.\nOther tools: one video now (create_video).\nCost: free to create; each run spends the plan's AI credits like a Generate (a run short of credits is skipped). Active: without confirmed=true it answers awaiting_confirmation and creates nothing.\nReturns: the workflow (id, status, next_run_at). 402 limit_reached at the plan's cap.\nRelated: without confirmed=true an active workflow answers awaiting_confirmation and nothing is created; with confirmed=true the same call creates it.\nExample: {\"name\": \"Our Instagram\", \"settings\": {\"source\": \"ideas\", \"niches\": [\"AI video tips\"], \"schedule\": {\"kind\": \"daily\", \"time\": \"10:00\", \"timezone\": \"Europe/Berlin\"}, \"delivery\": {\"mode\": \"approve\", \"platforms\": [\"instagram\"]}}}",
+      "title": "Create an Autopilot",
+      "description": "Create an Autopilot that makes a video on a schedule: we find ideas for a niche, the user gives a link or idea each time, we adapt trending videos, or (source viral) we plan each week from the niche's viral videos, watched channels or the user's winners (remake_sources).\n\nFor: videos made regularly (\"a video every day about…\", \"a link each day\", \"remake what's trending in my niche\", \"remake my best posts every week\"), optionally posted to the user's accounts or held for their OK.\nOther tools: one video now (create_video).\nCost: free to create; each run spends the plan's AI credits like a Generate (a run short of credits is skipped). Active: without confirmed=true it answers awaiting_confirmation and creates nothing.\nReturns: the Autopilot (id, status, next_run_at). 402 limit_reached at the plan's cap.\nRelated: without confirmed=true an active Autopilot answers awaiting_confirmation and nothing is created; with confirmed=true the same call creates it.\nExample: {\"name\": \"Our Instagram\", \"settings\": {\"source\": \"ideas\", \"niches\": [\"AI video tips\"], \"schedule\": {\"kind\": \"daily\", \"time\": \"10:00\", \"timezone\": \"Europe/Berlin\"}, \"delivery\": {\"mode\": \"approve\", \"platforms\": [\"instagram\"]}}}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "name": {
             "type": "string",
-            "description": "A short name the user will recognise in their workflow list, e.g. 'Ocean facts'."
+            "description": "A short name the user will recognise in their Autopilot list, e.g. 'Ocean facts'."
           },
           "settings": {
             "type": "object",
-            "description": "The workflow's settings. source says where each video's idea comes from: 'ideas' (we write a new idea for the niches each run); 'input' (the user gives a link, idea or script each time with add_workflow_input (inputs queues the first ones); with nothing queued a due run waits in needs_input); 'trending' (each run adapts a fresh trending video of the niches); 'feed' (each run makes a video from the newest post of an RSS feed or blog (feed_url)); 'viral' (planned a week at a time: each draft adapts one of the fastest-growing videos of its remake_sources for the user's brand, shown with the source video; approved drafts are remade). A week of planned drafts from one ask is plan_videos. For source viral: remake_sources is a list of one or more of 'niche' (viral videos searched for the niches, the default; niches are needed only with it), 'channels' (the channels the user watches in Channel Watcher; remake_channels: up to 25 of their ids, else all) and 'mine' (the user's own winning posts of the last 60 days; own_accounts picks the accounts, variations_per_winner 1 to 5 videos per winner, default 3), each once; the week takes one video from each source in turn. remake_rules: up to 3 rules, all must hold, on every source: {metric: 'views' or 'likes', op: 'gte', 'lte' or 'about' (within 10%), value: a whole number from 0, days: 1 to 365} = posted in the last days days with views (or likes) at least / at most / about value. remake_tags: up to 10 topics of at most 40 characters, for channels and mine only: just the posts whose tags, hashtags or caption match one. Example: {\"source\": \"viral\", \"remake_sources\": [\"mine\", \"channels\"], \"remake_tags\": [\"latte art\"], \"remake_rules\": [{\"metric\": \"views\", \"op\": \"gte\", \"value\": 10000, \"days\": 30}]}.",
+            "description": "The Autopilot's settings. source says where each video's idea comes from: 'ideas' (we write a new idea for the niches each run); 'input' (the user gives a link, idea or script each time with add_workflow_input (inputs queues the first ones); with nothing queued a due run waits in needs_input); 'trending' (each run adapts a fresh trending video of the niches); 'feed' (each run makes a video from the newest post of an RSS feed or blog (feed_url)); 'viral' (planned a week at a time: each draft adapts one of the fastest-growing videos of its remake_sources for the user's brand, shown with the source video; approved drafts are remade). A week of planned drafts from one ask is plan_videos. For source viral: remake_sources is a list of one or more of 'niche' (viral videos searched for the niches, the default; niches are needed only with it), 'channels' (the channels the user watches in Channel Watcher; remake_channels: up to 25 of their ids, else all) and 'mine' (the user's own winning posts of the last 60 days; own_accounts picks the accounts, variations_per_winner 1 to 5 videos per winner, default 3), each once; the week takes one video from each source in turn. remake_rules: up to 3 rules, all must hold, on every source: {metric: 'views' or 'likes', op: 'gte', 'lte' or 'about' (within 10%), value: a whole number from 0, days: 1 to 365} = posted in the last days days with views (or likes) at least / at most / about value. remake_tags: up to 10 topics of at most 40 characters, for channels and mine only: just the posts whose tags, hashtags or caption match one. Example: {\"source\": \"viral\", \"remake_sources\": [\"mine\", \"channels\"], \"remake_tags\": [\"latte art\"], \"remake_rules\": [{\"metric\": \"views\", \"op\": \"gte\", \"value\": 10000, \"days\": 30}]}.",
             "properties": {
               "source": {
                 "type": "string",
@@ -9361,7 +10321,7 @@
                   },
                   "media_type": {
                     "type": "string",
-                    "description": "Footage: 'ai_video' (generated clips), 'ai_image_video' (moving AI images), 'brainrot' (gameplay background), 'stock', 'motion_graphics' (animated type, charts and diagrams, paid plans), 'animation_3d' (a 3D animation, paid plans), or 'avatar' (an AI video with a presenter speaking). Omit to let the plan choose.",
+                    "description": "Footage: 'ai_video' (generated clips), 'ai_image_video' (moving AI images; refused with an API key), 'brainrot' (gameplay background), 'stock', 'motion_graphics' (animated type, charts and diagrams, paid plans), 'animation_3d' (a 3D animation, paid plans), or 'avatar' (an AI video with a presenter speaking). Omit to let the plan choose.",
                     "enum": [
                       "ai_video",
                       "ai_image_video",
@@ -9750,7 +10710,7 @@
         ]
       },
       "annotations": {
-        "title": "Create a workflow",
+        "title": "Create an Autopilot",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
@@ -9759,14 +10719,14 @@
     },
     {
       "name": "update_workflow",
-      "title": "Update a workflow",
-      "description": "Rename a workflow or change its settings: the niches, source, schedule, video picks or what happens with each video.\n\nFor: changing what a workflow makes or when it runs.\nOther tools: turning it off or on (pause_workflow, resume_workflow).\nCost: free to change; each later run spends the plan's AI credits like a Generate, so a new length, quality or schedule changes what the workflow spends.\nReturns: the workflow. A new schedule takes effect from its next slot. Canvas workflows can only be renamed here.\nRelated: get_workflow shows the next run.\nExample: {\"workflow_id\": 12, \"settings\": {\"schedule\": {\"kind\": \"weekly\", \"days\": [\"MON\", \"THU\"], \"time\": \"08:00\", \"timezone\": \"UTC\"}}}",
+      "title": "Update an Autopilot",
+      "description": "Rename an Autopilot or change its settings: the niches, source, schedule, video picks or what happens with each video.\n\nFor: changing what an Autopilot makes or when it runs.\nOther tools: turning it off or on (pause_workflow, resume_workflow).\nCost: free to change; each later run spends the plan's AI credits like a Generate, so a new length, quality or schedule changes what the Autopilot spends.\nReturns: the Autopilot. A new schedule takes effect from its next slot. An Autopilot with source 'canvas' was built step by step in the Studio: only its name can change here.\nRelated: get_workflow shows the next run.\nExample: {\"workflow_id\": 12, \"settings\": {\"schedule\": {\"kind\": \"weekly\", \"days\": [\"MON\", \"THU\"], \"time\": \"08:00\", \"timezone\": \"UTC\"}}}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           },
           "name": {
             "type": "string",
@@ -9774,7 +10734,7 @@
           },
           "settings": {
             "type": "object",
-            "description": "Only the keys you send change; the others are kept. The workflow's settings. source says where each video's idea comes from: 'ideas' (we write a new idea for the niches each run); 'input' (the user gives a link, idea or script each time with add_workflow_input (inputs queues the first ones); with nothing queued a due run waits in needs_input); 'trending' (each run adapts a fresh trending video of the niches); 'feed' (each run makes a video from the newest post of an RSS feed or blog (feed_url)); 'viral' (planned a week at a time: each draft adapts one of the fastest-growing videos of its remake_sources for the user's brand, shown with the source video; approved drafts are remade). A week of planned drafts from one ask is plan_videos. For source viral: remake_sources is a list of one or more of 'niche' (viral videos searched for the niches, the default; niches are needed only with it), 'channels' (the channels the user watches in Channel Watcher; remake_channels: up to 25 of their ids, else all) and 'mine' (the user's own winning posts of the last 60 days; own_accounts picks the accounts, variations_per_winner 1 to 5 videos per winner, default 3), each once; the week takes one video from each source in turn. remake_rules: up to 3 rules, all must hold, on every source: {metric: 'views' or 'likes', op: 'gte', 'lte' or 'about' (within 10%), value: a whole number from 0, days: 1 to 365} = posted in the last days days with views (or likes) at least / at most / about value. remake_tags: up to 10 topics of at most 40 characters, for channels and mine only: just the posts whose tags, hashtags or caption match one. Example: {\"source\": \"viral\", \"remake_sources\": [\"mine\", \"channels\"], \"remake_tags\": [\"latte art\"], \"remake_rules\": [{\"metric\": \"views\", \"op\": \"gte\", \"value\": 10000, \"days\": 30}]}.",
+            "description": "Only the keys you send change; the others are kept. The Autopilot's settings. source says where each video's idea comes from: 'ideas' (we write a new idea for the niches each run); 'input' (the user gives a link, idea or script each time with add_workflow_input (inputs queues the first ones); with nothing queued a due run waits in needs_input); 'trending' (each run adapts a fresh trending video of the niches); 'feed' (each run makes a video from the newest post of an RSS feed or blog (feed_url)); 'viral' (planned a week at a time: each draft adapts one of the fastest-growing videos of its remake_sources for the user's brand, shown with the source video; approved drafts are remade). A week of planned drafts from one ask is plan_videos. For source viral: remake_sources is a list of one or more of 'niche' (viral videos searched for the niches, the default; niches are needed only with it), 'channels' (the channels the user watches in Channel Watcher; remake_channels: up to 25 of their ids, else all) and 'mine' (the user's own winning posts of the last 60 days; own_accounts picks the accounts, variations_per_winner 1 to 5 videos per winner, default 3), each once; the week takes one video from each source in turn. remake_rules: up to 3 rules, all must hold, on every source: {metric: 'views' or 'likes', op: 'gte', 'lte' or 'about' (within 10%), value: a whole number from 0, days: 1 to 365} = posted in the last days days with views (or likes) at least / at most / about value. remake_tags: up to 10 topics of at most 40 characters, for channels and mine only: just the posts whose tags, hashtags or caption match one. Example: {\"source\": \"viral\", \"remake_sources\": [\"mine\", \"channels\"], \"remake_tags\": [\"latte art\"], \"remake_rules\": [{\"metric\": \"views\", \"op\": \"gte\", \"value\": 10000, \"days\": 30}]}.",
             "properties": {
               "source": {
                 "type": "string",
@@ -9915,7 +10875,7 @@
                   },
                   "media_type": {
                     "type": "string",
-                    "description": "Footage: 'ai_video' (generated clips), 'ai_image_video' (moving AI images), 'brainrot' (gameplay background), 'stock', 'motion_graphics' (animated type, charts and diagrams, paid plans), 'animation_3d' (a 3D animation, paid plans), or 'avatar' (an AI video with a presenter speaking). Omit to let the plan choose.",
+                    "description": "Footage: 'ai_video' (generated clips), 'ai_image_video' (moving AI images; refused with an API key), 'brainrot' (gameplay background), 'stock', 'motion_graphics' (animated type, charts and diagrams, paid plans), 'animation_3d' (a 3D animation, paid plans), or 'avatar' (an AI video with a presenter speaking). Omit to let the plan choose.",
                     "enum": [
                       "ai_video",
                       "ai_image_video",
@@ -10266,7 +11226,7 @@
         ]
       },
       "annotations": {
-        "title": "Update a workflow",
+        "title": "Update an Autopilot",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -10275,14 +11235,14 @@
     },
     {
       "name": "pause_workflow",
-      "title": "Pause a workflow",
-      "description": "Pause a workflow: no scheduled run starts until it is resumed.\n\nFor: stopping a workflow's videos for now.\nOther tools: deleting it (the dashboard).\nCost: free.\nReturns: the workflow with status paused. A run already making its video finishes.\nRelated: resume_workflow turns it back on.\nExample: {\"workflow_id\": 12}",
+      "title": "Pause an Autopilot",
+      "description": "Pause an Autopilot: no scheduled run starts until it is resumed.\n\nFor: stopping an Autopilot's videos for now.\nOther tools: deleting it (the dashboard).\nCost: free.\nReturns: the Autopilot with status paused. A run already making its video finishes.\nRelated: resume_workflow turns it back on.\nExample: {\"workflow_id\": 12}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           }
         },
         "required": [
@@ -10531,7 +11491,7 @@
         ]
       },
       "annotations": {
-        "title": "Pause a workflow",
+        "title": "Pause an Autopilot",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -10540,14 +11500,14 @@
     },
     {
       "name": "resume_workflow",
-      "title": "Resume a workflow",
-      "description": "Resume a paused workflow: it runs again from its next scheduled slot.\n\nFor: turning a paused workflow back on.\nOther tools: one video now (run_workflow).\nCost: free now; each later run spends credits like a Generate. Without confirmed=true it answers awaiting_confirmation and changes nothing.\nReturns: the workflow with status active and next_run_at. A slot missed while paused never runs.\nRelated: get_workflow shows the next run.\nExample: {\"workflow_id\": 12, \"confirmed\": true}",
+      "title": "Resume an Autopilot",
+      "description": "Resume a paused Autopilot: it runs again from its next scheduled slot.\n\nFor: turning a paused Autopilot back on.\nOther tools: one video now (run_workflow).\nCost: free now; each later run spends credits like a Generate. Without confirmed=true it answers awaiting_confirmation and changes nothing.\nReturns: the Autopilot with status active and next_run_at. A slot missed while paused never runs.\nRelated: get_workflow shows the next run.\nExample: {\"workflow_id\": 12, \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           },
           "confirmed": {
             "type": "boolean",
@@ -10828,7 +11788,7 @@
         ]
       },
       "annotations": {
-        "title": "Resume a workflow",
+        "title": "Resume an Autopilot",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -10837,14 +11797,14 @@
     },
     {
       "name": "run_workflow",
-      "title": "Run a workflow now",
-      "description": "Run a workflow once now, whatever its schedule: it makes one real video.\n\nFor: one of the workflow's videos made now, outside its schedule.\nOther tools: testing a schedule (get_workflow shows next_run_at).\nCost: spends the plan's AI credits like a Generate, after a credit check; without enough credits the run is skipped and nothing is spent. Without confirmed=true it answers awaiting_confirmation and starts nothing.\nReturns: the run (id, status queued).\nRelated: list_workflow_runs reports the run: success (video_url), skipped (reason) or failed.\nExample: {\"workflow_id\": 12, \"confirmed\": true}",
+      "title": "Run an Autopilot now",
+      "description": "Run an Autopilot once now, whatever its schedule: it makes one real video.\n\nFor: one of the Autopilot's videos made now, outside its schedule.\nOther tools: when it runs next by itself (get_workflow, next_run_at), making or skipping a plan that waits (decide_workflow_plan).\nCost: spends the plan's AI credits like a Generate, after a credit check; without enough credits the run is skipped and nothing is spent. Without confirmed=true it answers awaiting_confirmation and starts nothing.\nReturns: the run (id, status queued).\nRelated: list_workflow_runs reports the run: success (video_url), skipped (reason) or failed.\nExample: {\"workflow_id\": 12, \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           },
           "confirmed": {
             "type": "boolean",
@@ -10977,10 +11937,32 @@
               "instructions"
             ]
           }
-        ]
+        ],
+        "properties": {
+          "credits_used": {
+            "type": "number",
+            "description": "AI credits this job takes: held now, charged when it is made, given back if it fails. 0 when nothing was spent."
+          },
+          "credits_left": {
+            "type": "number",
+            "description": "AI credits left on the account after this call."
+          },
+          "videos_used": {
+            "type": "number",
+            "description": "How many of the plan's videos this call used."
+          },
+          "videos_left": {
+            "type": "number",
+            "description": "The plan's videos left after this call."
+          },
+          "api_balance_left_usd": {
+            "type": "string",
+            "description": "An API key's dollar balance after this call."
+          }
+        }
       },
       "annotations": {
-        "title": "Run a workflow now",
+        "title": "Run an Autopilot now",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
@@ -10989,14 +11971,14 @@
     },
     {
       "name": "list_workflow_runs",
-      "title": "List a workflow's runs",
-      "description": "Read a workflow's run history: each run's status, the video it made, or why it made none.\n\nFor: what a workflow made, including a run_workflow run.\nOther tools: the workflow's settings (get_workflow).\nCost: free.\nReturns: runs (id, status queued/running/success/skipped/failed/waiting_approval, reason, error, project_id, video_url, title, idea, link, item_id, posted), page, count.\nRelated: a success run has video_url; a skipped run has its reason (needs_input, not_enough_credits, nothing_new, waiting_for_approval).\nExample: {\"workflow_id\": 12}",
+      "title": "List an Autopilot's runs",
+      "description": "Read an Autopilot's run history: each run's status, the video it made, or why it made none.\n\nFor: what an Autopilot made, including a run_workflow run.\nOther tools: the Autopilot's settings (get_workflow).\nCost: free.\nReturns: runs (id, status queued/running/success/skipped/failed/waiting_approval, reason, error, project_id, video_url, title, idea, link, item_id, posted), page, count.\nRelated: a success run has video_url; a skipped run has its reason (needs_input, not_enough_credits, nothing_new, waiting_for_approval).\nExample: {\"workflow_id\": 12}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           },
           "page": {
             "type": "integer",
@@ -11128,7 +12110,7 @@
         ]
       },
       "annotations": {
-        "title": "List a workflow's runs",
+        "title": "List an Autopilot's runs",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -11137,14 +12119,14 @@
     },
     {
       "name": "add_workflow_input",
-      "title": "Give a workflow its next input",
-      "description": "Queue a link, idea or script for an 'input' workflow's next video.\n\nFor: something for a workflow to make (\"use this link tomorrow\"), including a workflow get_workflow shows in needs_input.\nOther tools: a workflow that finds its own ideas (change_workflow_next_video).\nCost: free to queue. When a due run was waiting for input it starts now (released: true) and spends credits like a Generate.\nReturns: workflow, item (id, kind, text), released, run_id. 409 already_used when that link was made before.\nRelated: list_workflow_runs reports a released run; otherwise the input waits for the next run.\nExample: {\"workflow_id\": 12, \"text\": \"https://www.youtube.com/watch?v=abc123\"}",
+      "title": "Give an Autopilot its next input",
+      "description": "Queue a link, idea or script for an 'input' Autopilot's next video.\n\nFor: something for an Autopilot to make (\"use this link tomorrow\"), including an Autopilot get_workflow shows in needs_input.\nOther tools: an Autopilot that finds its own ideas (change_workflow_next_video).\nCost: free to queue. When a due run was waiting for input it starts now (released: true) and spends credits like a Generate.\nReturns: workflow, item (id, kind, text), released, run_id. 409 already_used when that link was made before.\nRelated: list_workflow_runs reports a released run; otherwise the input waits for the next run.\nExample: {\"workflow_id\": 12, \"text\": \"https://www.youtube.com/watch?v=abc123\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           },
           "text": {
             "type": "string",
@@ -11428,7 +12410,7 @@
         ]
       },
       "annotations": {
-        "title": "Give a workflow its next input",
+        "title": "Give an Autopilot its next input",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
@@ -11438,13 +12420,13 @@
     {
       "name": "change_workflow_next_video",
       "title": "Swap or edit the next video",
-      "description": "Swap the next video of an 'ideas' or 'trending' workflow for another one, or set it in the user's words.\n\nFor: another idea, or the user's own, in place of the next idea get_workflow shows.\nOther tools: 'input' workflows (add_workflow_input).\nCost: 'another' on an ideas workflow is one small model call; nothing is generated.\nReturns: the workflow with its new next_video.\nRelated: next_video is the idea now queued.\nExample: {\"workflow_id\": 12, \"action\": \"another\"}",
+      "description": "Swap the next video of an 'ideas' or 'trending' Autopilot for another one, or set it in the user's words.\n\nFor: another idea, or the user's own, in place of the next idea get_workflow shows.\nOther tools: 'input' Autopilots (add_workflow_input).\nCost: 'another' on an ideas Autopilot is one small model call; nothing is generated.\nReturns: the Autopilot with its new next_video.\nRelated: next_video is the idea now queued.\nExample: {\"workflow_id\": 12, \"action\": \"another\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           },
           "action": {
             "type": "string",
@@ -11716,13 +12698,13 @@
     {
       "name": "decide_workflow_plan",
       "title": "Make or skip a waiting plan",
-      "description": "Answer an \"ask me first\" workflow whose plan waits (state waiting_approval): make it or skip it.\n\nFor: making or skipping the plan get_workflow shows in approval.\nOther tools: a workflow that posts by itself (nothing waits).\nCost: 'make' spends the plan's AI credits like a Generate, after a credit check; without confirmed=true it answers awaiting_confirmation. 'skip' is free.\nReturns: workflow, decision, run_id (make).\nRelated: list_workflow_runs reports the run: success (video_url, posted).\nExample: {\"workflow_id\": 12, \"decision\": \"make\", \"confirmed\": true}",
+      "description": "Answer an \"ask me first\" Autopilot whose plan waits (state waiting_approval): make it or skip it.\n\nFor: making or skipping the plan get_workflow shows in approval.\nOther tools: an Autopilot that posts by itself (nothing waits).\nCost: 'make' spends the plan's AI credits like a Generate, after a credit check; without confirmed=true it answers awaiting_confirmation. 'skip' is free.\nReturns: workflow, decision, run_id (make).\nRelated: list_workflow_runs reports the run: success (video_url, posted).\nExample: {\"workflow_id\": 12, \"decision\": \"make\", \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           },
           "decision": {
             "type": "string",
@@ -12039,14 +13021,14 @@
     },
     {
       "name": "list_workflow_drafts",
-      "title": "List a workflow's upcoming videos",
-      "description": "List one workflow's upcoming video drafts, each at its time, plus what it made in the last two days.\n\nFor: what a workflow will make next, and the drafts waiting for the user's OK.\nOther tools: every workflow at once (list_upcoming_videos).\nCost: free.\nReturns: auto_approve, rows (id, at, status draft|approved|needs_input|making|posted|made|skipped|failed, due, title, text, link, source, media_type, seconds).\nRelated: act_on_workflow_draft approves, skips, regenerates or edits one; set_workflow_auto_approve sets the default.\nExample: {\"workflow_id\": 12}",
+      "title": "List an Autopilot's upcoming videos",
+      "description": "List one Autopilot's upcoming video drafts, each at its time, plus what it made in the last two days.\n\nFor: what an Autopilot will make next, and the drafts waiting for the user's OK.\nOther tools: every Autopilot at once (list_upcoming_videos).\nCost: free.\nReturns: auto_approve, rows (id, at, status draft|approved|needs_input|making|posted|made|skipped|failed, due, title, text, link, source, media_type, seconds).\nRelated: act_on_workflow_draft approves, skips, regenerates or edits one; set_workflow_auto_approve sets the default.\nExample: {\"workflow_id\": 12}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           }
         },
         "required": [
@@ -12080,7 +13062,7 @@
         ]
       },
       "annotations": {
-        "title": "List a workflow's upcoming videos",
+        "title": "List an Autopilot's upcoming videos",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -12089,8 +13071,8 @@
     },
     {
       "name": "list_upcoming_videos",
-      "title": "List upcoming videos across workflows",
-      "description": "List the upcoming video drafts of all the user's workflows in time order (each row has workflow_id and workflow_name).\n\nFor: what is coming up this week across every workflow.\nOther tools: one workflow (list_workflow_drafts).\nCost: free.\nReturns: rows (as list_workflow_drafts, with workflow_id, workflow_name, auto_approve), drafts_ahead.\nRelated: approve_workflow_drafts approves rows from this list.\nExample: {}",
+      "title": "List upcoming videos across Autopilots",
+      "description": "List the upcoming video drafts of all the user's Autopilots in time order (each row has workflow_id and workflow_name).\n\nFor: what is coming up this week across every Autopilot.\nOther tools: one Autopilot (list_workflow_drafts).\nCost: free.\nReturns: rows (as list_workflow_drafts, with workflow_id, workflow_name, auto_approve), drafts_ahead.\nRelated: approve_workflow_drafts approves rows from this list.\nExample: {}",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -12122,7 +13104,7 @@
         ]
       },
       "annotations": {
-        "title": "List upcoming videos across workflows",
+        "title": "List upcoming videos across Autopilots",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -12132,13 +13114,13 @@
     {
       "name": "act_on_workflow_draft",
       "title": "Approve, skip, regenerate or edit a draft",
-      "description": "Act on one upcoming draft: approve it (made at its time), take the OK back, skip it, get another idea in its place (then undo or keep), bring an expired one back, or edit its words.\n\nFor: one upcoming video: approving, skipping or changing it.\nOther tools: approving many at once (approve_workflow_drafts).\nCost: approving is free now; the video spends credits like a Generate at its time (at once when its time already came: done.run_id). 'another' is one small model call.\nReturns: the workflow's rows and done (action, draft_id, run_id).\nRelated: list_workflow_drafts shows the result.\nExample: {\"workflow_id\": 12, \"draft_id\": \"a1b2c3d4e5f6\", \"action\": \"approve\"}",
+      "description": "Act on one upcoming draft: approve it (made at its time), take the OK back, skip it, get another idea in its place (then undo or keep), bring an expired one back, or edit its words.\n\nFor: one upcoming video: approving, skipping or changing it.\nOther tools: approving many at once (approve_workflow_drafts).\nCost: approving is free now; the video spends credits like a Generate at its time (at once when its time already came: done.run_id). 'another' is one small model call.\nReturns: the Autopilot's rows and done (action, draft_id, run_id).\nRelated: list_workflow_drafts shows the result.\nExample: {\"workflow_id\": 12, \"draft_id\": \"a1b2c3d4e5f6\", \"action\": \"approve\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           },
           "draft_id": {
             "type": "string",
@@ -12206,12 +13188,29 @@
     {
       "name": "approve_workflow_drafts",
       "title": "Approve many drafts",
-      "description": "Approve several upcoming drafts at once (the \"Approve all\" of the Workflows home).\n\nFor: approving the week's videos together.\nOther tools: one draft (act_on_workflow_draft).\nCost: free now; each video spends credits like a Generate at its time.\nReturns: rows (all workflows) and done (approved, run_ids).\nRelated: list_upcoming_videos shows the result.\nExample: {\"items\": [{\"workflow_id\": 12, \"draft_id\": \"a1b2c3d4e5f6\"}]}",
+      "description": "Approve several upcoming drafts at once (the \"Approve all\" of the Autopilots home).\n\nFor: approving the week's videos together.\nOther tools: one draft (act_on_workflow_draft).\nCost: free now; each video spends credits like a Generate at its time.\nReturns: rows (all Autopilots) and done (approved, run_ids, not_found: the items that are no upcoming draft).\nRelated: list_upcoming_videos shows the result.\nExample: {\"items\": [{\"workflow_id\": 12, \"draft_id\": \"a1b2c3d4e5f6\"}]}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "items": {
-            "type": "string",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "workflow_id": {
+                  "type": "integer",
+                  "description": "The draft's Autopilot."
+                },
+                "draft_id": {
+                  "type": "string",
+                  "description": "The draft's id."
+                }
+              },
+              "required": [
+                "workflow_id",
+                "draft_id"
+              ]
+            },
             "description": "The drafts to approve: [{workflow_id, draft_id}] from list_upcoming_videos."
           }
         },
@@ -12255,14 +13254,14 @@
     },
     {
       "name": "set_workflow_auto_approve",
-      "title": "Auto-approve a workflow's drafts",
-      "description": "Turn a workflow's \"Auto-approve drafts\" on or off (it is the delivery mode: off = \"ask me first\").\n\nFor: whether a workflow's drafts are made without each one's OK, or each waits for it.\nOther tools: changing where videos are posted (update_workflow settings.delivery.platforms).\nCost: free. Turned on over a draft whose time came, that video starts now (done.run_id) and spends credits. Turning it on without confirmed=true answers awaiting_confirmation and changes nothing.\nReturns: the workflow's rows, auto_approve and done.\nRelated: list_workflow_drafts shows the drafts.\nExample: {\"workflow_id\": 12, \"on\": true, \"confirmed\": true}",
+      "title": "Auto-approve an Autopilot's drafts",
+      "description": "Turn an Autopilot's \"Auto-approve drafts\" on or off (it is the delivery mode: off = \"ask me first\").\n\nFor: whether an Autopilot's drafts are made without each one's OK, or each waits for it.\nOther tools: changing where videos are posted (update_workflow settings.delivery.platforms).\nCost: free. Turned on over a draft whose time came, that video starts now (done.run_id) and spends credits. Turning it on without confirmed=true answers awaiting_confirmation and changes nothing.\nReturns: the Autopilot's rows, auto_approve and done.\nRelated: list_workflow_drafts shows the drafts.\nExample: {\"workflow_id\": 12, \"on\": true, \"confirmed\": true}",
       "inputSchema": {
         "type": "object",
         "properties": {
           "workflow_id": {
             "type": "integer",
-            "description": "The workflow's id (integer) from list_workflows or create_workflow."
+            "description": "The Autopilot's id (integer) from list_workflows or create_workflow."
           },
           "on": {
             "type": "boolean",
@@ -12333,7 +13332,7 @@
         ]
       },
       "annotations": {
-        "title": "Auto-approve a workflow's drafts",
+        "title": "Auto-approve an Autopilot's drafts",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
@@ -12343,7 +13342,7 @@
     {
       "name": "plan_videos",
       "title": "Plan a week of videos from trends",
-      "description": "Plan a week of videos from one ask: a workflow that researches trends every week and writes that week's drafts.\n\nFor: a week of planned videos and video ideas from what is trending now (\"plan my TikToks\", \"a week of posts for my shop\", \"video ideas for my fitness niche\").\nOther tools: one video (create_video), or a workflow with fixed niches (create_workflow).\nCost: writing the plan is free (one model call a week). Each video spends credits only when it is made (approved, or auto-approved), after a credit check.\nReturns: the workflow (source planned, planning while this week's drafts are written).\nRelated: list_workflow_drafts shows the drafts after a few seconds; act_on_workflow_draft / approve_workflow_drafts approve them.\nExample: {\"ask\": \"TikToks for my coffee shop, 3 a week\", \"timezone\": \"Europe/Berlin\"}",
+      "description": "Plan a week of videos from one ask: an Autopilot that researches trends every week and writes that week's drafts.\n\nFor: a week of planned videos and video ideas from what is trending now (\"plan my TikToks\", \"a week of posts for my shop\", \"video ideas for my fitness niche\").\nOther tools: one video (create_video), or an Autopilot with fixed niches (create_workflow).\nCost: writing the plan is free (one model call a week). Each video spends credits only when it is made (approved, or auto-approved), after a credit check.\nReturns: the Autopilot (source planned, planning while this week's drafts are written).\nRelated: list_workflow_drafts shows the drafts after a few seconds; act_on_workflow_draft / approve_workflow_drafts approve them.\nExample: {\"ask\": \"TikToks for my coffee shop, 3 a week\", \"timezone\": \"Europe/Berlin\"}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -12356,8 +13355,20 @@
             "description": "Videos a week (1-7). Leave out to read it from ask (default 3)."
           },
           "days": {
-            "type": "string",
-            "description": "Days the videos go out, e.g. ['MON','WED','FRI']. Leave out to follow per_week."
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "MON",
+                "TUE",
+                "WED",
+                "THU",
+                "FRI",
+                "SAT",
+                "SUN"
+              ]
+            },
+            "description": "Days the videos go out, One of: 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'., e.g. ['MON','WED','FRI']. Leave out to follow per_week."
           },
           "time": {
             "type": "string",
@@ -12368,8 +13379,26 @@
             "description": "The user's IANA timezone, e.g. 'Europe/Berlin'."
           },
           "delivery": {
-            "type": "string",
-            "description": "{mode: approve|publish|library, platforms: [...]}: approve (default) waits for the user's OK on each draft."
+            "type": "object",
+            "description": "{mode: approve|publish|library, platforms: [...]}: approve (default) waits for the user's OK on each draft.",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "publish",
+                  "approve",
+                  "library"
+                ],
+                "description": "'approve' (the default), 'publish' or 'library'."
+              },
+              "platforms": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "publish / approve: the connected accounts to post to (list_social_accounts), e.g. ['instagram']."
+              }
+            }
           },
           "name": {
             "type": "string",
@@ -12628,7 +13657,268 @@
         "idempotentHint": false,
         "openWorldHint": true
       }
+    },
+    {
+      "name": "send_feedback",
+      "title": "Send feedback to the Zebracat team",
+      "description": "Send the user's feedback, problem report, idea or question to the Zebracat team, with their account and the video it is about attached.\n\nFor: \"tell Zebracat this is broken\", \"send them this idea\", \"report this video\", \"I want to talk to a person\".\nOther tools: a refund or a failed video's credits (get_video shows them); the account's balance (get_balance).\nCost: free. It makes nothing and spends no credits.\nReturns: received, reference (the user can quote it to support), kind, project {project_id, video_id, title, editor_url} when one was named, and message (a confirmation that carries the reference).\nRelated: list_videos finds the project_id of the video it is about.\nExample: {\"message\": \"The voice-over stops halfway through my video.\", \"kind\": \"bug\", \"project_id\": 1123277}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "What the user wants the team to know, in their own words (up to 4000 characters). Pass their text as they wrote it; add facts they gave (what they asked for, what happened)."
+          },
+          "kind": {
+            "type": "string",
+            "default": "other",
+            "description": "What the message is. One of: 'bug', 'idea', 'praise', 'question', 'other'. bug: something went wrong; idea: a feature or change they want; praise: something they liked; question: something they want a person to answer.",
+            "enum": [
+              "bug",
+              "idea",
+              "praise",
+              "question",
+              "other"
+            ]
+          },
+          "project_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The video the message is about, when there is one: its project_id or video_id (from list_videos or a video's editor_url). It must be the user's own video."
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "received": {
+            "type": "boolean"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "project": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "project_id": {
+                "type": "integer"
+              },
+              "video_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The video's string id; accepted wherever project_id is."
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "editor_url": {
+                "type": "string"
+              }
+            }
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "received",
+          "reference",
+          "kind",
+          "message"
+        ]
+      },
+      "annotations": {
+        "title": "Send feedback to the Zebracat team",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rate_video",
+      "title": "Rate a video",
+      "description": "Save the user's answer to \"How would you rate this video?\" (1-10) for their finished video.\n\nFor: the rating question a ready video's answer asks, or the user rating a video.\nOther tools: a problem or an idea for the team (send_feedback).\nCost: free.\nReturns: saved (false when it was already rated), project_id, rating, message.\nRelated: get_video asks for it once the video is ready.\nExample: {\"project_id\": 1123277, \"rating\": 8}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The finished video the user rates: its project_id or video_id (from get_video)."
+          },
+          "rating": {
+            "type": "integer",
+            "description": "The user's answer, a whole number from 1 (not good) to 10 (excellent).",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "note": {
+            "type": "string",
+            "description": "What the user added about it, in their words, when they did (up to 500 characters)."
+          }
+        },
+        "required": [
+          "project_id",
+          "rating"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          },
+          "project_id": {
+            "type": "integer"
+          },
+          "rating": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "saved",
+          "project_id",
+          "rating",
+          "message"
+        ]
+      },
+      "annotations": {
+        "title": "Rate a video",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "buy_credits",
+      "title": "Get the link for more credits",
+      "description": "Get the Zebracat page where the user adds credits: the plans, the credit packs (Unlimited, Enterprise and AppSumo accounts), or the API balance top-up, picked for the account.\n\nFor: \"I'm out of credits\", \"buy more credits\", \"upgrade my plan\", \"how do I top up?\".\nOther tools: the balance itself (get_balance); a video's price (quote_video).\nCost: free. It only reads the account: it opens no checkout and charges nothing.\nReturns: url (a Zebracat Studio page), page (credit_packs, plans or api_balance), reason, plan_name, ai_credits_remaining, videos_remaining, api_dollar_balance, recommended_pack {name, credits, price_usd, valid_for_days} and packs (credit_packs only), recommended_plan {name, videos_per_month, ai_credits_per_month, url} (an account with no paid plan; its url opens that plan's checkout), charged (always false), note.\nRelated: get_balance shows the credits left; quote_video prices a plan.\nExample: {\"want\": \"auto\", \"credits_needed\": 40}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "want": {
+            "type": "string",
+            "default": "auto",
+            "description": "What the user wants to add. One of: 'auto', 'credits', 'plan'. credits: more AI credits; plan: a bigger plan (more videos each month, longer videos, more features); auto: the page for what the account is short of.",
+            "enum": [
+              "auto",
+              "credits",
+              "plan"
+            ]
+          },
+          "credits_needed": {
+            "type": "number",
+            "minimum": 0,
+            "description": "How many AI credits the user is short of, when known (quote_video's credits minus get_balance's ai_credits.remaining). The answer then names the smallest pack that covers it."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string",
+            "enum": [
+              "credit_packs",
+              "plans",
+              "api_balance"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "plan_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ai_credits_remaining": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "videos_remaining": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "api_dollar_balance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recommended_pack": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "recommended_plan": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "packs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "charged": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "page",
+          "reason",
+          "packs",
+          "charged",
+          "note"
+        ]
+      },
+      "annotations": {
+        "title": "Get the link for more credits",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     }
   ],
-  "version": "2026.12.10.1"
+  "version": "2026.12.28.2"
 }
