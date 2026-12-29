@@ -2,7 +2,7 @@
 
 The repo ships *ten* skills you can install:
 
-- **`zebracat-video`** — the flagship producer: idea / script / URL / reference video → finished video (also motion graphics, 3D, music, trending ideas, posting)
+- **`zebracat-video`** — the flagship producer: idea / script / URL / reference video → finished video (also motion graphics, music, trending ideas, posting)
 - **`zebracat-avatar`** — set up a person or character to reuse in AI videos, with a voice and new looks
 - **`zebracat-voice`** — browse and preview voices in 170+ languages, or clone one; pick a tone
 - **`zebracat-brand`** — set up and reuse a brand kit (name, logo, colors, fonts, tone)

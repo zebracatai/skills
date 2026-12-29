@@ -4,7 +4,7 @@
 
 The Zebracat Skills. Ten independent, self-contained skills for AI video generation:
 
-- **zebracat-video** — idea / script / URL / reference video → finished video (also motion graphics, 3D, music, ideas from trending videos, posting). The flagship producer. Consumes characters from zebracat-avatar and voices from zebracat-voice.
+- **zebracat-video** — idea / script / URL / reference video → finished video (also motion graphics, music, ideas from trending videos, posting). The flagship producer. Consumes characters from zebracat-avatar and voices from zebracat-voice.
 - **zebracat-avatar** — set up a person or character to reuse: they appear in AI videos, cast from their picture and speaking with lip-sync. Output (an `AVATAR-<NAME>.md` state file) is reused by zebracat-video.
 - **zebracat-voice** — browse, preview, and clone voices; pick a tone. Output (a `voice_id`) is reused by zebracat-video and zebracat-avatar.
 - **zebracat-brand** — set up and manage a reusable brand kit (name, logo, colors, fonts, tone). Reused by zebracat-video so videos come out on-brand.
