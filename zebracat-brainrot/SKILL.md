@@ -11,7 +11,7 @@ description: |
   into shorts (zebracat-repurpose), translating a short (zebracat-translate).
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.4.3"
+  version: "1.4.4"
   homepage: https://zebracat.ai
   argument-hint: "[topic] [--format subway|minecraft|italian|general]"
   openclaw:
@@ -52,7 +52,7 @@ Detect the user's language; reply in it. Write captions/voice-over in the video 
 
 Same ladder as the suite — full version: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
-1. **CLI (API key)** → 2. **REST (API key)** → 3. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix) → 4. **CLI (saved API key)** → 5. tell the user how to connect.
+1. **CLI (API key)** → 2. **REST (API key)** → 3. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix) → 4. **CLI (signed in)**: no key, no MCP, `zebracat auth status` answers `"authenticated": true` (signed in with `zebracat login`) → 5. **Neither**: tell the user once how to connect: the MCP server (`https://mcp.zebracat.ai/mcp`), or the CLI with `zebracat login` (their Zebracat account, in the browser) or an API key.
 
 > **Hard rule:** `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP OAuth.
 

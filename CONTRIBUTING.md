@@ -55,7 +55,7 @@ There is **no root `SKILL.md`** and **no root `references/`**. Edit references i
 ## The rules that keep skills good
 
 1. **The 300-line rule.** Each `SKILL.md` stays under ~300 lines — it's injected into every prompt turn. Decision logic stays in `SKILL.md`; procedures, tables, and examples move to `references/`. The test: if removing a section would NOT break the agent's ability to decide what to do next, it belongs in `references/`.
-2. **One transport, picked silently.** Every skill follows the transport ladder in [CLAUDE.md](./CLAUDE.md): `ZEBRACAT_API_KEY` set ⇒ CLI/REST; unset ⇒ MCP. Never narrate the choice. Show MCP and CLI side by side in operation blocks.
+2. **One transport, picked silently.** Every skill follows the transport ladder in [CLAUDE.md](./CLAUDE.md): `ZEBRACAT_API_KEY` set ⇒ CLI/REST; unset ⇒ MCP, then a CLI signed in with `zebracat login`. Never narrate the choice. Show MCP and CLI side by side in operation blocks.
 3. **Producer voice, not form-filling.** User-facing output reads like a creative collaborator: ask one or two questions at a time, infer from context, no IDs or raw payloads in chat.
 4. **Language awareness.** Detect and reply in the user's language; keep technical args (`video_type`, `aspect_ratio`, style/voice ids, mood enums) in English.
 5. **Keep the brand voice.** Purple-and-zebra, crisp and professional. The only emoji is the announcement line (`🦓 **Using: …**`). No emoji spam.

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-12-30
+
+Every skill sends people to `zebracat login` (their Zebracat account, in the browser) as well as to an API key.
+
+### Fixed
+
+- `zebracat auth status` exits 0 when nobody is signed in, so the skills took a signed-out CLI for a working one. They now read `"authenticated": true` in its answer.
+- `zebracat-brainrot`, `zebracat-brand`, `zebracat-voice` and `zebracat-swap` named only a saved API key for the CLI.
+
+### Added
+
+- `zebracat-media`, `zebracat-repurpose` and `zebracat-workflows` use the CLI signed in with your account when there is no key and no MCP server.
+- README and INSTALL: one "Sign in" section with the ways in and what each spends.
+- INSTALL_FOR_AGENTS and CLAUDE.md: the user runs `zebracat login` in their own terminal.
+- `scripts/check_skills.py` fails a skill that does not name `zebracat login`.
+
 ## [1.4.3] - 2026-12-29
 
 The skills say what the service does today.

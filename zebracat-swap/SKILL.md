@@ -13,7 +13,7 @@ description: |
   (zebracat-voice).
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.4.3"
+  version: "1.4.4"
   homepage: https://zebracat.ai
   argument-hint: "[video url] [character picture]"
   openclaw:
@@ -53,7 +53,8 @@ You get back who is in the clip and the price. Nothing is swapped or charged bef
 3. **Refusals are final.** Public figures, minors and explicit content are refused (`refused`): say so and stop. Do
    not retry with another crop or wording.
 4. One transport, picked silently: `ZEBRACAT_API_KEY` set ⇒ the CLI (or REST without it); no key ⇒ MCP
-   when the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix); else a CLI with a saved key. Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
+   when the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix); else a CLI signed in with
+   `zebracat login` (`zebracat auth status` answers `"authenticated": true`); else tell the user once how to connect: the MCP server (`https://mcp.zebracat.ai/mcp`), or the CLI with `zebracat login` (their Zebracat account, in the browser) or an API key. Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 
 ## Steps
 

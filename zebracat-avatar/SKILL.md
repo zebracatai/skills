@@ -12,7 +12,7 @@ description: |
   existing clip (zebracat-swap), translating (zebracat-translate).
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.4.3"
+  version: "1.4.4"
   homepage: https://zebracat.ai
   argument-hint: "[name or description]"
   openclaw:
@@ -75,8 +75,9 @@ Same ladder as the rest of the suite — full version: https://github.com/zebrac
 1. **CLI (API key)** — `ZEBRACAT_API_KEY` set + CLI works.
 2. **REST (API key)** — key set, no CLI.
 3. **MCP (OAuth)** — no key + the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix). **Preferred for end users.**
-4. **CLI (signed in)** — no env key, no MCP, `zebracat auth status` exits 0 (signed in with `zebracat login`).
-5. **Neither** → tell the user once how to connect MCP or the CLI.
+4. **CLI (signed in)** — no env key, no MCP, `zebracat auth status` answers `"authenticated": true` (signed in with `zebracat login`).
+5. **Neither** → tell the user once how to connect: the MCP server (`https://mcp.zebracat.ai/mcp`), or the CLI with
+   `zebracat login` (their Zebracat account, in the browser) or an API key.
 
 > **Hard rule:** `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP OAuth.
 

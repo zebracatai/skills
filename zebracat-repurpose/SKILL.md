@@ -15,7 +15,7 @@ description: |
   (zebracat-media), videos on a schedule (zebracat-workflows).
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.4.3"
+  version: "1.4.4"
   homepage: https://zebracat.ai
   argument-hint: "[video link and what to do with it]"
   openclaw:
@@ -75,8 +75,12 @@ Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
    the REST calls below with the key (`X-API-KEY` header). An API key pays dollars on any plan.
 2. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named
    `create_video` from the Zebracat server, under any prefix). Spends the plan's AI credits.
-3. **Neither**: tell the user once how to connect MCP (`https://mcp.zebracat.ai/mcp`) or make a
-   key at https://studio.zebracat.ai/developers.
+3. **CLI (signed in)**: no key, no MCP, `zebracat auth status` answers `"authenticated": true` (signed in
+   with `zebracat login`). Use the `zebracat media` commands (`zebracat media --help`; `--dry-run` shows the price, `--yes`
+   makes it).
+4. **Neither**: tell the user once how to connect: the MCP server (`https://mcp.zebracat.ai/mcp`),
+   the CLI with `zebracat login` (their Zebracat account, in the browser), or an API key from
+   https://studio.zebracat.ai/developers.
 
 ## The tools
 

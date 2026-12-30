@@ -31,10 +31,10 @@ Works with Claude Code, Claude.ai, Cursor, Codex, Gemini CLI, OpenClaw and other
 |--------|---------|---------|
 | **Claude Code** | `claude plugin marketplace add zebracatai/skills && claude plugin install zebracat@zebracat` | Run `/mcp` once and sign in to Zebracat |
 | **Claude.ai, Claude Desktop** | Customize → Connectors → Add custom connector: `https://mcp.zebracat.ai/mcp`. Optional: upload a skill zip from the [latest release](https://github.com/zebracatai/skills/releases/latest) in Claude's Skills settings | In the connector |
-| **Cursor** | `npx skills add zebracatai/skills -a cursor` | Add the MCP server ([one click](#cursor-the-mcp-server-in-one-click)), or set `ZEBRACAT_API_KEY` |
-| **Codex** | `npx skills add zebracatai/skills -a codex` | Add the MCP server `https://mcp.zebracat.ai/mcp`, or set `ZEBRACAT_API_KEY` |
+| **Cursor** | `npx skills add zebracatai/skills -a cursor` | Add the MCP server ([one click](#cursor-the-mcp-server-in-one-click)), or the CLI with `zebracat login`, or set `ZEBRACAT_API_KEY` |
+| **Codex** | `npx skills add zebracatai/skills -a codex` | Add the MCP server `https://mcp.zebracat.ai/mcp`, or the CLI with `zebracat login`, or set `ZEBRACAT_API_KEY` |
 | **Gemini CLI** | `gemini extensions install https://github.com/zebracatai/skills` (the MCP server), then `npx skills add zebracatai/skills -a gemini-cli` (the skills) | The first Zebracat call opens your browser |
-| **OpenClaw** | `npx skills add zebracatai/skills -a openclaw` | Add the MCP server, or set `ZEBRACAT_API_KEY` |
+| **OpenClaw** | `npx skills add zebracatai/skills -a openclaw` | Add the MCP server, or the CLI with `zebracat login`, or set `ZEBRACAT_API_KEY` |
 | **ChatGPT** | The [Zebracat app for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b0861a8721c8191b8894f489ac1f6a7?open_in_app). Skills do not apply there; the app has the same tools | In the app |
 | **Any other agent** | Paste: `Read https://raw.githubusercontent.com/zebracatai/skills/main/INSTALL_FOR_AGENTS.md and follow it.` | The agent asks you |
 
@@ -65,9 +65,10 @@ Only using the terminal? The CLI ships its own skill: `zebracat-cli` in [zebraca
 ## First run
 
 - **With the MCP server:** nothing to set up. The first Zebracat call opens your browser to sign in.
+- **With the CLI:** `curl -fsSL https://cli.zebracat.ai | bash`, then `zebracat login` opens your browser to sign in with your Zebracat account.
 - **With an API key:** make one at [studio.zebracat.ai/developers](https://studio.zebracat.ai/developers), then `export ZEBRACAT_API_KEY=sk-…`. Check it with `zebracat auth status` (CLI: `curl -fsSL https://cli.zebracat.ai | bash`) or `curl -sS https://api.zebracat.ai/api/v1/public/account -H "X-API-KEY: $ZEBRACAT_API_KEY"`.
 
-If both are there, the key wins (pay-as-you-go). To use your plan's credits through MCP, leave `ZEBRACAT_API_KEY` unset.
+If a key is there too, the key wins (pay-as-you-go). To use your plan's credits, leave `ZEBRACAT_API_KEY` unset.
 
 Then try one of these. Each shows you the plan or the price first; nothing is spent before your yes.
 
@@ -207,16 +208,17 @@ Idea / script / URL / audio        Reusable state              Finished video
 
 Skills share plain-text state at the workspace root: `AVATAR-<NAME>.md` (written by zebracat-avatar, read by zebracat-video) and an append-only `zebracat-video-log.jsonl` (one line per finished video).
 
-## Authentication — two ways to reach Zebracat
+## Sign in
 
-The skills auto-detect a transport. Detailed ladder in [CLAUDE.md](./CLAUDE.md).
+Sign in with your Zebracat account (MCP, or the CLI's `zebracat login`: spends your plan's credits), or use an API key (spends API dollars). The skills never ask for a password or a key in the chat. They pick the way in from what is there; the full order is in [CLAUDE.md](./CLAUDE.md).
 
 | Priority | Mode | Trigger | Billing | Best for |
 |----------|------|---------|---------|----------|
 | 1 | **CLI / REST (API key)** | `ZEBRACAT_API_KEY` is set | Pay-as-you-go | Agents, CI, scripts |
 | 2 | **MCP (OAuth)** | MCP tools visible AND no API key | Your Zebracat plan credits | Users on a Zebracat plan |
+| 3 | **CLI (signed in)** | No API key, no MCP, `zebracat login` done | Your Zebracat plan credits | Terminal users on a Zebracat plan |
 
-**The rule:** if `ZEBRACAT_API_KEY` is set, the skills use the CLI (or REST) with it. Otherwise they use MCP via OAuth — no key handling, bills your plan credits.
+**The rule:** if `ZEBRACAT_API_KEY` is set, the skills use the CLI (or REST) with it. Otherwise they use MCP via OAuth, then the CLI signed in with your account; both bill your plan credits.
 
 - **MCP (zero-setup if on a plan):** connect `https://mcp.zebracat.ai/mcp` to your agent. First call triggers OAuth in your browser.
 - **API key (pay-as-you-go):** make a key at [studio.zebracat.ai/developers](https://studio.zebracat.ai/developers), then `export ZEBRACAT_API_KEY=sk-…`.
@@ -239,7 +241,7 @@ The skills auto-detect a transport. Detailed ladder in [CLAUDE.md](./CLAUDE.md).
 
 ## Requirements
 
-- A Zebracat account — sign in via MCP (OAuth) or use an API key for the CLI / REST path.
+- A Zebracat account — sign in via MCP (OAuth) or the CLI (`zebracat login`), or use an API key for the CLI / REST path.
 - An AI agent that supports skills (Claude Code, Claude.ai, Cursor, Codex, Gemini CLI, OpenClaw, or similar).
 - No runtime dependencies. No packages. No build step.
 

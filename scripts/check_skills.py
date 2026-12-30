@@ -186,6 +186,8 @@ def check(root):
                 add(rel, tools[0], f"allowed-tools lacks {prefix}")
         if not any(line.startswith("#") and "try this first" in line.lower() for line in text.split("\n")):
             add(rel, 1, "no 'Try this first' heading")
+        if "`zebracat login`" not in text:
+            add(rel, 1, "does not send people to `zebracat login` (an API key is not the only way in)")
 
     files = ["CLAUDE.md"] if os.path.isfile(os.path.join(root, "CLAUDE.md")) else []
     for folder in folders:
@@ -202,6 +204,8 @@ def check(root):
                 for word in BANNED:
                     if word.lower() in low:
                         add(rel, lineno, f"banned words '{word}'")
+                if "auth status` exits 0" in line:
+                    add(rel, lineno, "`zebracat auth status` exits 0 signed out too: read \"authenticated\" in its answer")
                 if in_skill and "](../" in line:
                     add(rel, lineno, "link leaves the skill folder (a single-skill install does not have it)")
                 if in_skill and "update-check.sh" in line:

@@ -132,7 +132,7 @@ Type the skill's command in Claude Code, or just ask ("make a 30-second video ab
 
 These work with every install option above. A plugin install (Option 4 for Claude Code, or Option 5) also lists them under the plugin's name, as `/zebracat:zebracat-video` and so on; both forms run the same skill.
 
-## Auth — two ways to reach Zebracat
+## Sign in
 
 The skills auto-detect a transport at runtime. The full ladder lives in [CLAUDE.md](./CLAUDE.md); the short version:
 
@@ -140,8 +140,9 @@ The skills auto-detect a transport at runtime. The full ladder lives in [CLAUDE.
 |----------|------|---------|---------|
 | 1 | **CLI / REST (API key)** | `ZEBRACAT_API_KEY` is set | Pay-as-you-go |
 | 2 | **MCP (OAuth)** | MCP tools visible AND no API key | Zebracat plan credits |
+| 3 | **CLI (signed in)** | No API key, no MCP, `zebracat login` done | Zebracat plan credits |
 
-**The rule:** if `ZEBRACAT_API_KEY` is set, the skills use the CLI (or REST) with it. Otherwise they prefer MCP via OAuth.
+**The rule:** if `ZEBRACAT_API_KEY` is set, the skills use the CLI (or REST) with it. Otherwise they prefer MCP via OAuth, then the CLI signed in with your Zebracat account.
 
 ### MCP (zero-setup if you're on a Zebracat plan)
 
@@ -168,6 +169,16 @@ OpenClaw — add to `~/.openclaw/openclaw.json`:
 
 The first call triggers an OAuth consent flow in your browser.
 
+### CLI with your Zebracat account (plan credits)
+
+```bash
+curl -fsSL https://cli.zebracat.ai | bash
+zebracat login          # opens your browser; press Allow
+zebracat auth status    # "authenticated": true
+```
+
+On SSH, `zebracat login` prints a link to open on any device and asks for the code it shows.
+
 ### API key (pay-as-you-go, recommended for agents/CI)
 
 Make a key at [studio.zebracat.ai/developers](https://studio.zebracat.ai/developers), then:
@@ -178,10 +189,10 @@ export ZEBRACAT_API_KEY=sk-your-key-here
 
 Ephemeral (current shell only). To persist, add the `export` line to your shell profile (`~/.zshrc`, `~/.bashrc`, or equivalent). If `ZEBRACAT_API_KEY` is set, the skills use the CLI (or REST). This is the most predictable setup for agent workflows.
 
-Install the `zebracat` CLI with `curl -fsSL https://cli.zebracat.ai | bash` (the same script: `https://raw.githubusercontent.com/zebracatai/zebracat-cli/main/install.sh`). Sign in with your Zebracat account (`zebracat login`, spends plan credits), or use an API key from `ZEBRACAT_API_KEY`. The CLI pattern is `zebracat <noun> <verb>`; output is JSON on stdout (`--human` for tables). Verify with `zebracat auth status`.
+Install the `zebracat` CLI with `curl -fsSL https://cli.zebracat.ai | bash` (the same script: `https://raw.githubusercontent.com/zebracatai/zebracat-cli/main/install.sh`). It reads the key from `ZEBRACAT_API_KEY`. The CLI pattern is `zebracat <noun> <verb>`; output is JSON on stdout (`--human` for tables). Verify with `zebracat auth status`.
 
 ## First Run
 
 Paste this to your agent — it finds the right paths automatically:
 
-> Install the Zebracat Skills: run `npx skills add zebracatai/skills` (or clone https://github.com/zebracatai/skills.git into your skills directory — find it with your config, or ask if unsure). Then connect the Zebracat MCP server at https://mcp.zebracat.ai/mcp, or if you have a Zebracat API key, `export ZEBRACAT_API_KEY=sk-…`. Then use zebracat-video to make a 30-second vertical video about [topic] — ask me anything first.
+> Install the Zebracat Skills: run `npx skills add zebracatai/skills` (or clone https://github.com/zebracatai/skills.git into your skills directory — find it with your config, or ask if unsure). Then connect the Zebracat MCP server at https://mcp.zebracat.ai/mcp, or install the Zebracat CLI and let me run `zebracat login`, or if I have a Zebracat API key, `export ZEBRACAT_API_KEY=sk-…`. Then use zebracat-video to make a 30-second vertical video about [topic] — ask me anything first.
