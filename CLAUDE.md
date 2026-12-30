@@ -132,7 +132,7 @@ If the Zebracat MCP tools are available (a tool named `create_video` from the Ze
 
 ### 2. CLI — the `zebracat` binary
 
-If the `zebracat` binary is installed (`zebracat auth status` exits 0), use it. Auth is the user's Zebracat account (`zebracat login`, in the browser; spends plan credits) or an API key (pay-as-you-go): the `ZEBRACAT_API_KEY` env var, or a key saved with `zebracat auth login --with-api-key`.
+If the `zebracat` binary is installed and `zebracat auth status` answers `"authenticated": true`, use it (the command exits 0 either way, so read the answer). Auth is the user's Zebracat account (`zebracat login`, in the browser; spends plan credits) or an API key (pay-as-you-go): the `ZEBRACAT_API_KEY` env var, or a key saved with `zebracat login --with-api-key`. The user runs `zebracat login` in their own terminal: without a terminal it waits for an API key on stdin and never opens the browser. On SSH it prints a link and asks for the code the page shows. Never ask for a password or a key in the chat.
 
 - Pattern: `zebracat <noun> <verb>` — e.g. `zebracat video create`, `zebracat voice list`.
 - Output: JSON on stdout (add `--human` for tables). Add `--wait` on creation commands to block until completion.
@@ -153,8 +153,8 @@ Detection order, in full:
 1. **CLI (API key)** — `ZEBRACAT_API_KEY` is set AND `zebracat` CLI works → CLI with the key (pay-as-you-go). The API key is an explicit signal the user wants direct/billed access; it short-circuits MCP.
 2. **REST (API key)** — `ZEBRACAT_API_KEY` is set AND no CLI → direct REST with `X-API-KEY`.
 3. **MCP (OAuth)** — no `ZEBRACAT_API_KEY` AND the Zebracat MCP tools are available (a tool named `create_video` from the Zebracat server, under any prefix) → MCP, plan credits. **This is the preferred end-user path.**
-4. **CLI (signed in)** — no `ZEBRACAT_API_KEY` AND no MCP AND `zebracat auth status` exits 0 (signed in with `zebracat login`) → CLI, plan credits (a saved API key is pay-as-you-go).
-5. **Neither** — tell the user once: *"To use this skill, connect the Zebracat MCP server (`https://mcp.zebracat.ai/mcp`) or install the Zebracat CLI (`curl -fsSL https://cli.zebracat.ai | bash`), then run `zebracat login` to sign in with your Zebracat account."*
+4. **CLI (signed in)** — no `ZEBRACAT_API_KEY` AND no MCP AND `zebracat auth status` answers `"authenticated": true` (signed in with `zebracat login`) → CLI, plan credits (a saved API key is pay-as-you-go).
+5. **Neither** — tell the user once: *"To use this skill, connect the Zebracat MCP server (`https://mcp.zebracat.ai/mcp`) or install the Zebracat CLI (`curl -fsSL https://cli.zebracat.ai | bash`), then run `zebracat login` to sign in with your Zebracat account (spends plan credits) or set `ZEBRACAT_API_KEY` (spends API dollars)."*
 
 **Never cross transports mid-session.** Read only the column for your detected transport in each SKILL.md's operation blocks. If something isn't exposed in your transport, tell the user — don't silently switch.
 

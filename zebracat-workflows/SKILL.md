@@ -14,7 +14,7 @@ description: |
   into clips (zebracat-repurpose), posting one finished video (zebracat-video).
 allowed-tools: Bash, WebFetch, Read, Write, mcp__zebracat__*, mcp__plugin_zebracat_zebracat__*, mcp__claude_ai_Zebracat__*
 metadata:
-  version: "1.4.3"
+  version: "1.4.4"
   homepage: https://zebracat.ai
   argument-hint: "[what to post, and how often]"
   openclaw:
@@ -74,8 +74,11 @@ Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
    REST calls below with the key (`X-API-KEY` header).
 2. **MCP (OAuth, preferred)**: no key and the Zebracat MCP tools are available (a tool named
    `create_video` from the Zebracat server, under any prefix).
-3. **Neither**: tell the user once how to connect MCP (`https://mcp.zebracat.ai/mcp`) or make a
-   key at https://studio.zebracat.ai/developers.
+3. **CLI (signed in)**: no key, no MCP, `zebracat auth status` answers `"authenticated": true` (signed in
+   with `zebracat login`). Use the `zebracat workflow` commands (`zebracat workflow --help`; `--yes` only after the user's yes).
+4. **Neither**: tell the user once how to connect: the MCP server (`https://mcp.zebracat.ai/mcp`),
+   the CLI with `zebracat login` (their Zebracat account, in the browser), or an API key from
+   https://studio.zebracat.ai/developers.
 
 > **Hard rule:** `ZEBRACAT_API_KEY` set ⇒ REST. Unset ⇒ MCP OAuth. Workflows are part of paid
 > plans; where they are not open yet the calls answer `503` `unavailable`: say so and stop.

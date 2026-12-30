@@ -75,10 +75,10 @@ The skills reach Zebracat through exactly one of three transports. **Detect, don
 
 Detection order:
 
-1. **CLI (API key)** — `ZEBRACAT_API_KEY` set AND `zebracat auth status` exits 0 → CLI, pay-as-you-go.
+1. **CLI (API key)** — `ZEBRACAT_API_KEY` set AND the `zebracat` CLI is installed → CLI, pay-as-you-go.
 2. **REST (API key)** — `ZEBRACAT_API_KEY` set AND no `zebracat` binary → direct HTTPS to `https://api.zebracat.ai/api/v1/public/` with header `X-API-KEY: sk-…`.
 3. **MCP (OAuth)** — no `ZEBRACAT_API_KEY` AND `mcp__zebracat__*` tools visible → MCP, plan credits. **Preferred for end users.**
-4. **CLI (signed in)** — no `ZEBRACAT_API_KEY` AND no MCP AND `zebracat auth status` exits 0 (signed in with `zebracat login`) → CLI, plan credits (a saved API key is pay-as-you-go).
+4. **CLI (signed in)** — no `ZEBRACAT_API_KEY` AND no MCP AND `zebracat auth status` answers `"authenticated": true` (signed in with `zebracat login`) → CLI, plan credits (a saved API key is pay-as-you-go).
 5. **Neither** — tell the user once how to connect MCP or install the CLI (Step 3).
 
 **First, check for MCP.** If `mcp__zebracat__*` tools are visible and the user hasn't set an API key, MCP is the path of least resistance — OAuth, no key handling, bills the user's plan credits. If MCP is connected and the user is happy with it, **skip to Step 5**. But warn them:
@@ -100,6 +100,7 @@ We cannot configure this from inside the skill — the user wires the MCP server
 **First run, in one block** (tell the user exactly this, for the path they chose):
 
 - **MCP:** nothing to set up. The first Zebracat tool call opens their browser to sign in.
+- **CLI, Zebracat account:** they run `zebracat login` in their own terminal and press Allow in the browser. Spends plan credits.
 - **API key:** they make one at `https://studio.zebracat.ai/developers` and run `export ZEBRACAT_API_KEY=sk-…` in their own shell. Never ask them to paste the key into the chat. Check it with `zebracat auth status`, or `GET https://api.zebracat.ai/api/v1/public/account` with the header `X-API-KEY`.
 
 ### Option B — `zebracat` CLI
@@ -111,18 +112,18 @@ curl -fsSL https://cli.zebracat.ai | bash
 # same script: https://raw.githubusercontent.com/zebracatai/zebracat-cli/main/install.sh
 ```
 
-Then authenticate — either:
+Then sign in, one of two ways. The user runs `zebracat login` in their own terminal: without a terminal it waits for an API key on stdin and never opens the browser. On SSH it prints a link and asks for the code the page shows. Never ask for a password or a key in the chat.
 
 ```bash
-zebracat login                      # sign in with your Zebracat account, in the browser
+zebracat login                      # Zebracat account, in the browser: spends plan credits
 # or:
-export ZEBRACAT_API_KEY=sk-your-key
+export ZEBRACAT_API_KEY=sk-your-key # API key: spends the API dollar balance
 ```
 
 Verify:
 
 ```bash
-zebracat auth status
+zebracat auth status                # "authenticated": true (it exits 0 either way)
 zebracat auth whoami
 ```
 
@@ -177,7 +178,7 @@ Expected outcome: a vertical `.mp4`, ~15 seconds. If it fails, the common causes
 
 1. **`ZEBRACAT_API_KEY` not in the current shell** (key path) — re-source the profile or restart the agent host.
 2. **No credits** — check `get_balance()` / `zebracat account show`. A `402` answer carries `topup_url` (API key: top up at `https://studio.zebracat.ai/developers`) or `upgrade_url` (plan credits); show that link. On MCP, `buy_credits()` answers the page that fits what the account is short of; it charges nothing.
-3. **Transport not detected** — confirm `zebracat auth status` (CLI) or that `mcp__zebracat__*` tools are visible (MCP).
+3. **Transport not detected** — confirm `zebracat auth status` answers `"authenticated": true` (CLI) or that `mcp__zebracat__*` tools are visible (MCP).
 4. **MCP vs key conflict** — `ZEBRACAT_API_KEY` set forces CLI/REST. To use MCP plan credits, `unset ZEBRACAT_API_KEY`.
 
 If the user declines, skip to Step 7. The skills work either way; the smoke test just removes uncertainty.

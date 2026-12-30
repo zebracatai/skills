@@ -33,6 +33,8 @@ metadata:
 
 > Make a 20-second demo video about our app.
 
+Signed out? Run `zebracat login`, or set `ZEBRACAT_API_KEY`.
+
 Transport rules: https://github.com/zebracatai/skills/blob/main/CLAUDE.md
 """
 
@@ -118,6 +120,14 @@ class CheckSkillsTest(unittest.TestCase):
     def write_json(self, rel, data):
         os.makedirs(os.path.dirname(os.path.join(self.root, rel)) or self.root, exist_ok=True)
         self.write(rel, json.dumps(data))
+
+    def test_a_skill_that_names_only_the_api_key(self):
+        self.write("zebracat-demo/SKILL.md", GOOD.replace("Run `zebracat login`, or set", "Set"))
+        self.assertFinding("does not send people to `zebracat login`")
+
+    def test_auth_status_exit_code_is_not_a_sign_in(self):
+        self.write("CLAUDE.md", "Use the CLI when `zebracat auth status` exits 0.\n")
+        self.assertFinding("exits 0 signed out too")
 
     def test_version_file_must_match_skill_metadata(self):
         self.write("VERSION", "1.4.0\n")

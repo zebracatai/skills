@@ -8,9 +8,9 @@ Error → cause → action across all three transports (MCP, CLI, REST).
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| Can't reach Zebracat | No transport detected | Connect MCP (`https://mcp.zebracat.ai/mcp`) or install the CLI + `zebracat auth login`. |
+| Can't reach Zebracat | No transport detected | Connect MCP (`https://mcp.zebracat.ai/mcp`) or install the CLI, then `zebracat login` (Zebracat account) or an API key. |
 | Wrong billing path | `ZEBRACAT_API_KEY` set forces CLI/REST | `unset ZEBRACAT_API_KEY` for MCP plan credits; set it for pay-as-you-go. |
-| CLI `zebracat auth status` non-zero | No login / expired / no key | `zebracat auth login` or `export ZEBRACAT_API_KEY=sk-…`. |
+| CLI `zebracat auth status` answers `"authenticated": false` | No sign-in and no key | The user runs `zebracat login` (Zebracat account, in the browser) or `export ZEBRACAT_API_KEY=sk-…`. |
 
 > Hard rule: `ZEBRACAT_API_KEY` set ⇒ CLI/REST. Unset ⇒ MCP. Full ladder: https://github.com/zebracatai/skills/blob/main/CLAUDE.md.
 
